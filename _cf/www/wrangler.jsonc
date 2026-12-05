@@ -1,0 +1,9 @@
+{
+  // www.dreamingages.com redirect (moved from GitHub Pages 5-6 Dec 2026). Free plan.
+  "name": "da-site-www",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "www.dreamingages.com/*", "zone_name": "dreamingages.com" }]
+}

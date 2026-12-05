@@ -1,0 +1,31 @@
+{
+  // Dreaming Ages public site (dreamingages.com) on Cloudflare Workers static assets, free plan.
+  // Moved from GitHub Pages on 5-6 Dec 2026 (Ian: "Move now"). GitHub Pages stays configured as the fallback.
+  // Deployed by .github/workflows/cloudflare-deploy.yml on every push to gh-pages.
+  "name": "da-site",
+  "main": "_cf/worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Worker route on the proxied apex records (the A records still point at GitHub Pages, which stays the fallback origin:
+  // deleting this route sends traffic straight back to GitHub Pages).
+  "routes": [{ "pattern": "dreamingages.com/*", "zone_name": "dreamingages.com" }],
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Only PDF companions go through the Worker (download counting); every other file is served directly.
+    "run_worker_first": ["/companions/*"]
+  },
+  "durable_objects": { "bindings": [{ "name": "SITE_STATS", "class_name": "SiteStats" }] },
+  "migrations": [{ "tag": "v1-site-stats", "new_sqlite_classes": ["SiteStats"] }],
+  // Daily companion download summary at 03:00 UTC = 9:00 AM Bishkek. Skipped on days with no downloads.
+  "triggers": { "crons": ["0 3 * * *"] },
+  // Free plan: sends only to verified Email Routing destination addresses.
+  "send_email": [{ "name": "SUMMARY_EMAIL" }],
+  "vars": { "SUMMARY_TO": "igillanders@gmail.com", "SUMMARY_FROM": "downloads@dreamingages.com",
+    // downloads are reported from the switch-over on; earlier rows were set-up tests
+    "COUNT_FROM": "2026-12-05T19:34:04Z" },
+  "observability": { "enabled": true }
+}

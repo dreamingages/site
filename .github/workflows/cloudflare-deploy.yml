@@ -1,0 +1,43 @@
+name: Cloudflare - deploy site
+# Since 5-6 Dec 2026 dreamingages.com is served by Cloudflare (Worker "da-site": static files + companion PDF download
+# counting + daily download email; Worker "da-site-www": www -> apex redirect). This publishes the gh-pages branch there.
+# GitHub Pages stays configured as the fallback (see README / rollback notes).
+# Pushes made with GITHUB_TOKEN (home page + sitemap bots) don't trigger "push", so those workflows' completions do too,
+# plus an hourly safety run. Deploys are idempotent: only changed files upload.
+on:
+  push:
+    branches: [gh-pages]
+  workflow_run:
+    workflows: ["Home page - newest episode", "Sitemap - rebuild and submit"]
+    types: [completed]
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloudflare-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Deploy da-site (static files + download counter)
+        run: npx --yes wrangler@4.171.0 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Deploy da-site-www (www redirect)
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        working-directory: _cf/www
+        run: npx --yes wrangler@4.171.0 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
