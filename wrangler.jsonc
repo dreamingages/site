@@ -24,7 +24,7 @@
   "triggers": { "crons": ["0 3 * * *"] },
   // Free plan: sends only to verified Email Routing destination addresses.
   "send_email": [{ "name": "SUMMARY_EMAIL" }],
-  "vars": { "SUMMARY_TO": "igillanders@gmail.com", "SUMMARY_FROM": "downloads@dreamingages.com",
+  "vars": { "SUMMARY_TO": "dreamingageshistory@gmail.com", "SUMMARY_FROM": "downloads@dreamingages.com",
     // downloads are reported from the switch-over on; earlier rows were set-up tests
     "COUNT_FROM": "2026-12-05T19:34:04Z" },
   "observability": { "enabled": true }
