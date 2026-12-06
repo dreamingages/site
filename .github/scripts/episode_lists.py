@@ -126,9 +126,16 @@ def _duration_words(html):
     return sec, about
 
 
-def _home_title(title):
-    t = re.sub(r"\s*\|\s*History for Sleep\s*", " ", title or "", flags=re.I)
+def list_title(title):
+    """Visible label on /episodes/ and /companions/ lists: drop a trailing
+    '| History for Sleep 🌙' (or '| Inca History for Sleep') suffix only.
+    Leave titles that use 'History for Sleep' in the middle of the name."""
+    t = re.sub(r"\s*\|\s*(?:[^\s|]+\s+)?History for Sleep(?:\s*🌙)?\s*$", "", title or "", flags=re.I)
     return re.sub(r"\s{2,}", " ", t).strip(" -–—|·:,")
+
+
+def _home_title(title):
+    return list_title(title)
 
 
 
@@ -388,7 +395,7 @@ def group_by_era(items):
 
 
 def hub_card(ep):
-    title = _html.escape(ep["title"], quote=False)
+    title = _html.escape(list_title(ep["title"]), quote=False)
     small = ep.get("duration_hub") or ""
     small_html = f"<small>{_html.escape(small)}</small>" if small else ""
     img = f'<img src="{ep["thumb"]}" alt="" loading="lazy" width="320" height="180">' if ep.get("thumb") else ""
@@ -486,7 +493,7 @@ def companion_search(c, month, place=""):
 def companion_li(c, month, samples, place="", *, open_download=False, pinned=False):
     """List row. Episode numbers are never shown. open_download: title + Download button to the PDF.
     pinned: featured 'open now' row (not paged by Show more). Library rows use a title PDF link."""
-    title = _html.escape(c["title"])
+    title = _html.escape(list_title(c["title"]))
     search = _html.escape(companion_search(c, month, place), quote=True)
     pin = " open-now-item" if pinned else ""
     slug = _html.escape(c["slug"])

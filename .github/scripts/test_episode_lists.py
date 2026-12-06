@@ -179,5 +179,19 @@ class CompanionsList(unittest.TestCase):
 
 
 
+class ListTitles(unittest.TestCase):
+    def test_list_title_strips_youtube_suffix_only(self):
+        self.assertEqual(L.list_title("Fall Asleep in a Tudor Kitchen, 1540 | History for Sleep 🌙"),
+                         "Fall Asleep in a Tudor Kitchen, 1540")
+        self.assertEqual(L.list_title("What Life Was Like in Medieval Venice | History for Sleep"),
+                         "What Life Was Like in Medieval Venice")
+        self.assertEqual(L.list_title("What Was Life Like at Machu Picchu? | Inca History for Sleep"),
+                         "What Was Life Like at Machu Picchu?")
+        # mid-title "History for Sleep" stays
+        self.assertEqual(L.list_title("Viking History for Sleep 🌙 A Quiet Night of Longships & Fjords"),
+                         "Viking History for Sleep 🌙 A Quiet Night of Longships & Fjords")
+        self.assertEqual(L.list_title("The Vikings"), "The Vikings")
+
+
 if __name__ == "__main__":
     unittest.main()
