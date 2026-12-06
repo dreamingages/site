@@ -65,6 +65,9 @@ class Catalog(unittest.TestCase):
         self.assertNotIn('id="era-ancient"', new)
         self.assertIn('id="da-show-more"', new)
         self.assertIn("Show more", new)
+        self.assertNotIn("summary, chapters, sources", new)
+        self.assertIn("About ", new)
+        self.assertIn('href="/assets/da-grouped.css"', new)
     def test_new_indexable_page_is_not_missed(self):
         if not SITE.exists():
             self.skipTest("site checkout missing")

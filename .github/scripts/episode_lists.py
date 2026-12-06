@@ -260,7 +260,8 @@ def home_items_html(episodes, limit=HOME_LIMIT):
         if not ep.get("vid") or not ep.get("thumb"):
             continue
         t = _html.escape(ep["home_title"], quote=False)
-        small = f"<small>{_html.escape(ep['duration_home'])}</small>" if ep.get("duration_home") else ""
+        about = ep.get("duration_hub") or ep.get("duration_home") or ""
+        small = f"<small>{_html.escape(about)}</small>" if about else ""
         items.append(
             f'<li><a href="{ep["href"]}"><img src="{ep["thumb"]}" alt="" loading="lazy" width="96" height="54">'
             f'<span class="t">{t}{small}</span></a></li>'
@@ -385,14 +386,13 @@ def group_by_era(items):
 
 def hub_card(ep):
     title = _html.escape(ep["title"], quote=False)
-    small = ep.get("duration_hub") or "summary, chapters, sources"
-    if "summary" not in small:
-        small = f"{small} · summary, chapters, sources"
+    small = ep.get("duration_hub") or ""
+    small_html = f"<small>{_html.escape(small)}</small>" if small else ""
     img = f'<img src="{ep["thumb"]}" alt="" loading="lazy" width="320" height="180">' if ep.get("thumb") else ""
     search = _html.escape(ep["search"], quote=True)
     return (
         f'<a class="ep era-item" href="{ep["href"]}" data-search="{search}">'
-        f"{img}<span>{title}<small>{_html.escape(small)}</small></span></a>"
+        f"{img}<span>{title}{small_html}</span></a>"
     )
 
 
@@ -410,20 +410,31 @@ def episodes_sections_html(episodes):
     return "".join(parts), [g[0] for g in grouped]
 
 
-def ensure_head_css(html, css):
-    if f'id="{CATALOG_CSS_ID}"' in html:
-        html = re.sub(rf'<style id="{CATALOG_CSS_ID}">.*?</style>', css, html, count=1, flags=re.S)
-        return html
-    if "</head>" in html:
-        return html.replace("</head>", css + "</head>", 1)
-    return css + html
+GROUPED_CSS_HREF = "/assets/da-grouped.css"
+GROUPED_JS_SRC = "/assets/da-grouped.js"
+GROUPED_CSS_LINK = f'<link rel="stylesheet" href="{GROUPED_CSS_HREF}" id="da-grouped-css">'
+GROUPED_JS_TAG = f'<script src="{GROUPED_JS_SRC}" defer id="da-grouped-js"></script>'
+
+
+def ensure_head_css(html, css=None):
+    """Use the shared /assets/da-grouped.css (also used by /reading/). Drop any old inline catalog CSS."""
+    html = re.sub(rf'<style id="{CATALOG_CSS_ID}">.*?</style>', "", html, count=1, flags=re.S)
+    if 'href="/assets/da-grouped.css"' not in html:
+        if "</head>" in html:
+            html = html.replace("</head>", GROUPED_CSS_LINK + "</head>", 1)
+        else:
+            html = GROUPED_CSS_LINK + html
+    return html
 
 
 def ensure_filter_js(html):
-    if 'id="da-catalog-filter"' in html:
-        html = re.sub(r'<script id="da-catalog-filter">.*?</script>', filter_js(), html, count=1, flags=re.S)
-    elif "</body>" in html:
-        html = html.replace("</body>", filter_js() + "</body>", 1)
+    """Use the shared /assets/da-grouped.js (also used by /reading/). Drop any old inline catalog JS."""
+    html = re.sub(r'<script id="da-catalog-filter">.*?</script>', "", html, count=1, flags=re.S)
+    if 'src="/assets/da-grouped.js"' not in html:
+        if "</body>" in html:
+            html = html.replace("</body>", GROUPED_JS_TAG + "</body>", 1)
+        else:
+            html = html + GROUPED_JS_TAG
     if 'id="da-kit-ref"' not in html and "kit-placeholder" in html:
         html = html.replace("</body>", kit_ref_js() + "</body>", 1) if "</body>" in html else html + kit_ref_js()
     return html

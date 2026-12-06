@@ -149,6 +149,13 @@ html{font-size:112.5%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* 17. Long unbroken text (source URLs on the episode pages) wraps instead of pushing the page wider than a phone screen (all-hallows was 409px wide at 400px) */
 :root:root body :is(main,article) :is(p,li,dd,figcaption,a){overflow-wrap:break-word}
 
+
+/* Logo header is taller than the old text wordmark, and wraps on a 390px phone.
+   Pages with an absolutely positioned top nav (reading lists, gear, etc.) need
+   extra body padding so the page card does not sit under the header. */
+body:has(.da-topnav.abs){padding-top:80px}
+@media (max-width:699px){body:has(.da-topnav.abs){padding-top:152px}}
+
 /* 18. Day / Night switch (preview 26 Oct 2026). Night is the default look and is not touched by anything below.
    Day (<html data-theme="day">, set by the inline script in <head> from localStorage) is a calm cream page with deep-navy text and dark-gold
    accents, no stars; the moon becomes a faint sun. Every rule is under :root:root[data-theme="day"] so Night pages are unchanged and

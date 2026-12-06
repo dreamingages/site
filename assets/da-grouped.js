@@ -49,3 +49,32 @@
   var qs=new URLSearchParams(location.search).get("q"); if(qs) q.value=qs;
   render(); fromHash(); window.addEventListener("hashchange",fromHash);
 })();
+
+/* /episodes/ and /companions/: #da-filter search + Show more (12 at a time). Search includes hidden items. */
+(function(){
+  var q=document.getElementById("da-filter");
+  var items=[].slice.call(document.querySelectorAll("[data-search]"));
+  var sections=document.querySelectorAll("section.month, section.era");
+  var status=document.getElementById("da-filter-status");
+  var more=document.getElementById("da-show-more");
+  var wrap=more && (more.closest(".da-more") || more);
+  var STEP=(more && parseInt(more.getAttribute("data-step"),10)) || 12;
+  var shown=STEP;
+  function run(){
+    var s=q ? (q.value||"").trim().toLowerCase() : "";
+    var matches=0;
+    items.forEach(function(el, idx){
+      var ok=!s || (el.getAttribute("data-search")||"").indexOf(s)!==-1;
+      if(ok) matches++;
+      el.hidden = s ? !ok : (idx>=shown);
+    });
+    sections.forEach(function(sec){
+      sec.hidden=!sec.querySelector("[data-search]:not([hidden])");
+    });
+    if(status) status.textContent=s ? (matches===1 ? "1 match" : matches+" matches") : "";
+    if(wrap) wrap.hidden = !!s || shown>=items.length;
+  }
+  if(more) more.addEventListener("click", function(){ shown+=STEP; run(); });
+  if(q) q.addEventListener("input", run);
+  run();
+})();
