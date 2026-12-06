@@ -156,6 +156,12 @@ html{font-size:112.5%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body:has(.da-topnav.abs){padding-top:104px}
 @media (max-width:699px){body:has(.da-topnav.abs){padding-top:152px}}
 
+/* Companion Guide unlock (localStorage da-guides; no cookies) */
+.da-unlock-ok{margin:1em 0;text-align:center}
+.da-unlock-ok p{margin:0 0 .8em}
+.da-unlock-msg{margin:.6em 0 0}
+form.kit-placeholder[hidden],form[data-sv-form][hidden]{display:none}
+
 /* 18. Day / Night switch (preview 26 Oct 2026). Night is the default look and is not touched by anything below.
    Day (<html data-theme="day">, set by the inline script in <head> from localStorage) is a calm cream page with deep-navy text and dark-gold
    accents, no stars; the moon becomes a faint sun. Every rule is under :root:root[data-theme="day"] so Night pages are unchanged and

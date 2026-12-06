@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex,follow">
 <meta http-equiv="refresh" content="0;url=/companions/">
 <script>location.replace("/companions/"+location.search+location.hash);</script>
-</head>
+<script id="da-theme-init">(function(){var d=document.documentElement,K="da-theme";function g(){try{return localStorage.getItem(K)}catch(e){return null}}function set(day){if(day)d.setAttribute("data-theme","day");else d.removeAttribute("data-theme")}set(g()==="day");var SUN='<circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',MOON='<path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8z" fill="currentColor"/>';addEventListener("DOMContentLoaded",function(){var b=document.querySelector(".da-theme");if(!b)return;function s(){var day=d.getAttribute("data-theme")==="day",i=b.querySelector("svg"),t=b.querySelector("span");i.innerHTML=day?MOON:SUN;t.textContent=day?"Night mode":"Day mode";b.setAttribute("aria-label",day?"Switch to Night mode":"Switch to Day mode")}s();b.hidden=false;b.addEventListener("click",function(){var day=d.getAttribute("data-theme")!=="day";set(day);try{localStorage.setItem(K,day?"day":"night")}catch(e){}s()});addEventListener("storage",function(e){if(e.key===K){set(e.newValue==="day");s()}})})})()</script><link rel="stylesheet" href="/assets/da-readable.css"></head>
 <body>
 <p>This page has moved to <a href="/companions/">Companion Guides</a>.</p>
-</body>
+<script src="/assets/da-unlock.js" defer id="da-unlock-js"></script></body>
 </html>

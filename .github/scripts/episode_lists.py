@@ -296,7 +296,7 @@ def catalog_css():
         ".da-filter:focus{outline:2px solid #E3C77A;outline-offset:2px}"
         ".da-status{min-height:1.2em;text-align:center;font-size:.88rem;color:#9aa1c2;margin:0 0 8px}"
         "label.da-fl{display:block;text-align:left;font-size:.85rem;color:#a9b3d6;margin:0 0 6px}"
-        'section.month,section.era{margin:0 0 1.6em}section.month[hidden],section.era[hidden],section.open-now[hidden],.era-item[hidden],.ep[hidden]{display:none}section.open-now{margin:0 0 1.8em;padding:16px 16px 8px;border-radius:14px;background:rgba(217,201,143,.08);border:1px solid rgba(217,201,143,.28)}section.open-now h2{margin:0 0 .5em;text-align:center;font-size:1.05rem;font-weight:normal;letter-spacing:.02em;color:#e8e4d8}section.open-now .eps.catalog li:first-child{border-top:0}:root:root[data-theme="day"] section.open-now{background:rgba(122,82,0,.07);border-color:rgba(122,82,0,.28)}:root:root[data-theme="day"] section.open-now h2{color:#1b2342}:root:root[data-theme="day"] .eps.catalog a.getit{color:#7a5200;border-color:rgba(122,82,0,.5)}:root:root[data-theme="day"] .eps.catalog a.getit:hover{background:rgba(122,82,0,.08);color:#5a3c00}'
+        'section.month,section.era{margin:0 0 1.6em}section.month[hidden],section.era[hidden],section.open-now[hidden],.era-item[hidden],.ep[hidden]{display:none}section.open-now{margin:0 0 1.8em;padding:16px 16px 8px;border-radius:14px;background:rgba(217,201,143,.08);border:1px solid rgba(217,201,143,.28)}section.open-now h2{margin:0 0 .15em;text-align:center;font-size:1.15rem;font-weight:normal;letter-spacing:.02em;color:#e8e4d8}section.open-now .open-now-sub{margin:0 0 .8em;text-align:center;font-size:.92rem;color:#c9cbe0}:root:root[data-theme="day"] section.open-now .open-now-sub{color:#3a4258}section.open-now .eps.catalog li:first-child{border-top:0}:root:root[data-theme="day"] section.open-now{background:rgba(122,82,0,.07);border-color:rgba(122,82,0,.28)}:root:root[data-theme="day"] section.open-now h2{color:#1b2342}:root:root[data-theme="day"] .eps.catalog a.getit{color:#7a5200;border-color:rgba(122,82,0,.5)}:root:root[data-theme="day"] .eps.catalog a.getit:hover{background:rgba(122,82,0,.08);color:#5a3c00}'
         "section.month h2,section.era h2{margin:1.2em 0 .6em;text-align:left}"
         ".da-more{text-align:center;margin:1.2em 0 0}"
         ".da-more .btn{background:transparent;color:#f0e3b4;border:1px solid rgba(217,201,143,.55);box-shadow:none;"
@@ -509,12 +509,12 @@ def companion_li(c, month, samples, place="", *, open_download=False, pinned=Fal
         )
     return (
         f'<li class="era-item{pin}" data-search="{search}"><span class="comp-main">{title}</span>'
-        f'<a class="getit" href="/companions/?ref=comp-{slug}#signup">Get it free by email</a></li>'
+        f'<a class="getit" href="/companions/?ref=comp-{slug}#signup" data-pdf="/companions/{slug}.pdf">Get it free by email</a></li>'
     )
 
 
 def featured_open_html(items, samples):
-    """Open-now card: newest first, Download buttons, no episode numbers or 'sample' wording."""
+    """Open-now card: 'See a sample' heading, smaller 'Open now, no sign-up needed' line, Download buttons, no episode numbers."""
     if not items:
         return ""
     lis = "\n".join(
@@ -522,7 +522,8 @@ def featured_open_html(items, samples):
     )
     return (
         '<section class="open-now" id="open-now" aria-labelledby="open-now-h">'
-        '<h2 id="open-now-h">Open now, no sign-up needed</h2>'
+        '<h2 id="open-now-h">See a sample</h2>'
+        '<p class="open-now-sub">Open now, no sign-up needed</p>'
         f'<ul class="eps catalog">\n{lis}\n</ul></section>'
     )
 

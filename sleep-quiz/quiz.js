@@ -1,4 +1,4 @@
-/* Dreaming Ages wind-down check. Plain JS, no cookies, no storage. DA_GATE (18 Oct 2026): results are built and shown only after the visitor
+/* Dreaming Ages wind-down check. Plain JS, no cookies. The Companion Guides device flag (da-guides) is shared with the rest of the site; quiz answers are not stored. DA_GATE (18 Oct 2026): results are built and shown only after the visitor
    signs up with their email (Kit form 10038283, same form as /sleep/). The ONLY network call is that email POST to Kit; quiz answers are never sent.
    Email/copy my results uses mailto + clipboard only. Local preview only (localhost/127.0.0.1): ?mock=ok|fail fakes the Kit reply, nothing is sent. */
 (function(){
@@ -78,7 +78,9 @@
   };
   var FORM='https://app.kit.com/forms/10038283/subscriptions', SRC_FIELD=''; // SRC_FIELD: set to a Kit custom-field key (e.g. 'signup_source') once it exists in Kit, to record 'sleep-quiz'
   var LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname), MOCK=LOCAL?((location.search.match(/[?&]mock=(ok|fail)/)||[])[1]||''):'';
-  var unlocked=false, sending=false;
+  function guidesOn(){ try{ return localStorage.getItem("da-guides")==="1"; }catch(e){ return false; } }
+  function guidesSet(){ try{ localStorage.setItem("da-guides","1"); }catch(e){} if(window.daGuidesUnlock) window.daGuidesUnlock.set(); }
+  var unlocked=guidesOn(), sending=false;
   var root=document.getElementById('quiz'); if(!root) return;
   var ans=[], i=-1, bar=null, io=null, closed=false, cur=null;
   function stickyOff(){ if(bar) bar.classList.remove('on'); if(io){io.disconnect();io=null;} }
@@ -184,7 +186,7 @@
     var inp=f.querySelector('input[type=email]'), btn=f.querySelector('button'), msg=root.querySelector('.gate-msg'), v=(inp.value||'').trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ msg.textContent='Please enter a full email address, like name@example.com.'; inp.setAttribute('aria-invalid','true'); inp.focus(); return; }
     inp.removeAttribute('aria-invalid'); sending=true; btn.disabled=true; btn.textContent='One moment\u2026'; msg.textContent='';
-    kitSend(v).then(function(){ unlocked=true; result(); },function(err){
+    kitSend(v).then(function(){ guidesSet(); unlocked=true; result(); },function(err){
       sending=false; btn.disabled=false; btn.textContent='Show my results \u2192';
       msg.textContent = err&&err.kit ? 'That didn\u2019t go through. Please check your email address and try again.' : 'We couldn\u2019t reach our email service just now. Please check your connection and try again. If it keeps happening, write to hello@dreamingages.com.';
     });
