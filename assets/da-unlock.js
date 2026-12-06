@@ -1,8 +1,8 @@
 /* Dreaming Ages Companion Guide unlock.
    After a successful Kit signup (form 10038283) with a valid email, or on return
    visits to this browser, guides open on the spot. Flag only (da-guides=1) — no
-   email, no cookies, no accounts. Kit has been seen to return status:"success"
-   for empty and invalid emails, so a well-formed email is required first. */
+   email, no cookies, no accounts. Unlock only on status:"success" after a well-formed email (Kit has returned
+   success for empty/invalid posts, and "quarantined" when a recaptcha check is required). */
 (function () {
   var KEY = "da-guides";
   var LIB = "/companions/library-tr0ipvmtge/";
@@ -126,8 +126,12 @@
         fetch(action, { method: "POST", body: fd, headers: { Accept: "application/json" } })
           .then(function (r) {
             return r.json().catch(function () { return {}; }).then(function (j) {
-              var ok = r.ok && j && j.status && j.status !== "failed" && j.status !== "error";
-              if (!ok) throw { kit: 1 };
+              var status = j && j.status;
+              if (status === "quarantined" && j.url) {
+                window.location = j.url;
+                return;
+              }
+              if (!(r.ok && status === "success")) throw { kit: 1 };
               arm();
             });
           })
