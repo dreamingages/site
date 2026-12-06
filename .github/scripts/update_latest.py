@@ -8,14 +8,16 @@ Safety checks before anything changes: oEmbed must answer 200 (public + embeddab
 static block already in index.html (the last good episode) stays live.
 Rewrites only the text between <!--LATEST:START--> and <!--LATEST:END--> in index.html, writes latest.json,
 and saves the thumbnail as img/yt/<ID>.webp (960x540) if missing. Prints CHANGED/UNCHANGED.
-Also owns the "Latest episodes" list (<ul class="eps"> in section h-latest): EVERY public long episode in the same
-feed, newest first by its YouTube publish date (not playlist order), linked to its /episodes/<slug>/ page (slug found
-by the video ID embedded in each episode page), with a rounded duration from that page's PT..H..M..S. Private or
-scheduled videos (e.g. a premiere before launch) are never in the feed, so they never appear. Thumbnails
+Also rebuilds the "Latest episodes" list (6 newest indexable episode pages, plus an All episodes button) and the
+/episodes/ hub (every indexable episode page, grouped by era). Source is the pages in this repo, newest first by
+uploadDate, so a newly added episode page cannot be left off the hub. The YouTube playlist feed still drives only
+the "Tonight's newest episode" hero block. Thumbnails
 img/yt/<ID>-320.webp are made if missing. 24 Oct 2026: replaces the hand-kept CANDIDATES list in build_staging2.py.
 Standard library + Pillow only."""
 import html, io, json, os, re, sys, time, urllib.request
 import xml.etree.ElementTree as ET
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import episode_lists
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PLAYLIST = "PLOHsZ3iVZVdw"  # Full Episodes
@@ -190,7 +192,6 @@ def block(vid, title):
         '<!--LATEST:START-->\n'
         f'<div class="vid hero-vid"><button type="button" class="yt" aria-label="Play: {t}" onclick="var t=this.nextElementSibling;this.parentNode.replaceChild(t.content.cloneNode(true),this);t.remove()"><img src="/img/yt/{vid}.webp" alt="" width="960" height="540" decoding="async" fetchpriority="high"><span class="yt-play" aria-hidden="true"></span></button><template><iframe src="https://www.youtube-nocookie.com/embed/{vid}?list={PLAYLIST}&amp;rel=0&amp;autoplay=1" title="{t}" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template></div>\n'
         f'<p class="vid-title"><a href="{watch}">{t}</a></p>\n'
-        '<p class="yt-note">Plays from YouTube, which may set cookies. <a href="/privacy/#cookies">Privacy</a></p>\n'
         f'<p class="play"><a class="btn big" href="{watch}"><span class="tri" aria-hidden="true"></span>Watch on YouTube</a></p>\n'
         '<!--LATEST:END-->'
     )
@@ -219,13 +220,23 @@ def main():
         except Exception as ex:
             print(f"UNCHANGED (thumbnail failed: {ex})"); return
         s2 = s[:m.start()] + new + s[m.end():]
-    # the "Latest episodes" list: every public long episode, newest first (guarded: needs the section and >= 3 items)
+    # Homepage "Latest episodes" (6 + All episodes) and /episodes/ hub, rebuilt from every
+    # indexable episode page in the repo so a newly released page cannot be missed the way
+    # Hampton Court Kitchens was (page went live, hub was never rewritten).
     try:
-        lst = eps_list(entries)
-        if lst.count("<li>") >= 3 and len(EPS_RX.findall(s2)) == 1:
-            s2 = EPS_RX.sub(lambda mm: mm.group(1) + lst + mm.group(3), s2)
+        eps = episode_lists.collect_episodes(ROOT)
+        items = episode_lists.home_items_html(eps, 6)
+        if items.count("<li>") >= 3:
+            s2 = episode_lists.patch_homepage(s2, items)
         else:
-            print("list not updated (section missing or fewer than 3 episodes)")
+            print("list not updated (fewer than 3 episode pages)")
+        hub_p = os.path.join(ROOT, "episodes", "index.html")
+        if os.path.isfile(hub_p):
+            hub = open(hub_p, encoding="utf-8").read()
+            new_hub = episode_lists.rebuild_episodes_hub(hub, ROOT, eps)
+            if new_hub != hub:
+                open(hub_p, "w", encoding="utf-8").write(new_hub)
+                print("hub updated", len(eps), "episodes")
     except Exception as ex:
         print(f"list not updated ({ex})")
     if s2 == s:

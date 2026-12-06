@@ -1,5 +1,5 @@
 // Dreaming Ages site on Cloudflare (moved from GitHub Pages 5-6 Dec 2026).
-// Static files are served straight from Workers static assets. This Worker only runs first for /companions/*
+// Static files are served straight from Workers static assets. This Worker runs first for /companions/* (PDF download counts) and /sleep* (redirect to /companions/, query string kept)
 // (wrangler.jsonc run_worker_first), to count real PDF downloads, and once a day (cron 03:00 UTC = 9 AM Bishkek)
 // to email one download summary. Counts live in a SQLite Durable Object (no KV writes).
 import { DurableObject } from "cloudflare:workers";
@@ -33,6 +33,10 @@ async function sha(s) {
 
 export default {
   async fetch(req, env, ctx) {
+    const url0 = new URL(req.url);
+    if (url0.pathname === "/sleep" || url0.pathname === "/sleep/" || url0.pathname === "/sleep/index.html") {
+      return Response.redirect("https://dreamingages.com/companions/" + url0.search + "#signup", 301);
+    }
     const res = await env.ASSETS.fetch(req);
     try {
       const url = new URL(req.url);

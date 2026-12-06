@@ -1,0 +1,42 @@
+{
+  "eras": [
+    {"id": "ancient", "label": "Ancient", "order": 1},
+    {"id": "medieval", "label": "Medieval", "order": 2},
+    {"id": "renaissance", "label": "Renaissance and Tudor", "order": 3},
+    {"id": "early-modern", "label": "17th–18th century", "order": 4},
+    {"id": "victorian", "label": "Victorian and the 19th century", "order": 5},
+    {"id": "twentieth", "label": "20th century", "order": 6}
+  ],
+  "episodes": [
+    {"slug": "ancient-humans", "era": "ancient", "year": -20000, "place": "the Ice Age"},
+    {"slug": "mesopotamia", "era": "ancient", "year": -1800, "place": "Mesopotamia"},
+    {"slug": "egypt", "era": "ancient", "year": -1400, "place": "Egypt"},
+    {"slug": "silk-road", "era": "ancient", "year": -100, "place": "the Silk Road"},
+    {"slug": "ancient-troy", "era": "ancient", "year": -1280, "place": "Troy"},
+    {"slug": "ancient-greece", "era": "ancient", "year": -400, "place": "Greece"},
+    {"slug": "pompeii", "era": "ancient", "year": 79, "place": "Pompeii"},
+    {"slug": "ancient-rome-at-night", "era": "ancient", "year": 100, "place": "Rome"},
+    {"slug": "samhain", "era": "medieval", "year": 800, "place": "Ireland"},
+    {"slug": "vikings", "era": "medieval", "year": 900, "place": "Scandinavia"},
+    {"slug": "the-house-of-wisdom-in-baghdad", "era": "medieval", "year": 830, "place": "Baghdad"},
+    {"slug": "byzantium", "era": "medieval", "year": 1000, "place": "Constantinople"},
+    {"slug": "feudal-japan", "era": "medieval", "year": 1192, "place": "Japan"},
+    {"slug": "pilgrims-on-the-camino", "era": "medieval", "year": 1190, "place": "the Camino"},
+    {"slug": "mont-saint-michel-1228", "era": "medieval", "year": 1228, "place": "Mont-Saint-Michel"},
+    {"slug": "a-night-in-venice", "era": "medieval", "year": 1400, "place": "Venice"},
+    {"slug": "medieval-alchemists", "era": "medieval", "year": 1400, "place": "medieval Europe"},
+    {"slug": "all-hallows", "era": "medieval", "year": 1400, "place": "medieval Europe"},
+    {"slug": "day-of-the-dead", "era": "medieval", "year": 1500, "place": "Mexico"},
+    {"slug": "machu-picchu", "era": "renaissance", "year": 1500, "place": "Machu Picchu"},
+    {"slug": "the-ottoman-sultans-palace", "era": "renaissance", "year": 1550, "place": "Istanbul"},
+    {"slug": "hampton-court-kitchens", "era": "renaissance", "year": 1540, "place": "Hampton Court"},
+    {"slug": "join-a-pirate-company", "era": "early-modern", "year": 1716, "place": "a 1700s pirate ship"},
+    {"slug": "highland-croft-winter-night", "era": "early-modern", "year": 1765, "place": "the Scottish Highlands"},
+    {"slug": "windsor-christmas-1848", "era": "victorian", "year": 1848, "place": "Windsor"},
+    {"slug": "the-great-blizzard-of-1888", "era": "victorian", "year": 1888, "place": "New York"},
+    {"slug": "dracula", "era": "victorian", "year": 1890, "place": "Transylvania"},
+    {"slug": "biltmore-christmas-eve-1895", "era": "victorian", "year": 1895, "place": "Biltmore"},
+    {"slug": "the-onsen-inn-with-no-electricity", "era": "victorian", "year": 1900, "place": "Japan"},
+    {"slug": "great-smog-of-london", "era": "twentieth", "year": 1952, "place": "London"}
+  ]
+}

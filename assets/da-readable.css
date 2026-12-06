@@ -216,3 +216,6 @@ html{font-size:112.5%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   :root:root[data-theme="day"] body main :is(.card,.ep){background:#fff;border-color:#000}
 }
 @media (max-width:24rem){.da-theme{padding:0 .7rem}}
+
+/* Wordmark logo in the shared top nav (Ian 6 Dec 2026): stays clear in Day mode */
+:root:root[data-theme="day"] body .da-topnav .wm-logo{box-shadow:0 0 0 1px rgba(122,82,0,.45),0 0 10px 2px rgba(122,82,0,.12)}
