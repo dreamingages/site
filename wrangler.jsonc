@@ -16,7 +16,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
     // Only PDF companions go through the Worker (download counting); every other file is served directly.
-    "run_worker_first": ["/companions/*", "/sleep", "/sleep/"]
+    "run_worker_first": ["/companions/*", "/sleep", "/sleep/", "/guides", "/guides/"]
   },
   "durable_objects": { "bindings": [{ "name": "SITE_STATS", "class_name": "SiteStats" }] },
   "migrations": [{ "tag": "v1-site-stats", "new_sqlite_classes": ["SiteStats"] }],

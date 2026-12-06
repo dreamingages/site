@@ -522,21 +522,22 @@ def companions_sections_html(companions, by_slug, eras, samples):
 
 
 def apply_nav(html, is_home=False):
-    """Merge footer 'Free companions' + 'Companion samples' into one Companions link.
-    On the homepage top nav, drop 'Free companion' and point Companions at /companions/."""
+    """Merge footer 'Free companions' + 'Companion samples' into one Episode Guides link.
+    On the homepage top nav, drop 'Free companion' and point Episode Guides at /companions/."""
     html = re.sub(
         r'<a href="/sleep/"[^>]*>Free companions</a>\s*<a href="/companions/"[^>]*>Companion samples</a>',
-        '<a href="/companions/">Companions</a>',
+        '<a href="/companions/">Episode Guides</a>',
         html,
     )
-    html = re.sub(r'(<a href="/companions/"[^>]*>)Companion samples(</a>)', r'\1Companions\2', html)
+    html = re.sub(r'(<a href="/companions/"[^>]*>)Companion samples(</a>)', r'\1Episode Guides\2', html)
+    html = re.sub(r'(<a href="/companions/"[^>]*>)Companions(</a>)', r'\1Episode Guides\2', html)
     html = re.sub(r'<a href="/sleep/"[^>]*>Free companions</a>', '', html)
     if is_home:
         html = re.sub(
             r'<a href="/sleep/\?ref=home-nav">Free companion</a>\s*'
             r'(<a href="/sleep-quiz/\?ref=home-nav">Sleep quiz</a>)\s*'
-            r'<a href="/companions/">Companions</a>',
-            r'\1<a href="/companions/?ref=home-nav">Companions</a>',
+            r'<a href="/companions/">Episode Guides</a>',
+            r'\1<a href="/companions/?ref=home-nav">Episode Guides</a>',
             html,
         )
         html = html.replace('href="/sleep/?ref=home"', 'href="/companions/?ref=home#signup"')

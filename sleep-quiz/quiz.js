@@ -82,8 +82,8 @@
   var root=document.getElementById('quiz'); if(!root) return;
   var ans=[], i=-1, bar=null, io=null, closed=false, cur=null;
   function stickyOff(){ if(bar) bar.classList.remove('on'); if(io){io.disconnect();io=null;} }
-  function stickyOn(){ if(closed) return; if(!bar){ bar=document.createElement('div'); bar.className='sticky-offer'; bar.setAttribute('role','region'); bar.setAttribute('aria-label','Free bedtime companion');
-      bar.innerHTML='<span><b>Free Bedtime Companion</b> + one quiet email a week</span><a class="btn" href="'+KIT+'" target="_blank" rel="noopener">Get it</a><button class="x" type="button" aria-label="Close">\u00d7</button>';
+  function stickyOn(){ if(closed) return; if(!bar){ bar=document.createElement('div'); bar.className='sticky-offer'; bar.setAttribute('role','region'); bar.setAttribute('aria-label','Free episode guide');
+      bar.innerHTML='<span><b>Free Episode Guide</b> + one quiet email a week</span><a class="btn" href="'+KIT+'" target="_blank" rel="noopener">Get it</a><button class="x" type="button" aria-label="Close">\u00d7</button>';
       bar.querySelector('.x').addEventListener('click',function(){closed=true;stickyOff();}); document.body.appendChild(bar);}
     var card=document.getElementById('offer'); if(!card) return;
     io={f:function(){ var r=card.getBoundingClientRect(); bar.classList.toggle('on', r.bottom<0); }, disconnect:function(){ removeEventListener('scroll',io.f); }};
@@ -151,7 +151,7 @@
     h+='</ol>';
     var mt=mailto(best,t.flag); cur={best:best,flag:t.flag};
     h+='<div class="keep"><div class="keep-row"><a class="btn ghost sm" href="'+esc(mt.url)+'" data-mail>\u2709\uFE0F Email my results to myself</a><button class="btn ghost sm" type="button" data-copy>\uD83D\uDCCB Copy my results</button></div><p class="keep-note" role="status" aria-live="polite">Opens your own email app, with the To line left blank. Nothing is sent to us.</p></div>';
-    h+='<div class="offer joined" id="offer"><div class="ok">\u2714 You\u2019re on the list</div><h3>'+esc(OF[best])+'</h3><p>Your free Bedtime Companion library is on its way. Look for an email from hello@dreamingages.com in a minute or two (it may land in Promotions).</p><p class="fine">Every episode and companion is free. Unsubscribe anytime with one click.</p></div>';
+    h+='<div class="offer joined" id="offer"><div class="ok">\u2714 You\u2019re on the list</div><h3>'+esc(OF[best])+'</h3><p>Your free Episode Guide library is on its way. Look for an email from hello@dreamingages.com in a minute or two (it may land in Promotions).</p><p class="fine">Every episode and guide is free. Unsubscribe anytime with one click.</p></div>';
     h+='<div class="sub-h">Stories for tonight</div><div class="eps">';
     p.eps.forEach(function(e){h+='<a class="ep" href="'+YT(e[0])+'" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></span><span><b>'+esc(e[1])+'</b><small>'+esc(e[2])+'</small></span></a>';});
     h+='</div>';
@@ -162,10 +162,11 @@
   }
   function gate(){ stickyOff(); i=Q.length; sending=false;
     swap('<div class="gate"><div class="q-kicker">Your results are ready</div><h2>See your sleep style</h2>'+
-      '<p>Enter your email to see your sleep style, three calm things to try and a story for tonight. We\u2019ll also send you the free Bedtime Companion library.</p>'+
+      '<p>Enter your email to see your sleep style, three calm things to try and a story for tonight. We\u2019ll also send you the free Episode Guide library.</p>'+
       '<form class="gate-form" novalidate><label class="sr" for="gate-email">Email address</label><input id="gate-email" type="email" name="email_address" placeholder="Your email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"><button class="btn" type="submit">Show my results \u2192</button></form>'+
       '<p class="gate-msg" role="alert"></p>'+
-      '<p class="fine">You\u2019ll get the link to the free Bedtime Companion library and an occasional bedtime email from Dreaming Ages, usually when a new episode is ready. Unsubscribe anytime with one click. We never share or sell your email. Your quiz answers stay on this page and aren\u2019t sent with your email. <a href="../privacy/">Privacy</a> \u00b7 Questions? <a href="mailto:hello@dreamingages.com">hello@dreamingages.com</a></p>'+
+      '<p class="fine">Every episode and guide is free. You\u2019ll get the link to the Episode Guide library, plus an occasional email. Unsubscribe anytime with one click. We never share or sell your email.</p>'+
+      '<p class="fine">Already signed up? Your library link is in your first email from <a href="mailto:hello@dreamingages.com">hello@dreamingages.com</a>. Your quiz answers stay on this page and aren\u2019t sent with your email. <a href="../privacy/">Privacy</a></p>'+
       '<button class="linkish" type="button" data-backq>\u2039 Change my answers</button></div>','h2');
   }
   function kitSend(email){
