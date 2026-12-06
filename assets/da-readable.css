@@ -153,7 +153,7 @@ html{font-size:112.5%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Logo header is taller than the old text wordmark, and wraps on a 390px phone.
    Pages with an absolutely positioned top nav (reading lists, gear, etc.) need
    extra body padding so the page card does not sit under the header. */
-body:has(.da-topnav.abs){padding-top:80px}
+body:has(.da-topnav.abs){padding-top:104px}
 @media (max-width:699px){body:has(.da-topnav.abs){padding-top:152px}}
 
 /* 18. Day / Night switch (preview 26 Oct 2026). Night is the default look and is not touched by anything below.
