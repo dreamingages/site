@@ -1,0 +1,37 @@
+/* Dreaming Ages: month-grouped, searchable lists with Show more (/reading/; same paging as /episodes/ and /companions/). */
+.card.wide-reading{max-width:860px}
+.da-find{margin:6px 0 12px}.da-find label{display:block;font-size:14px;margin:0 0 6px;color:#C9B98A}
+.da-find .row{display:flex;gap:10px;flex-wrap:wrap}.da-find input{flex:1 1 240px;min-height:46px}
+.da-find button{min-height:46px;padding:0 18px}
+.da-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.da-jump a{display:inline-block;padding:9px 14px;min-height:40px;border:1px solid rgba(232,220,180,.35);border-radius:999px;font-size:14px;text-decoration:none;color:#F4EEDC;background:rgba(255,255,255,.05)}
+.da-jump a span{opacity:.75;margin-left:4px}.da-jump a:hover,.da-jump a:focus-visible{border-color:#E3C77A;color:#E3C77A}
+.da-jump a[hidden]{display:none}
+.da-grp{margin:0 0 14px;border:1px solid rgba(232,220,180,.18);border-radius:14px;background:rgba(255,255,255,.03);scroll-margin-top:16px}
+.da-grp[hidden],.da-item[hidden]{display:none}
+.da-grp>summary{list-style:none;cursor:pointer;padding:12px 16px;min-height:48px;display:flex;align-items:center}
+.da-grp>summary::-webkit-details-marker,.da-item>summary::-webkit-details-marker{display:none}
+.da-grp>summary:before{content:"▸";color:#E3C77A;margin-right:10px;transition:transform .15s}
+.da-grp[open]>summary:before{transform:rotate(90deg)}
+.da-grp>summary h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;color:#F4EEDC}
+.da-grp>summary h2 small{font-family:Lato,Arial,sans-serif;font-size:13px;font-weight:400;color:#9DA3B8;margin-left:8px}
+.da-grp-body{padding:0 12px 10px}
+.da-item{border-top:1px solid rgba(232,220,180,.12)}
+.da-item>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 6px;min-height:48px}
+.da-item>summary:before{content:"+";color:#E3C77A;width:14px;font-weight:700}
+.da-item[open]>summary:before{content:"–"}
+.da-item>summary .t{flex:1 1 220px;font-size:17px;color:#F4EEDC}
+.da-item>summary .y,.da-item>summary .n{font-size:13px;color:#9DA3B8;white-space:nowrap}
+.da-item .book{margin-left:20px}.da-item .book h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;margin:0 0 4px;color:#F4EEDC;font-weight:600}
+.da-item .more{margin:8px 0 6px 20px;font-size:14px}
+.da-item>summary:focus-visible,.da-grp>summary:focus-visible{outline:2px solid #E3C77A;outline-offset:2px}
+#da-none{padding:14px 4px}.gear{margin:20px 0 6px}
+:root:root[data-theme="day"] .da-jump a{background:rgba(255,255,255,.7);border-color:rgba(122,82,0,.45)}
+:root:root[data-theme="day"] .da-grp{background:rgba(255,255,255,.6);border-color:rgba(122,82,0,.35)}
+:root:root[data-theme="day"] .da-item{border-top-color:rgba(27,35,66,.18)}
+:root:root[data-theme="day"] .da-find label{color:#7a5200}
+@media (max-width:520px){.card.wide-reading{padding:28px 18px 26px}.da-grp>summary h2{font-size:23px}.da-item .book,.da-item .more{margin-left:6px}}
+.da-more{text-align:center;margin:14px 0 6px}.da-more[hidden]{display:none}.da-more .btn{min-height:46px;padding:0 26px;border:0;cursor:pointer}
+.da-grp>h2{margin:18px 0 8px;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:600;color:#F4EEDC}
+.da-grp>h2 small{font-family:Lato,Arial,sans-serif;font-size:13px;font-weight:400;color:#9DA3B8;margin-left:8px}
+.da-grp.mo{border:0;background:none;border-radius:0}.da-grp.mo .da-grp-body{padding:0}
