@@ -175,6 +175,7 @@
     if(MOCK) return new Promise(function(ok,no){ setTimeout(function(){ MOCK==='ok'?ok({status:'success'}):no({kit:1}); },600); });
     if(!window.fetch) return Promise.reject({net:1});
     var fd=new FormData(); fd.append('email_address',email); if(SRC_FIELD) fd.append('fields['+SRC_FIELD+']','sleep-quiz');
+    if(window.daKit) return window.daKit.post(FORM,fd);   // same Kit client as the guide forms: real success only, security check when Kit asks
     var ctl=window.AbortController?new AbortController():null, to=setTimeout(function(){ if(ctl) ctl.abort(); },15000);
     return fetch(FORM,{method:'POST',body:fd,headers:{'Accept':'application/json'},signal:ctl?ctl.signal:undefined}).then(function(r){
       clearTimeout(to);

@@ -69,7 +69,8 @@
       box.className = "da-unlock-ok";
       box.setAttribute("role", "status");
       box.innerHTML =
-        "<p>You're in. Your guides are ready on this device.</p>" +
+        "<p>You're in. Your guides are open on this device.</p>" +
+        "<p>We've also emailed you a confirmation from hello@dreamingages.com. Check your inbox (and Promotions) and click the link, so next week's guide reaches you too.</p>" +
         '<p><a class="btn" href="' + lib + '">Open the Companion Guide library</a></p>';
       f.hidden = true;
       f.insertAdjacentElement("afterend", box);
@@ -101,6 +102,76 @@
     msg.textContent = text;
     return msg;
   }
+
+  /* ---- Kit client (what Kit's own ck.js does) -------------------------------
+     Kit answers a post with status "success", "quarantined" (security check
+     needed) or "failed". A quarantined post only becomes a subscriber after the
+     visitor passes the check in Kit's own page, shown here in a dialog. Only a
+     real success (or a confirmed check) resolves, so only that unlocks. */
+  var KIT_ORIGINS = ["https://app.kit.com", "https://app.convertkit.com"];
+  function uuid() {
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      var r = (Math.random() * 16) | 0;
+      return (c === "x" ? r : (r & 3) | 8).toString(16);
+    });
+  }
+  function guard(url) {
+    return new Promise(function (resolve, reject) {
+      var prev = document.activeElement;
+      var wrap = document.createElement("div");
+      wrap.setAttribute("role", "dialog");
+      wrap.setAttribute("aria-modal", "true");
+      wrap.setAttribute("aria-label", "Quick security check");
+      wrap.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:rgba(5,8,20,.82);display:flex;align-items:center;justify-content:center;padding:12px";
+      var box = document.createElement("div");
+      box.style.cssText = "position:relative;background:#fff;border-radius:12px;width:100%;max-width:440px;height:min(560px,92vh);overflow:hidden";
+      var x = document.createElement("button");
+      x.type = "button"; x.textContent = "Close"; x.setAttribute("aria-label", "Close the security check");
+      x.style.cssText = "position:absolute;top:6px;right:6px;z-index:2;padding:6px 12px;border:1px solid #888;border-radius:999px;background:#fff;color:#222;font:14px Georgia,serif;cursor:pointer";
+      var fr = document.createElement("iframe");
+      fr.title = "Security check"; fr.style.cssText = "border:0;width:100%;height:100%;display:block";
+      fr.src = url;
+      box.appendChild(fr); box.appendChild(x); wrap.appendChild(box); document.body.appendChild(wrap);
+      x.focus();
+      function done(ok) {
+        removeEventListener("message", onMsg); removeEventListener("keydown", onKey);
+        wrap.remove(); if (prev && prev.focus) prev.focus();
+        ok ? resolve() : reject({ kit: 1, closed: 1 });
+      }
+      function onMsg(e) {
+        if (KIT_ORIGINS.indexOf(e.origin) < 0 || e.source !== fr.contentWindow) return;
+        if (e.data && e.data.name === "ckjs:guard:confirmed") done(true);
+      }
+      function onKey(e) { if (e.key === "Escape") done(false); }
+      x.addEventListener("click", function () { done(false); });
+      addEventListener("message", onMsg); addEventListener("keydown", onKey);
+    });
+  }
+  function kitPost(action, fd) {
+    if (!window.fetch) return Promise.reject({ net: 1 });
+    fd.append("token", ""); fd.append("referrer", document.referrer || "");
+    fd.append("host", location.href); fd.append("search", location.search);
+    fd.append("user", uuid()); fd.append("ckjs_version", "6");
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    return fetch(action || "https://app.kit.com/forms/10038283/subscriptions", {
+      method: "POST", body: fd, headers: { Accept: "application/json", "X-CKJS-Version": "6" },
+      signal: ctl ? ctl.signal : undefined
+    }).then(
+      function (r) {
+        clearTimeout(to);
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          var s = j && j.status;
+          if (r.ok && s === "success") return j;
+          if (r.ok && s === "quarantined" && j.url && /^https:\/\/app\.(kit|convertkit)\.com\//.test(j.url)) return guard(j.url).then(function () { return j; });
+          throw { kit: 1 };
+        });
+      },
+      function () { clearTimeout(to); throw { net: 1 }; }
+    );
+  }
+  window.daKit = { post: kitPost };
+
   function wireForms() {
     document.querySelectorAll("form.kit-placeholder, form[data-sv-form]").forEach(function (f) {
       if (f.getAttribute("data-da-wired")) return;
@@ -123,22 +194,16 @@
         }
         var fd = new FormData(f);
         var action = f.getAttribute("action") || "https://app.kit.com/forms/10038283/subscriptions";
-        fetch(action, { method: "POST", body: fd, headers: { Accept: "application/json" } })
-          .then(function (r) {
-            return r.json().catch(function () { return {}; }).then(function (j) {
-              var status = j && j.status;
-              if (status === "quarantined" && j.url) {
-                window.location = j.url;
-                return;
-              }
-              if (!(r.ok && status === "success")) throw { kit: 1 };
-              arm();
-            });
-          })
-          .catch(function () {
+        kitPost(action, fd)
+          .then(function () { arm(); })
+          .catch(function (err) {
             failMsg(
               f,
-              "That didn’t go through. Please check your email address and try again. If it keeps happening, write to hello@dreamingages.com."
+              err && err.net
+                ? "We couldn’t reach our email service just now. Please check your connection and try again. If it keeps happening, write to hello@dreamingages.com."
+                : err && err.closed
+                ? "The security check wasn’t finished, so nothing was sent. Please try again."
+                : "That didn’t go through. Please check your email address and try again. If it keeps happening, write to hello@dreamingages.com."
             );
             if (btn) {
               btn.disabled = false;
@@ -150,7 +215,7 @@
   }
   function boot() {
     if (on()) unlock();
-    else if (/^\/welcome\/?$/.test(location.pathname)) arm();
+    else if (/^\/welcome\/?$/.test(location.pathname) && /^https:\/\/(app|[a-z0-9-]+)\.(kit|convertkit)\.com\//.test(document.referrer || "")) arm();   // only when Kit just sent the visitor here, never for a plain visit
     wireForms();
   }
 
