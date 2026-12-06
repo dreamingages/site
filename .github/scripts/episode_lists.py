@@ -105,7 +105,7 @@ def is_indexable(html):
 
 
 def _strip(s):
-    return re.sub(r"<[^>]+>", "", s or "").replace("&amp;", "&").strip()
+    return _html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
 
 
 def _duration_words(html):
