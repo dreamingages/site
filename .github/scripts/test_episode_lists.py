@@ -138,7 +138,45 @@ class Months(unittest.TestCase):
         self.assertIn("data-search", js)
         self.assertIn("da-show-more", js)
         # search path shows matches even when idx >= shown
-        self.assertIn("s?!ok:(idx>=shown)", js.replace(" ", ""))
+        self.assertIn("s?!ok:(!pinned&&idx>=shown)", js.replace(" ", ""))
+        self.assertIn("open-now-item", js)
+        self.assertIn("section.open-now", js)
+
+class CompanionsList(unittest.TestCase):
+    def test_featured_open_guides_have_download_and_no_episode_numbers_or_sample(self):
+        samples = {"ancient-greece", "feudal-japan", "egypt"}
+        comps = [
+            {"slug": "ancient-greece", "title": "Ancient Greece", "upload": "2026-10-20T00:00:00Z", "episode": 4},
+            {"slug": "feudal-japan", "title": "Feudal Japan", "upload": "2026-10-15T00:00:00Z", "episode": 3},
+            {"slug": "egypt", "title": "Ancient Egypt", "upload": "2026-10-10T00:00:00Z", "episode": 2},
+            {"slug": "vikings", "title": "The Vikings", "upload": "2026-10-22T00:00:00Z", "episode": 5},
+            {"slug": "hampton-court-kitchens", "title": "Tudor Kitchen", "upload": "2026-12-05T17:00:00-05:00"},
+        ]
+        html, months = L.companions_sections_html(comps, {}, [], samples, featured=True)
+        self.assertIn('id="open-now"', html)
+        self.assertIn("Open now, no sign-up needed", html)
+        self.assertNotIn("Try one free", html)
+        self.assertNotIn("free sample", html)
+        self.assertNotIn("Try a free", html)
+        self.assertNotRegex(html, r"Episode 0?\d+")
+        # featured order newest-first among the open three
+        g, j, e = (html.find("Ancient Greece"), html.find("Feudal Japan"), html.find("Ancient Egypt"))
+        self.assertTrue(0 < g < j < e, (g, j, e))
+        self.assertIn('href="/companions/ancient-greece.pdf">Download</a>', html)
+        self.assertIn('href="/companions/feudal-japan.pdf">Download</a>', html)
+        self.assertIn('href="/companions/egypt.pdf">Download</a>', html)
+        # not repeated in the dated list
+        self.assertEqual(html.count("/companions/ancient-greece.pdf"), 1)
+        self.assertEqual(html.count("/companions/vikings.pdf") + html.count("ref=comp-vikings"), 1)
+        self.assertIn("Get it free by email", html)
+        self.assertIn("The Vikings", html)
+        self.assertIn("December 2026", html)
+        self.assertIn('open-now-item', html)
+        # Vikings stays in the month list, not the featured card
+        feat = html.split('<section class="month"')[0]
+        self.assertNotIn("The Vikings", feat)
+        self.assertIn("The Vikings", html[len(feat):])
+
 
 
 if __name__ == "__main__":

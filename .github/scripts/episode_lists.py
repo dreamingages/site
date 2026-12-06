@@ -289,7 +289,7 @@ def catalog_css():
         ".da-filter:focus{outline:2px solid #E3C77A;outline-offset:2px}"
         ".da-status{min-height:1.2em;text-align:center;font-size:.88rem;color:#9aa1c2;margin:0 0 8px}"
         "label.da-fl{display:block;text-align:left;font-size:.85rem;color:#a9b3d6;margin:0 0 6px}"
-        "section.month,section.era{margin:0 0 1.6em}section.month[hidden],section.era[hidden],.era-item[hidden],.ep[hidden]{display:none}"
+        'section.month,section.era{margin:0 0 1.6em}section.month[hidden],section.era[hidden],section.open-now[hidden],.era-item[hidden],.ep[hidden]{display:none}section.open-now{margin:0 0 1.8em;padding:16px 16px 8px;border-radius:14px;background:rgba(217,201,143,.08);border:1px solid rgba(217,201,143,.28)}section.open-now h2{margin:0 0 .5em;text-align:center;font-size:1.05rem;font-weight:normal;letter-spacing:.02em;color:#e8e4d8}section.open-now .eps.catalog li:first-child{border-top:0}:root:root[data-theme="day"] section.open-now{background:rgba(122,82,0,.07);border-color:rgba(122,82,0,.28)}:root:root[data-theme="day"] section.open-now h2{color:#1b2342}:root:root[data-theme="day"] .eps.catalog a.getit{color:#7a5200;border-color:rgba(122,82,0,.5)}:root:root[data-theme="day"] .eps.catalog a.getit:hover{background:rgba(122,82,0,.08);color:#5a3c00}'
         "section.month h2,section.era h2{margin:1.2em 0 .6em;text-align:left}"
         ".da-more{text-align:center;margin:1.2em 0 0}"
         ".da-more .btn{background:transparent;color:#f0e3b4;border:1px solid rgba(217,201,143,.55);box-shadow:none;"
@@ -316,7 +316,8 @@ def filter_js():
 (function(){{
   var q=document.getElementById("da-filter");
   var items=[].slice.call(document.querySelectorAll("[data-search]"));
-  var sections=document.querySelectorAll("section.month, section.era");
+  var dated=items.filter(function(el){{return !el.classList.contains("open-now-item")}});
+  var sections=document.querySelectorAll("section.month, section.era, section.open-now");
   var status=document.getElementById("da-filter-status");
   var more=document.getElementById("da-show-more");
   var wrap=more && (more.closest(".da-more") || more);
@@ -325,16 +326,18 @@ def filter_js():
   function run(){{
     var s=q ? (q.value||"").trim().toLowerCase() : "";
     var matches=0;
-    items.forEach(function(el, idx){{
+    items.forEach(function(el){{
       var ok=!s || (el.getAttribute("data-search")||"").indexOf(s)!==-1;
       if(ok) matches++;
-      el.hidden = s ? !ok : (idx>=shown);
+      var pinned=el.classList.contains("open-now-item");
+      var idx=dated.indexOf(el);
+      el.hidden = s ? !ok : (!pinned && idx>=shown);
     }});
     sections.forEach(function(sec){{
       sec.hidden=!sec.querySelector("[data-search]:not([hidden])");
     }});
     if(status) status.textContent=s ? (matches===1 ? "1 match" : matches+" matches") : "";
-    if(wrap) wrap.hidden = !!s || shown>=items.length;
+    if(wrap) wrap.hidden = !!s || shown>=dated.length;
   }}
   if(more) more.addEventListener("click", function(){{ shown+=STEP; run(); }});
   if(q) q.addEventListener("input", run);
@@ -476,29 +479,50 @@ def companion_label(c):
 
 
 def companion_search(c, month, place=""):
-    bits = [c.get("title") or "", c.get("slug", "").replace("-", " "), (month or {}).get("label") or "", place, companion_label(c)]
+    bits = [c.get("title") or "", c.get("slug", "").replace("-", " "), (month or {}).get("label") or "", place]
     return " ".join(bits).lower()
 
 
-def companion_li(c, month, samples, place=""):
+def companion_li(c, month, samples, place="", *, open_download=False, pinned=False):
+    """List row. Episode numbers are never shown. open_download: title + Download button to the PDF.
+    pinned: featured 'open now' row (not paged by Show more). Library rows use a title PDF link."""
     title = _html.escape(c["title"])
-    lab = companion_label(c)
-    lab_html = f' <span class="small">· {_html.escape(lab)}</span>' if lab else ""
     search = _html.escape(companion_search(c, month, place), quote=True)
-    if c.get("slug") in samples:
-        extra = ' <span class="small">· PDF</span> <span class="open">· free sample</span>'
+    pin = " open-now-item" if pinned else ""
+    slug = _html.escape(c["slug"])
+    if open_download or pinned:
         return (
-            f'<li class="era-item" data-search="{search}"><span class="comp-main">'
-            f'<a href="/companions/{c["slug"]}.pdf">{title}</a>{lab_html}{extra}</span></li>'
+            f'<li class="era-item{pin}" data-search="{search}"><span class="comp-main">{title}</span>'
+            f'<a class="getit" href="/companions/{slug}.pdf">Download</a></li>'
+        )
+    if c.get("slug") in samples:
+        return (
+            f'<li class="era-item{pin}" data-search="{search}"><span class="comp-main">'
+            f'<a href="/companions/{slug}.pdf">{title}</a></span></li>'
         )
     return (
-        f'<li class="era-item" data-search="{search}"><span class="comp-main">{title}{lab_html}</span>'
-        f'<a class="getit" href="/companions/?ref=comp-{_html.escape(c["slug"])}#signup">Get it free by email</a></li>'
+        f'<li class="era-item{pin}" data-search="{search}"><span class="comp-main">{title}</span>'
+        f'<a class="getit" href="/companions/?ref=comp-{slug}#signup">Get it free by email</a></li>'
     )
 
 
-def companions_sections_html(companions, by_slug, eras, samples):
-    """Group public companions by YouTube/page upload month (not historical era)."""
+def featured_open_html(items, samples):
+    """Open-now card: newest first, Download buttons, no episode numbers or 'sample' wording."""
+    if not items:
+        return ""
+    lis = "\n".join(
+        companion_li(c, c.get("month"), samples, c.get("place") or "", pinned=True) for c in items
+    )
+    return (
+        '<section class="open-now" id="open-now" aria-labelledby="open-now-h">'
+        '<h2 id="open-now-h">Open now, no sign-up needed</h2>'
+        f'<ul class="eps catalog">\n{lis}\n</ul></section>'
+    )
+
+
+def companions_sections_html(companions, by_slug, eras, samples, featured=False):
+    """Group public companions by YouTube/page upload month (not historical era).
+    featured=True: open guides (samples) go in a card at the top and are omitted from the dated list."""
     def key(c):
         return c.get("upload") or c.get("air_utc") or "", c.get("slug", "")
     items = []
@@ -508,8 +532,14 @@ def companions_sections_html(companions, by_slug, eras, samples):
         month = month_meta(parse_upload(upload))
         items.append({**c, "month": month, "place": rec.get("place") or "", "upload": upload})
     items.sort(key=key, reverse=True)
-    grouped = group_by_month(items)
     parts = ["<!-- LIBRARY:START -->"]
+    rest = items
+    if featured and samples:
+        open_set = set(samples)
+        featured_items = [c for c in items if c.get("slug") in open_set]
+        rest = [c for c in items if c.get("slug") not in open_set]
+        parts.append(featured_open_html(featured_items, samples))
+    grouped = group_by_month(rest)
     for month, ents in grouped:
         lis = "\n".join(companion_li(c, month, samples, c.get("place") or "") for c in ents)
         parts.append(
