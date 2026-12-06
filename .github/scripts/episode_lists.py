@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Build the Dreaming Ages /episodes/ hub and the homepage "Latest episodes" list
-from the episode pages already in the site checkout, plus a small era catalog.
+from the episode pages already in the site checkout.
 
-New indexable episode pages are picked up automatically (the old hub was only
-rewritten when refresh_episode_page.py ran seo_page_fix.fix_hub, so a page
-released on its own — as Hampton Court Kitchens was on 5-6 Dec 2026 — never
-appeared on /episodes/). Standard library only.
+Lists on /episodes/ and /companions/ are grouped by YouTube publish month
+(JSON-LD uploadDate, newest first), with instant search and a Show more
+button (12 at a time). New indexable episode pages are picked up automatically
+(the old hub was only rewritten when refresh_episode_page.py ran
+seo_page_fix.fix_hub, so a page released on its own — as Hampton Court
+Kitchens was on 5-6 Dec 2026 — never appeared on /episodes/). Standard library only.
 """
 from __future__ import annotations
-import html as _html, json, os, re, sys
+import calendar, html as _html, json, os, re, sys
+from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -128,6 +131,55 @@ def _home_title(title):
     return re.sub(r"\s{2,}", " ", t).strip(" -–—|·:,")
 
 
+
+SHOW_MORE_STEP = 12
+JUMP_NAV_RX = re.compile(r'<nav aria-label="Jump to (?:era|month)">.*?</nav>', re.S)
+
+
+def parse_upload(s):
+    """Parse a YouTube/JSON-LD uploadDate or an ISO air_utc. Returns an aware or naive datetime, or None."""
+    if not s:
+        return None
+    s = str(s).strip()
+    try:
+        return datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        m = re.match(r"(\d{4})-(\d{2})-(\d{2})", s)
+        return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+
+
+def month_meta(dt):
+    if dt is None:
+        return {"id": "undated", "label": "Date to be announced", "year": 0, "month": 0, "order": 0}
+    return {
+        "id": f"{dt.year}-{dt.month:02d}",
+        "label": f"{calendar.month_name[dt.month]} {dt.year}",
+        "year": dt.year,
+        "month": dt.month,
+        "order": dt.year * 100 + dt.month,
+    }
+
+
+def group_by_month(items):
+    """Group already-newest-first items by publish month. Newest month first. Undated last."""
+    groups = {}
+    for it in items:
+        meta = month_meta(parse_upload(it.get("upload") or it.get("air_utc") or ""))
+        mid = meta["id"]
+        if mid not in groups:
+            groups[mid] = (meta, [])
+        groups[mid][1].append(it)
+    keys = sorted(groups, key=lambda i: groups[i][0].get("order", 0), reverse=True)
+    return [(groups[k][0], groups[k][1]) for k in keys]
+
+
+def show_more_html():
+    return (
+        f'<p class="da-more" hidden><button type="button" class="btn ghost" id="da-show-more" data-step="{SHOW_MORE_STEP}">'
+        "Show more</button></p>"
+    )
+
+
 def collect_episodes(site_root, catalog=None, include_noindex_with_video=False):
     """Every episode page under site_root/episodes/<slug>/index.html.
 
@@ -170,13 +222,14 @@ def collect_episodes(site_root, catalog=None, include_noindex_with_video=False):
         thumb = f"/img/yt/{vid}-320.webp" if vid else ""
         if vid and not (site_root / "img" / "yt" / f"{vid}-320.webp").is_file():
             thumb = f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg"
+        upload = um.group(1) if um else ""
+        month = month_meta(parse_upload(upload))
         search = " ".join(
             x for x in (
                 title,
                 slug_dir.name.replace("-", " "),
-                era["label"],
                 rec.get("place") or "",
-                str(rec["year"]) if rec.get("year") else "",
+                month["label"],
             ) if x
         ).lower()
         out.append({
@@ -186,11 +239,12 @@ def collect_episodes(site_root, catalog=None, include_noindex_with_video=False):
             "vid": vid,
             "href": href,
             "indexable": indexable,
-            "upload": um.group(1) if um else "",
+            "upload": upload,
             "seconds": sec,
             "duration_home": (lambda s: None if s is None else (f"{((s+30)//60)//60} hr {((s+30)//60)%60} min" if (s+30)//60 >= 60 else f"{(s+30)//60} min"))(sec),
             "duration_hub": about,
             "era": era,
+            "month": month,
             "place": rec.get("place") or "",
             "year": rec.get("year"),
             "search": search,
@@ -232,13 +286,17 @@ def catalog_css():
         ".da-filter{width:100%;box-sizing:border-box;margin:0 0 12px;padding:12px 14px;border-radius:8px;"
         "border:1px solid #3a4470;background:#0b1022;color:#e8e4d8;font:inherit}"
         ".da-filter:focus{outline:2px solid #E3C77A;outline-offset:2px}"
-        ".da-jumps{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin:0 0 1.2em;padding:0;list-style:none}"
-        ".da-jumps a{color:#d9c98f;text-decoration:none;border-bottom:1px solid rgba(217,201,143,.45);font-size:.95rem}"
-        ".da-jumps a:hover,.da-jumps a:focus{color:#f0e3b4}"
         ".da-status{min-height:1.2em;text-align:center;font-size:.88rem;color:#9aa1c2;margin:0 0 8px}"
         "label.da-fl{display:block;text-align:left;font-size:.85rem;color:#a9b3d6;margin:0 0 6px}"
-        "section.era{margin:0 0 1.6em}section.era[hidden],.era-item[hidden]{display:none}"
-        "section.era h2{margin:1.2em 0 .6em;text-align:left}"
+        "section.month,section.era{margin:0 0 1.6em}section.month[hidden],section.era[hidden],.era-item[hidden],.ep[hidden]{display:none}"
+        "section.month h2,section.era h2{margin:1.2em 0 .6em;text-align:left}"
+        ".da-more{text-align:center;margin:1.2em 0 0}"
+        ".da-more .btn{background:transparent;color:#f0e3b4;border:1px solid rgba(217,201,143,.55);box-shadow:none;"
+        "cursor:pointer;font:inherit;padding:11px 20px;border-radius:999px}"
+        ".da-more .btn:hover,.da-more .btn:focus-visible{background:rgba(217,201,143,.12)}"
+        ':root:root[data-theme="day"] .da-filter{background:#fff;color:#1b2342;border-color:rgba(27,35,66,.2)}'
+        ':root:root[data-theme="day"] .da-more .btn{color:#7a5200;border-color:rgba(122,82,0,.5)}'
+        ':root:root[data-theme="day"] .da-more .btn:hover,:root:root[data-theme="day"] .da-more .btn:focus-visible{background:rgba(122,82,0,.08)}'
         ".eps.catalog{list-style:none;padding:0;margin:0;text-align:left}"
         ".eps.catalog li,.eps.catalog .era-item{display:grid;grid-template-columns:1fr auto;gap:6px 12px;"
         "align-items:baseline;padding:8px 0;border-top:1px solid rgba(169,179,214,.10)}"
@@ -252,20 +310,35 @@ def catalog_css():
 
 
 def filter_js():
-    return """<script id="da-catalog-filter">
-(function(){
-  var q=document.getElementById("da-filter"); if(!q) return;
-  var items=document.querySelectorAll("[data-search]");
-  var sections=document.querySelectorAll("section.era");
+    step = SHOW_MORE_STEP
+    return f"""<script id="da-catalog-filter">
+(function(){{
+  var q=document.getElementById("da-filter");
+  var items=[].slice.call(document.querySelectorAll("[data-search]"));
+  var sections=document.querySelectorAll("section.month, section.era");
   var status=document.getElementById("da-filter-status");
-  function run(){
-    var s=(q.value||"").trim().toLowerCase(), n=0;
-    items.forEach(function(el){ var ok=!s || (el.getAttribute("data-search")||"").indexOf(s)!==-1; el.hidden=!ok; if(ok) n++; });
-    sections.forEach(function(sec){ sec.hidden=!sec.querySelector("[data-search]:not([hidden])"); });
-    if(status) status.textContent=s ? (n===1 ? "1 match" : n+" matches") : "";
-  }
-  q.addEventListener("input", run);
-})();
+  var more=document.getElementById("da-show-more");
+  var wrap=more && (more.closest(".da-more") || more);
+  var STEP=(more && parseInt(more.getAttribute("data-step"),10)) || {step};
+  var shown=STEP;
+  function run(){{
+    var s=q ? (q.value||"").trim().toLowerCase() : "";
+    var matches=0;
+    items.forEach(function(el, idx){{
+      var ok=!s || (el.getAttribute("data-search")||"").indexOf(s)!==-1;
+      if(ok) matches++;
+      el.hidden = s ? !ok : (idx>=shown);
+    }});
+    sections.forEach(function(sec){{
+      sec.hidden=!sec.querySelector("[data-search]:not([hidden])");
+    }});
+    if(status) status.textContent=s ? (matches===1 ? "1 match" : matches+" matches") : "";
+    if(wrap) wrap.hidden = !!s || shown>=items.length;
+  }}
+  if(more) more.addEventListener("click", function(){{ shown+=STEP; run(); }});
+  if(q) q.addEventListener("input", run);
+  run();
+}})();
 </script>"""
 
 
@@ -286,7 +359,7 @@ def jumps_html(used_eras):
     return f'<nav aria-label="Jump to era"><ul class="da-jumps">{links}</ul></nav>'
 
 
-def filter_chrome(placeholder="Search titles, places and eras", label="Search"):
+def filter_chrome(placeholder="Search titles and places", label="Search"):
     return (
         '<form role="search" action="#" method="get" onsubmit="return false">'
         f'<label class="da-fl" for="da-filter">{_html.escape(label)}</label>'
@@ -324,13 +397,13 @@ def hub_card(ep):
 
 
 def episodes_sections_html(episodes):
-    grouped = group_by_era(episodes)
+    grouped = group_by_month(episodes)
     parts = ["<!--EPISODES:START-->"]
-    for era, items in grouped:
-        cards = "".join(hub_card(ep) for ep in items)  # items already newest-first overall; keep that order within the era
+    for month, items in grouped:
+        cards = "".join(hub_card(ep) for ep in items)
         parts.append(
-            f'<section class="era" id="era-{_html.escape(era["id"])}">'
-            f'<h2>{_html.escape(era["label"])}</h2>'
+            f'<section class="month" id="month-{_html.escape(month["id"])}">'
+            f'<h2>{_html.escape(month["label"])}</h2>'
             f'<div class="grid">{cards}</div></section>'
         )
     parts.append("<!--EPISODES:END-->")
@@ -357,16 +430,22 @@ def ensure_filter_js(html):
 
 
 def rebuild_episodes_hub(hub_html, site_root, episodes=None):
-    """Rewrite the /episodes/ list as era groups with search, from every public episode page."""
+    """Rewrite the /episodes/ list as publish-month groups with search and Show more, from every public episode page."""
     episodes = episodes if episodes is not None else collect_episodes(site_root)
-    sections, eras = episodes_sections_html(episodes)
-    chrome = '<div class="da-catalog">' + filter_chrome("Search titles, places and eras", "Search episodes") + jumps_html(eras)
-    body = chrome + sections + "</div>"
-    if 'id="da-filter"' in hub_html and HUB_MARK_RX.search(hub_html):
+    sections, _months = episodes_sections_html(episodes)
+    chrome = '<div class="da-catalog">' + filter_chrome("Search titles and places", "Search episodes")
+    body = chrome + sections + show_more_html() + "</div>"
+    if HUB_MARK_RX.search(hub_html):
         new = HUB_MARK_RX.sub(sections, hub_html, count=1)
-        new = re.sub(r'<nav aria-label="Jump to era">.*?</nav>', jumps_html(eras), new, count=1, flags=re.S)
-    elif HUB_MARK_RX.search(hub_html):
-        new = HUB_MARK_RX.sub(body, hub_html, count=1)
+        new = JUMP_NAV_RX.sub("", new)
+        new = new.replace('placeholder="Search titles, places and eras"', 'placeholder="Search titles and places"')
+        if 'id="da-show-more"' in new:
+            new = re.sub(r'<p class="da-more"[^>]*>.*?</p>', show_more_html(), new, count=1, flags=re.S)
+        else:
+            new = new.replace("<!--EPISODES:END-->", "<!--EPISODES:END-->" + show_more_html(), 1)
+        if 'class="da-catalog"' not in new:
+            new = new.replace("<!--EPISODES:START-->", chrome + "<!--EPISODES:START-->", 1)
+            new = new.replace("<!--EPISODES:END-->", "<!--EPISODES:END--></div>", 1)
     elif HUB_GRID_RX.search(hub_html):
         new = HUB_GRID_RX.sub(body, hub_html, count=1)
     else:
@@ -385,16 +464,16 @@ def companion_label(c):
     return ""
 
 
-def companion_search(c, era, place=""):
-    bits = [c.get("title") or "", c.get("slug", "").replace("-", " "), era.get("label") or "", place, companion_label(c)]
+def companion_search(c, month, place=""):
+    bits = [c.get("title") or "", c.get("slug", "").replace("-", " "), (month or {}).get("label") or "", place, companion_label(c)]
     return " ".join(bits).lower()
 
 
-def companion_li(c, era, samples, place=""):
+def companion_li(c, month, samples, place=""):
     title = _html.escape(c["title"])
     lab = companion_label(c)
     lab_html = f' <span class="small">· {_html.escape(lab)}</span>' if lab else ""
-    search = _html.escape(companion_search(c, era, place), quote=True)
+    search = _html.escape(companion_search(c, month, place), quote=True)
     if c.get("slug") in samples:
         extra = ' <span class="small">· PDF</span> <span class="open">· free sample</span>'
         return (
@@ -408,22 +487,23 @@ def companion_li(c, era, samples, place=""):
 
 
 def companions_sections_html(companions, by_slug, eras, samples):
-    # newest first overall: prefer air_utc / a supplied upload, then leave input order
+    """Group public companions by YouTube/page upload month (not historical era)."""
     def key(c):
         return c.get("upload") or c.get("air_utc") or "", c.get("slug", "")
     items = []
     for c in companions:
         rec = by_slug.get(c["slug"]) or {}
-        era = era_for(c["slug"], c.get("title") or "", rec.get("year") or year_from_title(c.get("title") or ""), by_slug, eras)
-        items.append({**c, "era": era, "place": rec.get("place") or "", "upload": c.get("upload") or c.get("air_utc") or ""})
+        upload = c.get("upload") or c.get("air_utc") or ""
+        month = month_meta(parse_upload(upload))
+        items.append({**c, "month": month, "place": rec.get("place") or "", "upload": upload})
     items.sort(key=key, reverse=True)
-    grouped = group_by_era(items)
+    grouped = group_by_month(items)
     parts = ["<!-- LIBRARY:START -->"]
-    for era, ents in grouped:
-        lis = "\n".join(companion_li(c, era, samples, c.get("place") or "") for c in ents)
+    for month, ents in grouped:
+        lis = "\n".join(companion_li(c, month, samples, c.get("place") or "") for c in ents)
         parts.append(
-            f'<section class="era" id="era-{_html.escape(era["id"])}">'
-            f'<h2>{_html.escape(era["label"])}</h2>'
+            f'<section class="month" id="month-{_html.escape(month["id"])}">'
+            f'<h2>{_html.escape(month["label"])}</h2>'
             f'<ul class="eps catalog">\n{lis}\n</ul></section>'
         )
     parts.append("<!-- LIBRARY:END -->")

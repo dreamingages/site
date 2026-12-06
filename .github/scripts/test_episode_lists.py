@@ -46,7 +46,8 @@ class Catalog(unittest.TestCase):
         self.assertEqual(ham["title"], "Fall Asleep in a Tudor Kitchen, 1540 | History for Sleep 🌙")
         self.assertEqual(ham["vid"], "kKru6_lNwl8")
         self.assertIn("kKru6_lNwl8-320.webp", ham["thumb"])
-        self.assertEqual(ham["era"]["id"], "renaissance")
+        self.assertTrue(ham["upload"].startswith("2026-12-05"))
+        self.assertEqual(ham["month"]["label"], "December 2026")
     def test_hub_rebuild_includes_every_indexable_page(self):
         if not SITE.exists():
             self.skipTest("site checkout missing")
@@ -58,6 +59,12 @@ class Catalog(unittest.TestCase):
         self.assertIn("Fall Asleep in a Tudor Kitchen, 1540", new)
         self.assertIn("kKru6_lNwl8-320.webp", new)
         self.assertIn('id="da-filter"', new)
+        self.assertIn("December 2026", new)
+        self.assertIn('id="month-2026-12"', new)
+        self.assertNotIn("Jump to era", new)
+        self.assertNotIn('id="era-ancient"', new)
+        self.assertIn('id="da-show-more"', new)
+        self.assertIn("Show more", new)
     def test_new_indexable_page_is_not_missed(self):
         if not SITE.exists():
             self.skipTest("site checkout missing")
@@ -80,9 +87,12 @@ class Catalog(unittest.TestCase):
             slugs = [e["slug"] for e in eps]
             self.assertIn("zz-new-test-episode", slugs, "a new indexable page must appear without a catalog edit")
             self.assertIn("hampton-court-kitchens", slugs)
-            # inferred era for 1999 title
             new = [e for e in eps if e["slug"]=="zz-new-test-episode"][0]
-            self.assertEqual(new["era"]["id"], "victorian")  # 1899 in the title
+            # uploadDate was copied from Hampton, so it groups with December 2026
+            self.assertEqual(new["month"]["label"], "December 2026")
+            hub = L.rebuild_episodes_hub("<div class=\"grid\"></div>", root, eps)
+            self.assertIn("zz-new-test-episode", hub)
+            self.assertIn("December 2026", hub)
     def test_homepage_is_six_plus_button(self):
         if not SITE.exists():
             self.skipTest("site checkout missing")
@@ -103,6 +113,30 @@ class Catalog(unittest.TestCase):
         self.assertIn("hampton-court-kitchens", sec)
         self.assertIn("mont-saint-michel-1228", sec)
         self.assertIn(hero, new)
+
+class Months(unittest.TestCase):
+    def test_parse_and_group_newest_month_first(self):
+        items = [
+            {"slug": "a", "upload": "2026-11-30T17:00:00-05:00"},
+            {"slug": "b", "upload": "2026-12-05T17:00:00-05:00"},
+            {"slug": "c", "upload": "2026-12-02T17:00:00-05:00"},
+            {"slug": "d", "upload": "2026-10-06T18:56:14-07:00"},
+            {"slug": "e", "upload": ""},
+        ]
+        grouped = L.group_by_month(items)
+        labels = [g[0]["label"] for g in grouped]
+        self.assertEqual(labels, ["December 2026", "November 2026", "October 2026", "Date to be announced"])
+        self.assertEqual([i["slug"] for i in grouped[0][1]], ["b", "c"])
+        self.assertEqual(L.month_meta(L.parse_upload("2026-11-27T22:00:00Z"))["label"], "November 2026")
+
+    def test_filter_js_pages_and_searches_all(self):
+        js = L.filter_js()
+        self.assertIn("shown", js)
+        self.assertIn("data-search", js)
+        self.assertIn("da-show-more", js)
+        # search path shows matches even when idx >= shown
+        self.assertIn("s?!ok:(idx>=shown)", js.replace(" ", ""))
+
 
 if __name__ == "__main__":
     unittest.main()
