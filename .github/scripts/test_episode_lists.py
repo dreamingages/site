@@ -43,7 +43,7 @@ class Catalog(unittest.TestCase):
         self.assertIn("hampton-court-kitchens", slugs)
         self.assertEqual(slugs[0], "hampton-court-kitchens")
         ham = eps[0]
-        self.assertEqual(ham["title"], "Fall Asleep in a Tudor Kitchen, 1540 | History for Sleep 🌙")
+        self.assertEqual(ham["title"], "Fall Asleep in Hampton Court's Kitchens, 1540 | History for Sleep 🌙")
         self.assertEqual(ham["vid"], "kKru6_lNwl8")
         self.assertIn("kKru6_lNwl8-320.webp", ham["thumb"])
         self.assertTrue(ham["upload"].startswith("2026-12-05"))
@@ -56,7 +56,7 @@ class Catalog(unittest.TestCase):
         for e in eps:
             if e["indexable"]:
                 self.assertIn(f'/episodes/{e["slug"]}/', new, e["slug"])
-        self.assertIn("Fall Asleep in a Tudor Kitchen, 1540", new)
+        self.assertIn("Fall Asleep in Hampton Court's Kitchens, 1540", new)
         self.assertIn("kKru6_lNwl8-320.webp", new)
         self.assertIn('id="da-filter"', new)
         self.assertIn("December 2026", new)
@@ -78,7 +78,7 @@ class Catalog(unittest.TestCase):
             dest = root / "episodes" / "zz-new-test-episode"
             dest.mkdir(parents=True)
             html = src.read_text(encoding="utf-8").replace("hampton-court-kitchens", "zz-new-test-episode")
-            html = html.replace("Fall Asleep in a Tudor Kitchen, 1540 | History for Sleep 🌙", "Brand New Test Episode, 1899 | History for Sleep 🌙")
+            html = html.replace("Fall Asleep in Hampton Court's Kitchens, 1540 | History for Sleep 🌙", "Brand New Test Episode, 1899 | History for Sleep 🌙")
             html = html.replace("kKru6_lNwl8", "AAAAAAAAAAA")
             (dest / "index.html").write_text(html, encoding="utf-8")
             # also include hampton so the function has a catalog hit + a missing slug
@@ -181,10 +181,10 @@ class CompanionsList(unittest.TestCase):
 
 class ListTitles(unittest.TestCase):
     def test_list_title_strips_youtube_suffix_only(self):
-        self.assertEqual(L.list_title("Fall Asleep in a Tudor Kitchen, 1540 | History for Sleep 🌙"),
-                         "Fall Asleep in a Tudor Kitchen, 1540")
-        self.assertEqual(L.list_title("What Life Was Like in Medieval Venice | History for Sleep"),
-                         "What Life Was Like in Medieval Venice")
+        self.assertEqual(L.list_title("Fall Asleep in Hampton Court's Kitchens, 1540 | History for Sleep 🌙"),
+                         "Fall Asleep in Hampton Court's Kitchens, 1540")
+        self.assertEqual(L.list_title("Fall Asleep on the Canals of Venice, 1600 | History for Sleep"),
+                         "Fall Asleep on the Canals of Venice, 1600")
         self.assertEqual(L.list_title("What Was Life Like at Machu Picchu? | Inca History for Sleep"),
                          "What Was Life Like at Machu Picchu?")
         # mid-title "History for Sleep" stays
