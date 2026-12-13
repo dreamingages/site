@@ -14,7 +14,7 @@ uploadDate, so a newly added episode page cannot be left off the hub. The YouTub
 the "Tonight's newest episode" hero block. Thumbnails
 img/yt/<ID>-320.webp are made if missing. 24 Oct 2026: replaces the hand-kept CANDIDATES list in build_staging2.py.
 Standard library + Pillow only."""
-import html, io, json, os, re, sys, time, urllib.request
+import datetime, html, io, json, os, re, sys, time, urllib.request
 import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import episode_lists
@@ -44,16 +44,39 @@ def clean_title(t):
     t = re.sub(r"\s{2,}", " ", t).strip(" -–—|·:,")
     return t.strip()
 
+def _ts(iso):
+    """Aware UTC datetime from an ISO string with any offset (feed: +00:00, pages: -05:00).
+    Comparing the raw strings sorted mixed offsets wrongly; always compare real instants."""
+    try:
+        d = datetime.datetime.fromisoformat(str(iso).strip().replace("Z", "+00:00"))
+    except Exception:
+        return datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=datetime.timezone.utc)
+    return d.astimezone(datetime.timezone.utc)
+
 def newest(entries):
     """Newest public long episode by YouTube publish date, not playlist/feed order.
     Playlist RSS can leave an older episode first (Baghdad stayed above Sultan on 9 Nov 2026)."""
     if not entries:
         return None, None
-    vid, title, _pub = max(entries, key=lambda x: x[2])
+    vid, title, _pub = max(entries, key=lambda x: _ts(x[2]))
     return vid, title
 
+def merge_candidates(feed_entries, page_entries):
+    """Union by video id. The playlist feed is NOT the source of truth for "is this episode live": a new
+    episode only shows up there after playlist_sync adds it (Victorian Signal Box was public and had its
+    page live for hours but was missing from the Full Episodes playlist, so the hero stayed on Orient
+    Express, 13 Dec 2026). Pages already on the site (released only after the video is public, and
+    oEmbed-checked) count too. The feed's own publish time wins when both know a video."""
+    out = {v: (v, t, p) for v, t, p in page_entries}
+    for v, t, p in feed_entries:
+        out[v] = (v, t, p)
+    return list(out.values())
+
 def pick():
-    return newest(all_public())
+    feed = all_public()
+    return newest(merge_candidates(feed, from_episode_pages(skip_ids={e[0] for e in feed}, limit=6)))
 
 EPS_RX = re.compile(r'(<section aria-labelledby="h-latest">\s*<h2 id="h-latest">[^<]*</h2>\s*<ul class="eps">)(.*?)(</ul>)', re.S)
 
@@ -95,10 +118,11 @@ def episode_pages():
         res[m.group(1)] = (slug, sec)
     return res
 
-def from_episode_pages():
-    """Fallback when the playlist RSS feed fails: public long episodes already on the site,
-    dated from each page's VideoObject uploadDate, confirmed public by oEmbed."""
-    out = []
+def from_episode_pages(skip_ids=(), limit=None):
+    """Public long episodes already on the site, dated from each page's VideoObject uploadDate and
+    confirmed public by oEmbed. skip_ids = videos already known from the feed; limit = only check the
+    newest N pages (keeps the hourly run to a few oEmbed calls)."""
+    cand = []
     d = os.path.join(ROOT, "episodes")
     for slug in sorted(os.listdir(d)) if os.path.isdir(d) else []:
         f = os.path.join(d, slug, "index.html")
@@ -109,16 +133,19 @@ def from_episode_pages():
             continue
         m = re.search(r"youtube-nocookie\.com/embed/([A-Za-z0-9_-]{11})", html_t)
         um = re.search(r'"uploadDate":\s*"([^"]+)"', html_t)
-        if not m or not um:
+        if not m or not um or m.group(1) in skip_ids:
             continue
-        vid = m.group(1)
+        cand.append((m.group(1), um.group(1)))
+    cand.sort(key=lambda x: _ts(x[1]), reverse=True)
+    out = []
+    for vid, up in (cand[:limit] if limit else cand):
         try:
             o = json.loads(get(f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={vid}&format=json"))
         except Exception as ex:
             print(f"skip {vid}: oEmbed failed ({ex})"); continue
         if int(o.get("height") or 0) > int(o.get("width") or 1):
             print(f"skip {vid}: portrait (Short)"); continue
-        out.append((vid, clean_title(o.get("title") or vid), um.group(1)))
+        out.append((vid, clean_title(o.get("title") or vid), up))
     return out
 
 def human(sec):
@@ -197,14 +224,18 @@ def block(vid, title):
     )
 
 def main():
+    feed = []
     try:
-        entries = all_public()
+        feed = all_public()
     except Exception as ex:
-        print(f"playlist feed failed ({ex}); trying episode pages")
-        try:
-            entries = from_episode_pages()
-        except Exception as ex2:
-            print(f"UNCHANGED (feed error: {ex}; fallback error: {ex2})"); return
+        print(f"playlist feed failed ({ex}); using episode pages only")
+    try:
+        pages = from_episode_pages(skip_ids={e[0] for e in feed}, limit=6)
+    except Exception as ex2:
+        print(f"episode-page check failed ({ex2})"); pages = []
+    entries = merge_candidates(feed, pages)
+    if not entries:
+        print("UNCHANGED (feed and episode pages both gave nothing)"); return
     vid, title = newest(entries)
     if not vid:
         print("UNCHANGED (no usable entry)"); return
