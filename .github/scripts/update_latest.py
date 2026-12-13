@@ -217,7 +217,7 @@ def block(vid, title):
     watch = f"https://www.youtube.com/watch?v={vid}&amp;list={PLAYLIST}"
     return (
         '<!--LATEST:START-->\n'
-        f'<div class="vid hero-vid"><button type="button" class="yt" aria-label="Play: {t}" onclick="var t=this.nextElementSibling;this.parentNode.replaceChild(t.content.cloneNode(true),this);t.remove()"><img src="/img/yt/{vid}.webp" alt="" width="960" height="540" decoding="async" fetchpriority="high"><span class="yt-play" aria-hidden="true"></span></button><template><iframe src="https://www.youtube-nocookie.com/embed/{vid}?list={PLAYLIST}&amp;rel=0&amp;autoplay=1" title="{t}" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template></div>\n'
+        f'<div class="vid hero-vid"><button type="button" class="yt" aria-label="Play: {t}" onclick="var t=this.nextElementSibling;this.parentNode.replaceChild(t.content.cloneNode(true),this);t.remove()"><img src="/img/yt/{vid}.webp" alt="" width="960" height="540" decoding="async" fetchpriority="high"><span class="yt-play" aria-hidden="true"></span></button><template><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0&amp;autoplay=1" title="{t}" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template></div>\n'
         f'<p class="vid-title"><a href="{watch}">{t}</a></p>\n'
         f'<p class="play"><a class="btn big" href="{watch}"><span class="tri" aria-hidden="true"></span>Watch on YouTube</a></p>\n'
         '<!--LATEST:END-->'
