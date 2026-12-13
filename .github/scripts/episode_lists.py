@@ -115,14 +115,14 @@ def _duration_words(html):
     sec = int(dm.group(1) or 0) * 3600 + int(dm.group(2) or 0) * 60 + int(dm.group(3) or 0)
     m = (sec + 30) // 60
     words = f"{m // 60} hr {m % 60} min" if m >= 60 else f"{m} min"
-    about = f"About {m // 60} hours {m % 60} min" if m >= 60 else f"About {m} min"
+    about = f"{m // 60} hours {m % 60} min" if m >= 60 else f"{m} min"   # no "About " prefix (Ian 13 Dec 2026): it is the actual length
     if m >= 60 and m % 60 == 1:
-        about = f"About {m // 60} hours 1 min"
+        about = f"{m // 60} hours 1 min"
     if m >= 60:
-        # match existing hub wording: "About 2 hours 45 min"
+        # match existing hub wording: "2 hours 45 min"
         h, mm = m // 60, m % 60
         hour = "hour" if h == 1 else "hours"
-        about = f"About {h} {hour} {mm} min" if mm else f"About {h} {hour}"
+        about = f"{h} {hour} {mm} min" if mm else f"{h} {hour}"
     return sec, about
 
 
