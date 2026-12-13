@@ -509,7 +509,7 @@ def companion_li(c, month, samples, place="", *, open_download=False, pinned=Fal
         )
     return (
         f'<li class="era-item{pin}" data-search="{search}"><span class="comp-main">{title}</span>'
-        f'<a class="getit" href="/companions/?ref=comp-{slug}#signup" data-pdf="/companions/{slug}.pdf">Get it free by email</a></li>'
+        f'<a class="getit" href="/companions/?ref=comp-{slug}#signup">Get it free by email</a></li>'
     )
 
 
