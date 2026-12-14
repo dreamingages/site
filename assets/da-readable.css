@@ -156,11 +156,19 @@ html{font-size:112.5%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body:has(.da-topnav.abs){padding-top:104px}
 @media (max-width:699px){body:has(.da-topnav.abs){padding-top:152px}}
 
-/* Companion Guide unlock (localStorage da-guides; no cookies) */
+/* Companion Library signup result (no device flag, no cookies) */
 .da-unlock-ok{margin:1em 0;text-align:center}
 .da-unlock-ok p{margin:0 0 .8em}
 .da-unlock-msg{margin:.6em 0 0}
 form.kit-placeholder[hidden],form[data-sv-form][hidden]{display:none}
+
+/* Companion Library signup form embedded in episode pages (14 Dec 2026; the same Kit form as /companions/). Matches the site's inputs and gold button. */
+form.da-kit{margin:.9rem auto 0;max-width:30rem;text-align:left}
+form.da-kit input{width:100%;box-sizing:border-box;padding:.8rem;border-radius:8px;border:1px solid #3a4470;background:#0b1022;color:#e8e4d8;font:inherit;margin-bottom:.8rem}
+form.da-kit button{width:100%;padding:.8rem;border:0;border-radius:8px;background:#d9c98f;color:#141a30;font:inherit;cursor:pointer}
+form.da-kit button[disabled]{opacity:.7;cursor:wait}
+:root:root[data-theme="day"] body form.da-kit input{background:#fffdf6;color:#1b2342;border-color:#6b7390}
+:root:root[data-theme="day"] body form.da-kit button{background:#7a5200;color:#fffdf6}
 
 /* 18. Day / Night switch (preview 26 Oct 2026). Night is the default look and is not touched by anything below.
    Day (<html data-theme="day">, set by the inline script in <head> from localStorage) is a calm cream page with deep-navy text and dark-gold

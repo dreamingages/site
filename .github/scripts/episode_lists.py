@@ -490,6 +490,16 @@ def companion_search(c, month, place=""):
     return " ".join(bits).lower()
 
 
+def _pdf_url(slug):
+    """Address of a companion PDF. Private builds (ops repo) use companion_paths (unguessable, library-only). The public site repo's copy of
+    this file has no companion_paths and never builds companion lists, so it falls back to the retired public path."""
+    try:
+        import companion_paths
+        return companion_paths.url(slug)
+    except ImportError:
+        return "/companions/" + slug + ".pdf"
+
+
 def companion_li(c, month, samples, place="", *, open_download=False, pinned=False):
     """List row. Episode numbers are never shown. open_download: title + Download button to the PDF.
     pinned: featured 'open now' row (not paged by Show more). Library rows use a title PDF link."""
@@ -500,12 +510,12 @@ def companion_li(c, month, samples, place="", *, open_download=False, pinned=Fal
     if open_download or pinned:
         return (
             f'<li class="era-item{pin}" data-search="{search}"><span class="comp-main">{title}</span>'
-            f'<a class="getit" href="/companions/{slug}.pdf">Download</a></li>'
+            f'<a class="getit" href="{_pdf_url(c["slug"])}">Download</a></li>'
         )
     if c.get("slug") in samples:
         return (
             f'<li class="era-item{pin}" data-search="{search}"><span class="comp-main">'
-            f'<a href="/companions/{slug}.pdf">{title}</a></span></li>'
+            f'<a href="{_pdf_url(c["slug"])}">{title}</a></span></li>'
         )
     return (
         f'<li class="era-item{pin}" data-search="{search}"><span class="comp-main">{title}</span>'

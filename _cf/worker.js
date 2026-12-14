@@ -7,7 +7,12 @@ import { DurableObject } from "cloudflare:workers";
 // Crawlers, link-preview fetchers, scripts and monitors are not counted.
 const NOT_A_PERSON = /bot|crawl|spider|slurp|scrap|preview|externalhit|externalagent|facebookcatalog|whatsapp|telegram|slack|discord|skype|embedly|iframely|vkshare|pinterest|linkedin|twitter|outbrain|flipboard|tumblr|nuzzel|google-|googleother|feedfetcher|mediapartners|bingpreview|yandex|baidu|duckduck|applebot|petal|semrush|ahrefs|mj12|dotbot|bytespider|gptbot|chatgpt|oai-search|claude|anthropic|perplexity|ccbot|cohere|amazonbot|headless|phantom|puppeteer|playwright|selenium|lighthouse|pagespeed|gtmetrix|curl|wget|python|httpx|aiohttp|go-http|okhttp|java\/|libwww|node-fetch|axios|undici|postman|insomnia|http-client|uptime|monitor|pingdom|check|validator|scanner|site-move|dreamingages|da-ops|grok/i;
 
-const SLUG_RE = /^\/companions\/([a-z0-9][a-z0-9-]{0,120})\.pdf$/;
+// 14 Dec 2026 (companion lock): the PDFs live at /companions/dl-<16 hex>/<slug>.pdf, linked only from the private Companion Library page. Only those are counted.
+const SLUG_RE = /^\/companions\/dl-[a-f0-9]{16}\/([a-z0-9][a-z0-9-]{0,120})\.pdf$/;
+// The retired public address /companions/<slug>.pdf never 404s: it is a permanent redirect to the signup page (Search Console 404 fix, 14 Dec 2026).
+const OLD_PDF_RE = /^\/companions\/([a-z0-9][a-z0-9-]{0,120})\.pdf$/;
+// Private files: keep them out of search results even if a link ever leaks.
+const PRIVATE_RE = /^\/companions\/(?:dl-[a-f0-9]{16}\/|library-[a-z0-9]+\/)/;
 const DEDUPE_MS = 30 * 60 * 1000;   // the same browser fetching the same PDF again within 30 min is one download
 
 function isRealDownload(req, res) {
@@ -40,7 +45,10 @@ export default {
     if (url0.pathname === "/guides" || url0.pathname === "/guides/" || url0.pathname === "/guides/index.html") {
       return Response.redirect("https://dreamingages.com/companions/" + url0.search, 301);
     }
-    const res = await env.ASSETS.fetch(req);
+    const old = OLD_PDF_RE.exec(url0.pathname);
+    if (old) return Response.redirect("https://dreamingages.com/companions/?ref=pdf-" + old[1] + "#signup", 301);
+    let res = await env.ASSETS.fetch(req);
+    if (PRIVATE_RE.test(url0.pathname)) { res = new Response(res.body, res); res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive"); }
     try {
       const url = new URL(req.url);
       const m = SLUG_RE.exec(url.pathname);
@@ -100,7 +108,7 @@ async function dailySummary(env, when) {
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#222">
 <p>Companion PDF downloads, ${esc(bkk(start))} to ${esc(bkk(end))}</p>
 <p><b>Total: ${sum.total}</b> <span style="color:#666">(${sum.allTime} all-time since tracking began)</span></p>
-<table cellpadding="4" style="border-collapse:collapse">${sum.bySlug.map(r => `<tr><td style="text-align:right"><b>${r.n}</b></td><td><a href="https://dreamingages.com/companions/${esc(r.slug)}.pdf">${esc(titleOf(r.slug))}</a></td></tr>`).join("")}</table>
+<table cellpadding="4" style="border-collapse:collapse">${sum.bySlug.map(r => `<tr><td style="text-align:right"><b>${r.n}</b></td><td>${esc(titleOf(r.slug))}</td></tr>`).join("")}</table>
 <p>Countries: ${esc(countries)}</p>
 <p>Where they came from:<br>${refs.map(esc).join("<br>")}</p>
 <p style="color:#888;font-size:12px">Crawlers, link previews and repeat fetches within 30 minutes are not counted.</p></div>`;

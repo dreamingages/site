@@ -1,95 +1,28 @@
-/* Dreaming Ages Companion Guide unlock.
-   After a successful Kit signup (form 10038283) with a valid email, or on return
-   visits to this browser, guides open on the spot. Flag only (da-guides=1) — no
-   email, no cookies, no accounts. Unlock only on status:"success" after a well-formed email (Kit has returned
-   success for empty/invalid posts, and "quarantined" when a recaptcha check is required). */
+/* Dreaming Ages Companion Library signup (Kit form).
+   14 Dec 2026 (Ian approved the lock): companion PDFs are no longer opened by a device flag. A signup posts to Kit (real success only);
+   Kit's own confirmation + incentive email carries the link to the private Companion Library. This script knows no library or PDF address.
+   Unlock only on status:"success" after a well-formed email (Kit has returned success for empty/invalid posts, and "quarantined" when a
+   recaptcha check is required). No email, cookies or accounts are stored on the device. */
 (function () {
-  var KEY = "da-guides";
-  var LIB = "/companions/library-tr0ipvmtge/";
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var FORM_DEFAULT = "https://app.kit.com/forms/10038283/subscriptions";
 
-  function on() {
-    try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; }
-  }
-  function setOn() {
-    try { localStorage.setItem(KEY, "1"); } catch (e) {}
-  }
   function okEmail(v) {
     return EMAIL.test(String(v || "").trim());
   }
-  function pdfOf(el) {
-    var d = el.getAttribute("data-pdf");
-    if (d) return d;
-    var href = el.getAttribute("href") || "";
-    var m = href.match(/[?&]ref=(?:comp|ep)-([a-z0-9-]+)/i);
-    return m ? "/companions/" + m[1] + ".pdf" : "";
-  }
-  function isEmailCta(a) {
-    var href = a.getAttribute("href") || "";
-    var label = (a.textContent || "").replace(/\s+/g, " ").trim();
-    if (a.getAttribute("data-pdf")) return true;
-    if (/#signup/.test(href) && /\/(companions|sleep)\/?/.test(href)) return true;
-    return (
-      label === "Get it free by email" ||
-      label === "Get every guide by email" ||
-      label === "Get the free companion guides" ||
-      /^Get the .+ guide$/.test(label)
-    );
-  }
-  function libraryOf(root) {
-    var f = (root || document).querySelector("form.kit-placeholder, form[data-sv-form]");
-    var lib = f && f.getAttribute("data-library");
-    return lib || LIB;
-  }
-  function rewriteCtas(lib) {
-    document.querySelectorAll("a").forEach(function (a) {
-      if (a.getAttribute("data-da-rewritten")) return;
-      if (!isEmailCta(a)) return;
-      var label = (a.textContent || "").replace(/\s+/g, " ").trim();
-      a.setAttribute("data-da-rewritten", "1");
-      if (label === "Get every guide by email" || label === "Get the free companion guides") {
-        a.href = lib;
-        a.textContent = a.classList.contains("tl") ? "Open your companion guides" : "Open the library";
-        return;
-      }
-      var pdf = pdfOf(a);
-      if (pdf) {
-        a.href = pdf;
-        if (label === "Get it free by email" || a.classList.contains("getit")) a.textContent = "Download";
-        else if (/^Get the .+ guide$/.test(label)) a.textContent = label.replace(/^Get the /, "Download the ") + " (PDF)";
-        else a.textContent = "Download";
-      }
-    });
-  }
-  function swapForms(lib) {
-    document.querySelectorAll("form.kit-placeholder, form[data-sv-form]").forEach(function (f) {
-      if (f.getAttribute("data-da-unlocked")) return;
-      f.setAttribute("data-da-unlocked", "1");
-      var box = document.createElement("div");
-      box.className = "da-unlock-ok";
-      box.setAttribute("role", "status");
-      box.innerHTML =
-        "<p>You're in. Your guides are open on this device.</p>" +
-        "<p>We've also emailed you a confirmation from hello@dreamingages.com. Check your inbox (and Promotions) and click the link, so next week's guide reaches you too.</p>" +
-        '<p><a class="btn" href="' + lib + '">Open the Companion Guide library</a></p>';
-      f.hidden = true;
-      f.insertAdjacentElement("afterend", box);
-    });
-    document.querySelectorAll("p.consent, p.fine").forEach(function (p) {
-      if (!/Already signed up\?/.test(p.innerHTML)) return;
-      p.innerHTML =
-        'Already signed up on this device? Your guides are unlocked. Your library link is also in your first email from <a href="mailto:hello@dreamingages.com">hello@dreamingages.com</a>.';
-    });
-  }
-  function unlock() {
-    var lib = libraryOf(document);
-    document.documentElement.setAttribute("data-da-guides", "on");
-    rewriteCtas(lib);
-    swapForms(lib);
-  }
-  function arm() {
-    setOn();
-    unlock();
+  function done(f) {
+    if (f.getAttribute("data-da-done")) return;
+    f.setAttribute("data-da-done", "1");
+    var box = document.createElement("div");
+    box.className = "da-unlock-ok";
+    box.setAttribute("role", "status");
+    box.innerHTML =
+      "<p><strong>Thank you. Check your inbox.</strong></p>" +
+      "<p>We have emailed you from hello@dreamingages.com. Open that email and click the confirmation link. It then takes you to the Companion Guide library, with a guide for every episode. If you do not see it within a few minutes, look in Promotions or Spam.</p>";
+    f.hidden = true;
+    f.insertAdjacentElement("afterend", box);
+    var m = f.parentNode && f.parentNode.querySelector(".da-unlock-msg");
+    if (m) m.remove();
   }
   function failMsg(f, text) {
     var msg = f.parentNode && f.parentNode.querySelector(".da-unlock-msg");
@@ -103,7 +36,7 @@
     return msg;
   }
 
-  /* ---- Kit client (what Kit's own ck.js does) -------------------------------
+/* ---- Kit client (what Kit's own ck.js does) -------------------------------
      Kit answers a post with status "success", "quarantined" (security check
      needed) or "failed". A quarantined post only becomes a subscriber after the
      visitor passes the check in Kit's own page, shown here in a dialog. Only a
@@ -154,7 +87,7 @@
     fd.append("user", uuid()); fd.append("ckjs_version", "6");
     var ctl = window.AbortController ? new AbortController() : null;
     var to = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
-    return fetch(action || "https://app.kit.com/forms/10038283/subscriptions", {
+    return fetch(action || FORM_DEFAULT, {
       method: "POST", body: fd, headers: { Accept: "application/json", "X-CKJS-Version": "6" },
       signal: ctl ? ctl.signal : undefined
     }).then(
@@ -193,9 +126,9 @@
           btn.textContent = "One moment…";
         }
         var fd = new FormData(f);
-        var action = f.getAttribute("action") || "https://app.kit.com/forms/10038283/subscriptions";
+        var action = f.getAttribute("action") || FORM_DEFAULT;
         kitPost(action, fd)
-          .then(function () { arm(); })
+          .then(function () { done(f); })
           .catch(function (err) {
             failMsg(
               f,
@@ -207,23 +140,17 @@
             );
             if (btn) {
               btn.disabled = false;
-              btn.textContent = btn.getAttribute("data-old") || "Send me the Companion Guide library";
+              btn.textContent = btn.getAttribute("data-old") || "Email me the Companion Library";
             }
           });
       });
     });
   }
-  function boot() {
-    if (on()) unlock();
-    else if (/^\/welcome\/?$/.test(location.pathname) && /^https:\/\/(app|[a-z0-9-]+)\.(kit|convertkit)\.com\//.test(document.referrer || "")) arm();   // only when Kit just sent the visitor here, never for a plain visit
-    wireForms();
-  }
+  function boot() { wireForms(); }
 
-  window.daGuidesUnlock = { set: arm, on: on, key: KEY, lib: LIB, okEmail: okEmail };
+  // kept for the sleep quiz, which calls set() after its own signup; there is nothing to open on the device any more
+  window.daGuidesUnlock = { set: function () {}, on: function () { return false; }, okEmail: okEmail };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
-  addEventListener("storage", function (e) {
-    if (e.key === KEY && e.newValue === "1") unlock();
-  });
 })();

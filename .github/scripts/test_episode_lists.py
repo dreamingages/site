@@ -66,7 +66,8 @@ class Catalog(unittest.TestCase):
         self.assertIn('id="da-show-more"', new)
         self.assertIn("Show more", new)
         self.assertNotIn("summary, chapters, sources", new)
-        self.assertIn("About ", new)
+        self.assertNotIn("About ", new)   # 13 Dec 2026: runtimes are exact, no About prefix
+        self.assertRegex(new, r"<small>\d+ (?:hours?|min)")
         self.assertIn('href="/assets/da-grouped.css"', new)
     def test_new_indexable_page_is_not_missed(self):
         if not SITE.exists():
@@ -154,7 +155,9 @@ class CompanionsList(unittest.TestCase):
         ]
         html, months = L.companions_sections_html(comps, {}, [], samples, featured=True)
         self.assertIn('id="open-now"', html)
-        self.assertIn("Open now, no sign-up needed", html)
+        self.assertIn('>See a sample</h2>', html)
+        self.assertIn('class="open-now-sub">Open now, no sign-up needed</p>', html)
+        self.assertNotIn('<h2 id="open-now-h">Open now, no sign-up needed</h2>', html)
         self.assertNotIn("Try one free", html)
         self.assertNotIn("free sample", html)
         self.assertNotIn("Try a free", html)
@@ -162,12 +165,14 @@ class CompanionsList(unittest.TestCase):
         # featured order newest-first among the open three
         g, j, e = (html.find("Ancient Greece"), html.find("Feudal Japan"), html.find("Ancient Egypt"))
         self.assertTrue(0 < g < j < e, (g, j, e))
-        self.assertIn('href="/companions/ancient-greece.pdf">Download</a>', html)
-        self.assertIn('href="/companions/feudal-japan.pdf">Download</a>', html)
-        self.assertIn('href="/companions/egypt.pdf">Download</a>', html)
+        for sl in ("ancient-greece", "feudal-japan", "egypt"): self.assertIn(f'href="{L._pdf_url(sl)}">Download</a>', html)
         # not repeated in the dated list
-        self.assertEqual(html.count("/companions/ancient-greece.pdf"), 1)
-        self.assertEqual(html.count("/companions/vikings.pdf") + html.count("ref=comp-vikings"), 1)
+        self.assertEqual(html.count(L._pdf_url("ancient-greece")), 1)
+        self.assertNotIn('href="/companions/vikings.pdf"', html)
+        self.assertNotIn('data-pdf', html)   # 13 Dec 2026: gated PDF URLs are not in the page source
+        self.assertNotIn('/companions/vikings.pdf', html)
+        self.assertEqual(html.count("ref=comp-vikings"), 1)
+        self.assertIn('href="/companions/?ref=comp-vikings#signup">Get it free by email</a>', html)
         self.assertIn("Get it free by email", html)
         self.assertIn("The Vikings", html)
         self.assertIn("December 2026", html)
