@@ -80,6 +80,9 @@
       addEventListener("message", onMsg); addEventListener("keydown", onKey);
     });
   }
+  function trackSignUp() {   // 15 Dec 2026: GA4 sign_up (key event) once Kit accepts the form
+    try { if (window.gtag) window.gtag("event", "sign_up", { method: "kit_form", page_path: location.pathname }); } catch (e) {}
+  }
   function kitPost(action, fd) {
     if (!window.fetch) return Promise.reject({ net: 1 });
     fd.append("token", ""); fd.append("referrer", document.referrer || "");
@@ -95,8 +98,8 @@
         clearTimeout(to);
         return r.json().catch(function () { return {}; }).then(function (j) {
           var s = j && j.status;
-          if (r.ok && s === "success") return j;
-          if (r.ok && s === "quarantined" && j.url && /^https:\/\/app\.(kit|convertkit)\.com\//.test(j.url)) return guard(j.url).then(function () { return j; });
+          if (r.ok && s === "success") { trackSignUp(); return j; }
+          if (r.ok && s === "quarantined" && j.url && /^https:\/\/app\.(kit|convertkit)\.com\//.test(j.url)) return guard(j.url).then(function () { trackSignUp(); return j; });
           throw { kit: 1 };
         });
       },
