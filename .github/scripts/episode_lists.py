@@ -187,6 +187,29 @@ def show_more_html():
     )
 
 
+def load_replacements(site_root):
+    """Re-upload map from <site_root>/.github/scripts/replacements.json: {new_video_id: {replaces, slug, original_publish}}.
+    Missing or unreadable file -> {} (nothing is overridden)."""
+    try:
+        d = json.loads(Path(site_root, ".github", "scripts", "replacements.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    return {k: v for k, v in d.items() if not k.startswith("_") and isinstance(v, dict) and v.get("original_publish")}
+
+def original_publish(vid, published, repl):
+    """A re-upload (video id in repl) keeps the ORIGINAL release time of the episode it replaced; chains of
+    re-uploads resolve to the first one. Any other video keeps its own date."""
+    seen = set()
+    while vid in repl and vid not in seen:
+        seen.add(vid)
+        published = repl[vid]["original_publish"]
+        vid = repl[vid].get("replaces") or vid
+    return published
+
+def superseded_ids(repl):
+    """Old video ids that a re-upload replaced (never candidates for 'newest')."""
+    return {v["replaces"] for v in repl.values() if v.get("replaces")}
+
 def collect_episodes(site_root, catalog=None, include_noindex_with_video=False):
     """Every episode page under site_root/episodes/<slug>/index.html.
 
@@ -196,6 +219,7 @@ def collect_episodes(site_root, catalog=None, include_noindex_with_video=False):
     """
     site_root = Path(site_root)
     eras, by_slug = catalog or load_catalog()
+    repl = load_replacements(site_root)
     out = []
     d = site_root / "episodes"
     if not d.is_dir():
@@ -230,6 +254,8 @@ def collect_episodes(site_root, catalog=None, include_noindex_with_video=False):
         if vid and not (site_root / "img" / "yt" / f"{vid}-320.webp").is_file():
             thumb = f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg"
         upload = um.group(1) if um else ""
+        if vid and upload:
+            upload = original_publish(vid, upload, repl)   # re-upload keeps the original release date (replacements.json)
         month = month_meta(parse_upload(upload))
         search = " ".join(
             x for x in (

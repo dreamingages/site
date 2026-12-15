@@ -2,7 +2,7 @@
 """Keep the home page's "Tonight's newest episode" block pointing at the newest public long episode.
 
 Source: the public RSS feed of the Full Episodes playlist (long episodes only, curated newest first; the feed
-lists PUBLIC videos only, so private/scheduled uploads never appear). The newest episode is the one with the latest YouTube publish date, not the first playlist entry.
+lists PUBLIC videos only, so private/scheduled uploads never appear). The newest episode is the one with the latest ORIGINAL release date, not the first playlist entry. A re-upload (listed in replacements.json) keeps the release date of the video it replaced, so it never counts as new; a genuinely new episode has no entry and wins on its own publish date.
 Safety checks before anything changes: oEmbed must answer 200 (public + embeddable) and must not be portrait
 (a Short). Duration words are stripped from the shown title. Any failure -> exit 0 with no change, so the
 static block already in index.html (the last good episode) stays live.
@@ -55,6 +55,13 @@ def _ts(iso):
         d = d.replace(tzinfo=datetime.timezone.utc)
     return d.astimezone(datetime.timezone.utc)
 
+def apply_replacements(entries, repl):
+    """Re-uploads never count as new episodes (15 Dec 2026, Windsor re-voice flipped the hero off Two-Sleep).
+    A video listed in replacements.json takes the ORIGINAL release time of the episode it replaced, and the old
+    superseded ids are dropped. Videos not in the map keep their own date, so a genuinely new episode still wins."""
+    old = episode_lists.superseded_ids(repl)
+    return [(v, t, episode_lists.original_publish(v, p, repl)) for v, t, p in entries if v not in old]
+
 def newest(entries):
     """Newest public long episode by YouTube publish date, not playlist/feed order.
     Playlist RSS can leave an older episode first (Baghdad stayed above Sultan on 9 Nov 2026)."""
@@ -76,7 +83,8 @@ def merge_candidates(feed_entries, page_entries):
 
 def pick():
     feed = all_public()
-    return newest(merge_candidates(feed, from_episode_pages(skip_ids={e[0] for e in feed}, limit=6)))
+    entries = merge_candidates(feed, from_episode_pages(skip_ids={e[0] for e in feed}, limit=6))
+    return newest(apply_replacements(entries, episode_lists.load_replacements(ROOT)))
 
 EPS_RX = re.compile(r'(<section aria-labelledby="h-latest">\s*<h2 id="h-latest">[^<]*</h2>\s*<ul class="eps">)(.*?)(</ul>)', re.S)
 
@@ -136,7 +144,8 @@ def from_episode_pages(skip_ids=(), limit=None):
         if not m or not um or m.group(1) in skip_ids:
             continue
         cand.append((m.group(1), um.group(1)))
-    cand.sort(key=lambda x: _ts(x[1]), reverse=True)
+    repl = episode_lists.load_replacements(ROOT)
+    cand.sort(key=lambda x: _ts(episode_lists.original_publish(x[0], x[1], repl)), reverse=True)
     out = []
     for vid, up in (cand[:limit] if limit else cand):
         try:
@@ -233,7 +242,7 @@ def main():
         pages = from_episode_pages(skip_ids={e[0] for e in feed}, limit=6)
     except Exception as ex2:
         print(f"episode-page check failed ({ex2})"); pages = []
-    entries = merge_candidates(feed, pages)
+    entries = apply_replacements(merge_candidates(feed, pages), episode_lists.load_replacements(ROOT))
     if not entries:
         print("UNCHANGED (feed and episode pages both gave nothing)"); return
     vid, title = newest(entries)

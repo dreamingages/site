@@ -1,0 +1,8 @@
+{
+ "_doc": "Re-upload replacement map (15 Dec 2026). Key = the NEW YouTube video id of a re-upload; replaces = the old id it supersedes; original_publish = the episode's ORIGINAL release time (ISO with offset). A re-upload inherits this date everywhere 'newest' is decided (home hero, Latest episodes list, /episodes/ hub order, 'More calm history' related lists), so it never counts as a new episode. A genuinely new episode has no entry and uses its own publish date. refresh_episode_page.py --replaces OLD adds an entry automatically.",
+ "QIPgX8XG99k": {
+  "replaces": "ZxinLj1qlsQ",
+  "slug": "windsor-christmas-1848",
+  "original_publish": "2026-11-23T17:00:00-05:00"
+ }
+}
