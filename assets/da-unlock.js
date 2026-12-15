@@ -80,6 +80,17 @@
       addEventListener("message", onMsg); addEventListener("keydown", onKey);
     });
   }
+  // 15 Dec 2026: GA4 click events. Enhanced-measurement file_download/click did not fire on the API-created stream in headless tests, so these are explicit.
+  document.addEventListener("click", function (e) {
+    try {
+      if (!window.gtag) return;
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a) return;
+      var u = new URL(a.getAttribute("href"), location.href);
+      if (/\.pdf$/i.test(u.pathname)) window.gtag("event", "pdf_download", { file_name: u.pathname.split("/").pop(), link_url: u.href, page_path: location.pathname });
+      else if (/(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$/i.test(u.hostname)) window.gtag("event", "youtube_click", { link_url: u.href, link_domain: u.hostname, page_path: location.pathname });
+    } catch (err) {}
+  }, true);
   function trackSignUp() {   // 15 Dec 2026: GA4 sign_up (key event) once Kit accepts the form
     try { if (window.gtag) window.gtag("event", "sign_up", { method: "kit_form", page_path: location.pathname }); } catch (e) {}
   }
