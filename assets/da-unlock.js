@@ -1,6 +1,6 @@
 /* Dreaming Ages Companion Library signup (Kit form).
    14 Dec 2026 (Ian approved the lock): companion PDFs are no longer opened by a device flag. A signup posts to Kit (real success only);
-   Kit's own confirmation + incentive email carries the link to the private Companion Library. This script knows no library or PDF address.
+   Kit's own confirmation + incentive email carries the link to the private Companion Library. 15 Dec 2026: the thank-you also shows that library link at once (see done()); no PDF address is known here.
    Unlock only on status:"success" after a well-formed email (Kit has returned success for empty/invalid posts, and "quarantined" when a
    recaptcha check is required). No email, cookies or accounts are stored on the device. */
 (function () {
@@ -10,15 +10,31 @@
   function okEmail(v) {
     return EMAIL.test(String(v || "").trim());
   }
+  // 15 Dec 2026 (Ian approved): after a real Kit success the thank-you gives the private library link at once, names the confirmation email's
+  // subject and points to Promotions. Keep CONFIRM_SUBJECT identical to the subject of the Kit confirmation email.
+  var CONFIRM_SUBJECT = "Your Bedtime Companion is here \uD83C\uDF19";
+  var LIB_PATH = atob("L2NvbXBhbmlvbnMvbGlicmFyeS0xbHMwem4wM2sya2JyNy8=");   // the private Companion Library; only ever shown after a successful signup
+  function ensureCss() {
+    if (document.getElementById("da-unlock-css")) return;
+    var st = document.createElement("style");
+    st.id = "da-unlock-css";
+    st.textContent =
+      ":root:root body .da-unlock-ok a.da-lib-btn{display:block;box-sizing:border-box;max-width:30rem;margin:.9rem auto 1rem;padding:.8rem 1rem;border-radius:8px;background:#d9c98f;color:#141a30;font:inherit;font-weight:bold;text-align:center;text-decoration:none}" +
+      ":root:root body .da-unlock-ok a.da-lib-btn:hover,:root:root body .da-unlock-ok a.da-lib-btn:focus{filter:brightness(1.08);text-decoration:underline}" +
+      ":root:root[data-theme=\"day\"] body .da-unlock-ok a.da-lib-btn{background:#7a5200;color:#fffdf6}";
+    document.head.appendChild(st);
+  }
   function done(f) {
     if (f.getAttribute("data-da-done")) return;
     f.setAttribute("data-da-done", "1");
+    ensureCss();
     var box = document.createElement("div");
     box.className = "da-unlock-ok";
     box.setAttribute("role", "status");
     box.innerHTML =
-      "<p><strong>Thank you. Check your inbox.</strong></p>" +
-      "<p>We have emailed you from hello@dreamingages.com. Open that email and click the confirmation link. It then takes you to the Companion Guide library, with a guide for every episode. If you do not see it within a few minutes, look in Promotions or Spam.</p>";
+      "<p><strong>Thank you. Your library is ready.</strong></p>" +
+      '<p><a class="da-lib-btn" href="' + LIB_PATH + '">Open the Companion Library</a></p>' +
+      "<p>We have also emailed you from hello@dreamingages.com. The subject is \u201C" + CONFIRM_SUBJECT + "\u201D. Open it and tap the confirm button, so new guides can reach you. If you do not see it within a few minutes, check your Promotions tab.</p>";
     f.hidden = true;
     f.insertAdjacentElement("afterend", box);
     var m = f.parentNode && f.parentNode.querySelector(".da-unlock-msg");
@@ -87,12 +103,21 @@
       var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
       if (!a) return;
       var u = new URL(a.getAttribute("href"), location.href);
-      if (/\.pdf$/i.test(u.pathname)) window.gtag("event", "pdf_download", { file_name: u.pathname.split("/").pop(), link_url: u.href, page_path: location.pathname });
+      if (a.classList && a.classList.contains("da-lib-btn")) window.gtag("event", "library_open", { link_url: u.href, page_path: location.pathname });
+      else if (/\.pdf$/i.test(u.pathname)) window.gtag("event", "pdf_download", { file_name: u.pathname.split("/").pop(), link_url: u.href, page_path: location.pathname });
       else if (/(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$/i.test(u.hostname)) window.gtag("event", "youtube_click", { link_url: u.href, link_domain: u.hostname, page_path: location.pathname });
     } catch (err) {}
   }, true);
   function trackSignUp() {   // 15 Dec 2026: GA4 sign_up (key event) once Kit accepts the form
     try { if (window.gtag) window.gtag("event", "sign_up", { method: "kit_form", page_path: location.pathname }); } catch (e) {}
+  }
+  function trackFormView(f) {   // 15 Dec 2026: GA4 form_view the first time a signup form scrolls into view (once per form per page view)
+    var fire = function () { try { if (window.gtag) window.gtag("event", "form_view", { form_id: f.getAttribute("data-sv-form") || "kit", page_path: location.pathname }); } catch (e) {} };
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) { io.disconnect(); fire(); return; }
+    }, { threshold: 0.5 });
+    io.observe(f);
   }
   function kitPost(action, fd) {
     if (!window.fetch) return Promise.reject({ net: 1 });
@@ -123,6 +148,7 @@
     document.querySelectorAll("form.kit-placeholder, form[data-sv-form]").forEach(function (f) {
       if (f.getAttribute("data-da-wired")) return;
       f.setAttribute("data-da-wired", "1");
+      trackFormView(f);
       f.addEventListener("submit", function (e) {
         e.preventDefault();
         var email = f.querySelector("[name=email_address], input[type=email]");
