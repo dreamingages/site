@@ -53,22 +53,22 @@
        tips:[['Park tomorrow on paper','Spend five minutes writing tomorrow\u2019s to-do list before bed, so your thoughts have somewhere to wait.',['scullin','mayo']],
              ['Breathe slower than you think','In for 4, out for 6, for a few minutes. Or tense and release each muscle group from your toes upward.',['edinger','jerath','cc']],
              ['Don\u2019t wrestle with sleep','If you\u2019ve been awake for what feels like 20 minutes, get up, sit somewhere dim, and come back when sleepy.',['aasm','schutte']]],
-       eps:[['raJcWLf-178','The Silk Road','A slow caravan journey with a steady rhythm to follow'],['XAQAb2puQ8Y','Feudal Japan','Quiet temples, tea and evening rain']]},
+       eps:[['raJcWLf-178','The Silk Road','A slow caravan journey with a steady rhythm to follow'],['HTdaO6V5JH0','A Snowy Japanese Inn','Snow, lantern light and a quiet inn']]},
     s:{name:'The Shifting Schedule', blurb:'Your body clock gets mixed signals when bedtimes and mornings move around. A steadier rhythm may make nights easier.',
        tips:[['Pick one wake-up time','Keep it every day, weekends included. It\u2019s the anchor everything else hangs on.',['aasm','cdc','nhsins']],
              ['Get morning light','Spend some time outside, or by a bright window, soon after you wake.',['blume','mayo']],
              ['Set a \u201cscreens down\u201d reminder','An hour before bed, dim the lamps and put the phone somewhere out of reach.',['cdc','chang','cc']]],
-       eps:[['XgBRHvoxty0','Ancient Egypt','Life by the rhythm of the Nile and the sun'],['WoPYw0nuvA0','Ancient Greece','Olive groves, starlight and old philosophers']]},
+       eps:[['dQ1JFN4K7kk','Ancient Mesopotamia','A clay lamp at dusk and a slow ancient evening'],['WoPYw0nuvA0','Ancient Greece','Olive groves, starlight and old philosophers']]},
     l:{name:'The Light Sleeper', blurb:'You can fall asleep, but the night doesn\u2019t always let you stay there. A calmer room and an earlier last coffee may help.',
        tips:[['Make the room cool, dark and quiet','Blackout curtains or a mask, earplugs or a steady soft sound, and a slightly cool room.',['cdc','nhsins','sftemp']],
              ['Move caffeine earlier','Aim for none in the six or so hours before bed, and go easy on evening alcohol, which can break up later sleep.',['drake','nhsins','ebrahim']],
              ['If you wake, skip the clock','Clock-watching tends to wake the mind. Picture a calm scene, or let a quiet story play low.',['schutte','harvey']]],
-       eps:[['8GVZ6SVsAnE','The Vikings','Longships, fjords and fireside sagas'],['2_El8CXvGPQ','Samhain','Autumn firelight and old Celtic tales']]},
+       eps:[['GAf-Lmkk8K0','Byzantium','A quiet night in old Constantinople'],['2_El8CXvGPQ','Samhain','Autumn firelight and old Celtic tales']]},
     g:{name:'The Steady Sleeper', blurb:'Your nights are in good shape. A small tune-up may help you keep them that way when life gets busy.',
        tips:[['Protect your anchor','Keep your wake-up time steady, even after a late night.',['aasm','nhsins']],
              ['Daylight and movement','Time outdoors and regular activity during the day may help your nights.',['cdc','mayo']],
              ['Keep a short wind-down ritual','The same few calm steps in the last hour tell your body that rest is on its way.',['nhsemm','cc']]],
-       eps:[['WoPYw0nuvA0','Ancient Greece','Olive groves, starlight and old philosophers'],['8GVZ6SVsAnE','The Vikings','Longships, fjords and fireside sagas']]}
+       eps:[['WoPYw0nuvA0','Ancient Greece','Olive groves, starlight and old philosophers'],['raJcWLf-178','The Silk Road','A slow caravan journey with a steady rhythm to follow']]}
   };
   var BADGE = {
     r:'<circle cx="75" cy="75" r="62" fill="#141d47" stroke="#e3c77d" stroke-opacity=".5"/><path d="M90 40a36 36 0 1 0 22 58 30 30 0 0 1-22-58z" fill="#f1dc9c"/><g fill="none" stroke="#e3c77d" stroke-width="2" stroke-linecap="round" opacity=".85"><path d="M30 52c8-10 22-8 24 2s-10 12-12 4"/><path d="M104 108c6-8 18-6 19 2s-8 9-10 3"/></g><g fill="#fff6d8"><circle cx="112" cy="46" r="2"/><circle cx="40" cy="104" r="1.6"/><circle cx="58" cy="30" r="1.3"/></g>',
