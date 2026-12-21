@@ -2,7 +2,7 @@
    signs up with their email (Kit form 10038283, same form as /sleep/). The ONLY network call is that email POST to Kit; quiz answers are never sent.
    Email/copy my results uses mailto + clipboard only. Local preview only (localhost/127.0.0.1): ?mock=ok|fail fakes the Kit reply, nothing is sent. */
 (function(){
-  var KIT = 'https://kit-dreaming-ages.kit.com/d09dc2b5c3', OF={"r": "Give your racing mind somewhere calm to go", "s": "A steady Monday note for a steadier week", "l": "Quiet stories for light sleepers, once a week", "g": "Keep your good nights coming"};
+  var KIT = 'https://kit-dreaming-ages.kit.com/d09dc2b5c3', OF={"r": "Give your racing mind somewhere calm to go", "s": "New stories and the odd quiet note, nothing more", "l": "Quiet stories for light sleepers, whenever a new one is ready", "g": "Keep your good nights coming"};
   var R = window.DA_REF||{}, SB='../sleep-guide/', GB='../sleep-guide/', ST={"r": [6, 8, 10], "s": [1, 2, 5], "l": [7, 3, 10], "g": [1, 2, 5]}; function sup(keys){return (keys||[]).map(function(k){return R[k]?'<sup><a href="'+SB+'#src-'+R[k]+'">'+R[k]+'</a></sup>':'';}).join('');}
   var YT = function(id){return 'https://www.youtube.com/watch?v='+id+'&amp;list=PLOHsZ3iVZVdw';};
   // r = racing mind, s = shifting schedule, l = light sleeper, h = harmony points (0-3, higher is calmer)
@@ -85,7 +85,7 @@
   var ans=[], i=-1, bar=null, io=null, closed=false, cur=null;
   function stickyOff(){ if(bar) bar.classList.remove('on'); if(io){io.disconnect();io=null;} }
   function stickyOn(){ if(closed) return; if(!bar){ bar=document.createElement('div'); bar.className='sticky-offer'; bar.setAttribute('role','region'); bar.setAttribute('aria-label','Free companion guide');
-      bar.innerHTML='<span><b>Free Companion Guide</b> + one quiet email a week</span><a class="btn" href="'+KIT+'" target="_blank" rel="noopener">Get it</a><button class="x" type="button" aria-label="Close">\u00d7</button>';
+      bar.innerHTML='<span><b>Free Companion Guide</b> + the occasional quiet email</span><a class="btn" href="'+KIT+'" target="_blank" rel="noopener">Get it</a><button class="x" type="button" aria-label="Close">\u00d7</button>';
       bar.querySelector('.x').addEventListener('click',function(){closed=true;stickyOff();}); document.body.appendChild(bar);}
     var card=document.getElementById('offer'); if(!card) return;
     io={f:function(){ var r=card.getBoundingClientRect(); bar.classList.toggle('on', r.bottom<0); }, disconnect:function(){ removeEventListener('scroll',io.f); }};
