@@ -240,3 +240,17 @@ form.da-kit button[disabled]{opacity:.7;cursor:wait}
 
 /* Wordmark logo in the shared top nav (Ian 6 Dec 2026): stays clear in Day mode */
 :root:root[data-theme="day"] body .da-topnav .wm-logo{box-shadow:0 0 0 1px rgba(122,82,0,.45),0 0 10px 2px rgba(122,82,0,.12)}
+
+/* Episode CTA bar (Ian, 22 Dec 2026): Watch on YouTube stays primary; Listen on YouTube Music is a filled warm secondary
+   button; Subscribe on YouTube stays outlined. Spotify / Apple Podcasts become a quiet "Also on" line under the buttons. */
+:root:root body a.btn.ytm{background:rgba(217,201,143,.30);color:#f7edc8;border:1.5px solid #d9c98f;font-weight:600}
+:root:root body a.btn.ytm:hover,:root:root body a.btn.ytm:focus-visible{background:rgba(217,201,143,.46);color:#fff8e0}
+:root:root body p.also-on{margin:-2px auto 18px;text-align:center;font-size:.85rem;line-height:1.5;color:#9aa3c4}
+:root:root body p.also-on a{color:#bdb79e;text-decoration-line:none !important}
+:root:root body p.also-on a:hover,:root:root body p.also-on a:focus{color:#f0e3b4;text-decoration-line:underline !important}
+:root:root[data-theme="day"] body a.btn.ytm{background:rgba(227,199,122,.42);color:#151b38;border:1.5px solid #7a5200;box-shadow:none}
+:root:root[data-theme="day"] body a.btn.ytm:hover{background:rgba(227,199,122,.7);color:#151b38}
+:root:root[data-theme="day"] body p.also-on,:root:root[data-theme="day"] body p.also-on a{color:var(--dd-ink2)}
+:root:root[data-theme="day"] body p.also-on a:hover{color:var(--dd-ink)}
+/* Keep the three YouTube buttons on one row on desktop (the text column caps paragraphs at 34em); phones stack them neatly. */
+@media (min-width:700px){:root:root body main p.watch .btn{padding-left:.8rem;padding-right:.8rem;margin-left:3px;margin-right:3px;white-space:nowrap}}
