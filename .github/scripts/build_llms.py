@@ -79,6 +79,7 @@ def build_short(eps):
          f"- {SITE}/bedtime-history-stories/ — bedtime history stories for adults (3-hour sleep stories), starter picks, FAQ",
          f"- {SITE}/sleep/ — free Companion Guide library",
          f"- {SITE}/episodes/ — all {len(eps)} public episode pages, with summaries, chapters, sources and transcripts",
+         ] + hub_lines(eps, short=True) + [
          f"- {SITE}/companions/ — free printable Companion Guide PDFs",
          f"- {SITE}/guides/ — Companion Guides",
          f"- {SITE}/reading/ — companion reading lists for every episode",
@@ -110,6 +111,7 @@ def build_full(cat, eras, eps):
     for s in cat.get("starters", []):
         x = by.get(s["slug"])
         if x: L.append(f"- [{x['title']}]({x['url']}) — {s['why']}. {dur(x['seconds'])}.")
+    L += ["", "## Collections by era & region", ""] + hub_lines(eps)
     L += ["", "## Browse by mood", ""]
     groups = [(p, d, [x for x in eps if x["pillar"] == p]) for p, d in PILLARS]
     rest = [x for x in eps if x["pillar"] not in {p for p, _ in PILLARS}]
@@ -143,6 +145,24 @@ def build_full(cat, eras, eps):
         if x["reading"]: L.append(f"- Reading list: {x['reading']}")
         L.append(f"- YouTube: {x['yt']}")
     return "\n".join(L) + "\n"
+
+def hub_lines(eps, short=False):
+    """Era & region hub pages (build_hubs.py), with live counts. Empty if the hub config is missing."""
+    try:
+        import build_hubs as H
+        cat = json.loads((HERE / "llms_catalog.json").read_text(encoding="utf-8"))
+        cfg = cat.get("hubs") or {}
+        live = [{**x, "era_id": x["era"]["id"]} for x in eps if x["vid"] not in H.REMOVED_IDS]
+        out = []
+        for hub in cfg.get("pages", []):
+            if not (ROOT / hub["slug"] / "index.html").is_file(): continue
+            n = len(H.hub_members(hub, live, cfg))
+            what = hub.get("llms", hub["h1"])
+            out.append(f"- {SITE}/{hub['slug']}/ — {what} ({n} episodes)" if short else f"- [{hub['h1']}]({SITE}/{hub['slug']}/) — {what} ({n} episodes)")
+        return out
+    except Exception as e:  # never break llms generation because of the hub pages
+        print(f"WARNING: hub pages not listed in llms files: {e}", file=sys.stderr)
+        return []
 
 def main():
     cat, eras, eps = load()

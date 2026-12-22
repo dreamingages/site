@@ -188,5 +188,198 @@
    "slug": "victorian-signal-box-1895",
    "why": "a lone Victorian night shift, for steady working-room calm"
   }
- ]
+ ],
+ "hubs": {
+  "_doc": "Era & region hub pages (build_hubs.py, 22 Dec 2026). An episode joins a hub if its era id (episode_eras.json / year) is in 'eras' or its region is in 'regions'. overrides: slug -> {add:[hub slugs], remove:[hub slugs]} for edge cases (e.g. Silk Road is catalogued as ancient, but the growth plan lists it with the medieval hub). New live episodes are placed automatically by era/region.",
+  "overrides": {
+   "silk-road": {
+    "add": [
+     "medieval-history-for-sleep"
+    ]
+   }
+  },
+  "pages": [
+   {
+    "slug": "ancient-history-for-sleep",
+    "nav": "Ancient & classical",
+    "eras": [
+     "ancient"
+    ],
+    "title": "Ancient History for Sleep · Rome, Greece, Mesopotamia & the Silk Road · Dreaming Ages",
+    "og_title": "Ancient History for Sleep · Dreaming Ages",
+    "h1": "Ancient History for Sleep",
+    "description": "Ancient history for sleep: {n} calm, researched bedtime stories from the Ice Age, Mesopotamia, ancient Greece, the Silk Road and Rome, one to three hours long, with no mid-video ads and free printable companion guides.",
+    "tagline": "{n} calm, researched bedtime stories from the ancient and classical world, one to three hours long, with a single quiet narrator and no mid-video ads.",
+    "about_h": "Why ancient history is good for sleep",
+    "intro": [
+     "Ancient history for sleep is a slow night spent far back in the past: clay lamps being lit along the rivers of Mesopotamia, a harbour light at dusk in ancient Greece, a caravan road across Asia, or the night watch at a Roman fort on the edge of the empire. Dreaming Ages tells these nights as calm, researched bedtime stories, with one steady narrator, quiet music and nothing sudden.",
+     "This collection gathers all {n} live Dreaming Ages episodes from the ancient and classical world, from one long Ice Age night to Rome after dark. Each one is free on YouTube, Spotify and podcast apps, and each has a free printable Companion Guide PDF if you would like to read about the places and people in the morning."
+    ],
+    "list_h": "Ancient & classical episodes",
+    "list_name": "Ancient history for sleep episodes",
+    "list_sub": "{n} episodes, from the Ice Age to Roman Britain, oldest first.",
+    "faq_h": "Questions about ancient history for sleep",
+    "faq": [
+     [
+      "Which ancient history episode should I start with?",
+      "For a gentle first night, start with Ancient Mesopotamia: Lighting a Clay Lamp at Dusk, or with One Night at Vindolanda, a Roman Fort on the Edge of the Empire (AD 100), a three-hour episode in Roman Britain."
+     ],
+     [
+      "How many ancient history episodes are there?",
+      "This collection has {n} live ancient and classical episodes, and new ones are added here automatically when they are published."
+     ],
+     [
+      "How long are the ancient history episodes?",
+      "Episodes run between one and three hours, and newer releases are around three hours, so you can fall asleep without the audio ending early."
+     ],
+     [
+      "Are there ads, and is the narration AI?",
+      "No. Dreaming Ages episodes are built without mid-video ad breaks, loud music stings or sudden sound effects. Narration is AI-generated text-to-speech, chosen for an even, unhurried pace, and the images are AI-generated artistic impressions. This is disclosed openly on every video and page."
+     ],
+     [
+      "Are there printable companions for the ancient episodes?",
+      "Yes. Every episode has a free printable Companion Guide PDF, with maps, timelines, key people and further reading, at dreamingages.com/companions/."
+     ]
+    ],
+    "llms": "ancient & classical history for sleep: Ice Age, Mesopotamia, Greece, the Silk Road, Rome"
+   },
+   {
+    "slug": "medieval-history-for-sleep",
+    "nav": "Medieval & early modern",
+    "eras": [
+     "medieval",
+     "renaissance",
+     "early-modern"
+    ],
+    "title": "Medieval History for Sleep · Abbeys, Castles, Tudor Kitchens & Coaching Inns · Dreaming Ages",
+    "og_title": "Medieval History for Sleep · Dreaming Ages",
+    "h1": "Medieval & Early-Modern History for Sleep",
+    "description": "Medieval history for sleep: {n} calm, researched bedtime stories from Anglo-Saxon halls, Byzantine Constantinople, medieval abbeys and castles, Tudor kitchens and 17th- and 18th-century inns, with no mid-video ads and free printable companions.",
+    "tagline": "{n} calm, researched bedtime stories from the medieval, Tudor and early-modern centuries, with a single quiet narrator and no mid-video ads.",
+    "about_h": "Medieval nights, told slowly",
+    "intro": [
+     "Medieval history for sleep means timber halls at Midwinter, abbey islands in the tide, castle kitchens and candlelit streets: places where the night was lit by fire and lamp, and daily life moved at the pace of bells and seasons. Dreaming Ages follows these nights slowly, with one steady narrator, quiet music and no cliff-hangers.",
+     "This collection gathers all {n} live Dreaming Ages episodes from the medieval centuries through the Tudor age and the 17th and 18th centuries, from Samhain in early Ireland to a snowbound coaching inn in 1795. Every episode is free on YouTube, Spotify and podcast apps, and comes with a free printable Companion Guide PDF."
+    ],
+    "list_h": "Medieval, Tudor & early-modern episodes",
+    "list_name": "Medieval and early-modern history for sleep episodes",
+    "list_sub": "{n} episodes, from early medieval Ireland to the late 18th century, oldest first.",
+    "faq_h": "Questions about medieval history for sleep",
+    "faq": [
+     [
+      "Which medieval episode should I start with?",
+      "For quiet and stillness, start with Fall Asleep at Mont-Saint-Michel, Winter 1228, a winter night in a Benedictine abbey. For a firelit hall, try Twelve Nights of Yule in an Anglo-Saxon Hall (Winter 890)."
+     ],
+     [
+      "Does this collection include Tudor and early-modern episodes?",
+      "Yes. Alongside the medieval episodes, it includes the Tudor kitchens of Hampton Court in 1540 and the 17th- and 18th-century episodes, such as the English farmhouse of 1699, the pirate company of 1716 and the coaching inn of 1795."
+     ],
+     [
+      "How long are the medieval history episodes?",
+      "Episodes run between one and three hours, and newer releases are around three hours, so you can fall asleep without the audio ending early."
+     ],
+     [
+      "Are there ads, and is the narration AI?",
+      "No. Dreaming Ages episodes are built without mid-video ad breaks, loud music stings or sudden sound effects. Narration is AI-generated text-to-speech, chosen for an even, unhurried pace, and the images are AI-generated artistic impressions. This is disclosed openly on every video and page."
+     ],
+     [
+      "Are there printable companions for the medieval episodes?",
+      "Yes. Every episode has a free printable Companion Guide PDF, with maps, timelines, key people and further reading, at dreamingages.com/companions/."
+     ]
+    ],
+    "llms": "medieval, Tudor and early-modern history for sleep"
+   },
+   {
+    "slug": "victorian-history-for-sleep",
+    "nav": "Victorian & 19th century",
+    "eras": [
+     "victorian",
+     "twentieth"
+    ],
+    "title": "Victorian History for Sleep · Sleeper Trains, Lighthouses & Victorian London · Dreaming Ages",
+    "og_title": "Victorian History for Sleep · Dreaming Ages",
+    "h1": "Victorian & 19th-Century History for Sleep",
+    "description": "Victorian history for sleep: {n} calm, researched bedtime stories from the 19th century and later, including the Highland sleeper train, the Tower of London, Bell Rock Lighthouse and Windsor Castle, with no mid-video ads and free printable companions.",
+    "tagline": "{n} calm, researched bedtime stories from the 19th century and the decades that followed, with a single quiet narrator and no mid-video ads.",
+    "about_h": "Victorian nights, from gaslight to night trains",
+    "intro": [
+     "Victorian history for sleep is a night of gaslight and lamplight: an overnight sleeper train to the snowy Highlands, keepers on watch at Bell Rock Lighthouse, servants below stairs at Windsor Castle, or a lone signal box on the Settle–Carlisle line. Dreaming Ages tells these nights slowly, with one steady narrator, quiet music and nothing to wake you.",
+     "This collection gathers all {n} live Dreaming Ages episodes from the 19th century, together with the later episodes set in the Edwardian years and the 20th century, from an Edwardian bookshop in 1906 to Britain's Big Freeze of 1963. Every episode is free on YouTube, Spotify and podcast apps, and comes with a free printable Companion Guide PDF."
+    ],
+    "list_h": "Victorian, 19th-century & later episodes",
+    "list_name": "Victorian and 19th-century history for sleep episodes",
+    "list_sub": "{n} episodes, from 1810 onwards, oldest first.",
+    "faq_h": "Questions about Victorian history for sleep",
+    "faq": [
+     [
+      "Which Victorian episode should I start with?",
+      "Start with Overnight by Sleeper Train to the Snowy Highlands (Winter 1890), a gentle overnight train journey, or with The Loneliest Night Shift on the Victorian Railway (Winter 1895)."
+     ],
+     [
+      "Does this collection include Edwardian and 20th-century episodes?",
+      "Yes. As well as the 19th-century episodes, it includes the later Dreaming Ages episodes: an Edwardian bookshop at Christmas 1906, the Orient Express in 1927, the Great Smog of London in 1952 and the Big Freeze of 1963."
+     ],
+     [
+      "How long are the Victorian history episodes?",
+      "Episodes run between one and three hours, and newer releases are around three hours, so you can fall asleep without the audio ending early."
+     ],
+     [
+      "Are there ads, and is the narration AI?",
+      "No. Dreaming Ages episodes are built without mid-video ad breaks, loud music stings or sudden sound effects. Narration is AI-generated text-to-speech, chosen for an even, unhurried pace, and the images are AI-generated artistic impressions. This is disclosed openly on every video and page."
+     ],
+     [
+      "Are there printable companions for the Victorian episodes?",
+      "Yes. Every episode has a free printable Companion Guide PDF, with maps, timelines, key people and further reading, at dreamingages.com/companions/."
+     ]
+    ],
+    "llms": "Victorian and 19th-century history for sleep, plus the later Edwardian and 20th-century episodes"
+   },
+   {
+    "slug": "world-history-for-sleep",
+    "nav": "World history (beyond Europe)",
+    "regions": [
+     "Asia & the Near East",
+     "The Americas & the sea",
+     "The prehistoric world"
+    ],
+    "title": "World History for Sleep · Japan, Mesopotamia, the Silk Road & the Americas · Dreaming Ages",
+    "og_title": "World History for Sleep · Dreaming Ages",
+    "h1": "World History for Sleep",
+    "description": "World history for sleep: {n} calm, researched bedtime stories from beyond Europe, including a snowy Japanese inn, ancient Mesopotamia, the Silk Road, New England, New York and the Ice Age, with no mid-video ads and free printable companions.",
+    "tagline": "{n} calm, researched bedtime stories from beyond Europe, from the Ice Age and ancient Mesopotamia to Meiji-era Japan and the Americas, with no mid-video ads.",
+    "about_h": "Nights beyond Europe",
+    "intro": [
+     "World history for sleep travels beyond Europe: a snowbound hot-spring inn in the mountains of northern Japan, the moon over the two rivers of Mesopotamia, caravans on the Silk Road, a New England farmhouse buried by the Great Snow of 1717, or one long Ice Age night. Dreaming Ages tells these nights slowly, with one steady narrator, quiet music and no cliff-hangers.",
+     "This collection gathers all {n} live Dreaming Ages episodes set outside Europe, across Asia and the Near East, the Americas and the sea, and the prehistoric world. Some of them also appear in the era collections. Every episode is free on YouTube, Spotify and podcast apps, and comes with a free printable Companion Guide PDF."
+    ],
+    "list_h": "Episodes from beyond Europe",
+    "list_name": "World history for sleep episodes",
+    "list_sub": "{n} episodes set outside Europe, oldest first.",
+    "faq_h": "Questions about world history for sleep",
+    "faq": [
+     [
+      "Which world history episode should I start with?",
+      "For a non-European winter night, start with Fall Asleep in a Snowy Japanese Inn, 1900, a snowbound night at a thatched hot-spring inn in Akita, northern Japan. For the ancient world, try Ancient Mesopotamia: Lighting a Clay Lamp at Dusk."
+     ],
+     [
+      "Which places and periods does this collection cover?",
+      "It covers the live Dreaming Ages episodes set outside Europe, including the Ice Age, ancient Mesopotamia, the Silk Road, a pirate company out of Port Royal, Jamaica, around 1716, New England in 1717, New York in the Great Blizzard of 1888, Biltmore in 1895 and northern Japan in 1900."
+     ],
+     [
+      "How long are the world history episodes?",
+      "Episodes run between one and three hours, and newer releases are around three hours, so you can fall asleep without the audio ending early."
+     ],
+     [
+      "Are there ads, and is the narration AI?",
+      "No. Dreaming Ages episodes are built without mid-video ad breaks, loud music stings or sudden sound effects. Narration is AI-generated text-to-speech, chosen for an even, unhurried pace, and the images are AI-generated artistic impressions. This is disclosed openly on every video and page."
+     ],
+     [
+      "Are there printable companions for these episodes?",
+      "Yes. Every episode has a free printable Companion Guide PDF, with maps, timelines, key people and further reading, at dreamingages.com/companions/."
+     ]
+    ],
+    "llms": "world history for sleep: episodes set outside Europe (Asia, the Near East, the Americas, the prehistoric world)"
+   }
+  ]
+ }
 }

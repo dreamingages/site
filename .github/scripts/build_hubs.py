@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""Build the 4 era & region hub pages on dreamingages.com (22 Dec 2026, growth plan #6):
+  /ancient-history-for-sleep/  /medieval-history-for-sleep/  /victorian-history-for-sleep/  /world-history-for-sleep/
+Deterministic: same episodes in -> same bytes out (no clock).
+Episodes = the live, indexable /episodes/<slug>/ pages only (build_llms.load -> episode_lists.collect_episodes),
+i.e. exactly the public videos the site lists; removed/unlisted videos have no page, and REMOVED_IDS is a second guard.
+Era comes from episode_eras.json / the year (episode_lists.era_for); region from llms_catalog.json.
+Hub rules live in llms_catalog.json -> "hubs" (era ids / regions per hub, plus per-episode add/remove overrides).
+Look & head assets are copied from the live /history-for-sleep/ page so the hubs always match it.
+Also keeps the "Browse by era & region" link block (between HUBS markers) on the home page, /episodes/,
+/history-for-sleep/ and /bedtime-history-stories/.
+Run from anywhere: python3 .github/scripts/build_hubs.py [--check]   (prints CHANGED/UNCHANGED). Standard library only."""
+import html, json, re, sys
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path.insert(0, str(HERE))
+import build_llms as B
+
+SITE = B.SITE
+REMOVED_IDS = {"aDknujtkpDk", "xsIrmCFqg64", "GVuW1L1JBYw", "kTbvnrO-r1I", "r09bahHYVJw", "SSYKfzUvcLw",
+               "XgBRHvoxty0", "jAIuxlQ0pj0", "XAQAb2puQ8Y", "8GVZ6SVsAnE", "R5GMinpeddA"}
+TEMPLATE = ROOT / "history-for-sleep" / "index.html"
+SUB = "https://www.youtube.com/@DreamingAgesHistory?sub_confirmation=1"
+SPOTIFY = B.SPOTIFY
+APPLE = B.APPLE
+E = html.escape
+
+def plural(n, word="episode"):
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+def year_text(y):
+    if y is None: return ""
+    if y < 0: return f"c. {-y:,} BC" if y <= -10000 else f"c. {-y} BC"
+    return f"AD {y}" if y < 1000 else str(y)
+
+def cap(s):
+    return s[:1].upper() + s[1:] if s else s
+
+def sentences(t, n=2):
+    t = re.sub(r"\s+", " ", t).strip()
+    parts = re.split(r"(?<=[.!?])\s+", t)
+    return " ".join(parts[:n]).strip()
+
+def lead_of(slug):
+    h = (ROOT / "episodes" / slug / "index.html").read_text(encoding="utf-8")
+    m = re.search(r'<p class="lead">(.*?)</p>', h, re.S)
+    if m:
+        return html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+    m = re.search(r'<meta name="description" content="([^"]*)"', h)
+    return html.unescape(m.group(1)).strip() if m else ""
+
+def dur_words(x):
+    return x.get("duration_hub") or B.dur(x.get("seconds"))
+
+def load_eps():
+    cat, eras, eps = B.load()
+    eps = [x for x in eps if x["vid"] not in REMOVED_IDS]
+    for x in eps:
+        x["lead"] = lead_of(x["slug"])
+        x["era_id"] = x["era"]["id"]
+    return cat, eps
+
+def hub_members(hub, eps, cfg):
+    out = []
+    ov_all = cfg.get("overrides", {})
+    for x in eps:
+        ov = ov_all.get(x["slug"], {})
+        member = x["era_id"] in hub.get("eras", []) or x["region"] in hub.get("regions", [])
+        if hub["slug"] in ov.get("add", []): member = True
+        if hub["slug"] in ov.get("remove", []): member = False
+        if member: out.append(x)
+    out.sort(key=lambda x: (x["year"] if x["year"] is not None else 9999, x["slug"]))
+    return out
+
+def template_parts():
+    h = TEMPLATE.read_text(encoding="utf-8")
+    a = h.find('<link rel="stylesheet" href="../our-approach/style.css">')
+    b = h.find('<script type="application/ld+json">')
+    i = h.find("<body>")
+    j = h.find('<div class="wrap" id="da-main">')
+    k = h.find("<footer>")
+    if min(a, b, i, j, k) < 0 or not (a < b < i < j < k):
+        sys.exit("template /history-for-sleep/ layout changed; update build_hubs.py")
+    head_top = h[:a]
+    assets = re.sub(r'<style id="da-hub-css">.*?</style>\n?', "", h[a:b], flags=re.S)
+    body_top = h[i:j]
+    footer = h[k:]
+    return head_top, assets, body_top, footer
+
+def meta_desc(text_tpl, n):
+    return text_tpl.replace("{n}", str(n))
+
+def ld(obj):
+    return json.dumps(obj, ensure_ascii=False, separators=(", ", ": ")).replace("</", "<\\/")
+
+HUB_CSS = """<style id="da-hub-css">
+.hub-crumb{margin:0 0 10px;text-align:center;font-size:.85rem;color:var(--soft)}.hub-crumb a{color:var(--soft)}
+.hub-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.hub-ep{background:var(--card);border:1px solid rgba(198,203,226,.14);border-radius:16px;padding:14px 16px 12px}
+.hub-ep h3{margin:0 0 4px;font-size:1.08rem;line-height:1.35}.hub-ep h3 a{color:var(--ink);text-decoration:none}.hub-ep h3 a:hover,.hub-ep h3 a:focus{text-decoration:underline}
+.hub-meta{margin:0 0 6px;font-size:.86rem;color:var(--gold)}
+.hub-ep .hub-sum{margin:0 0 8px;color:var(--soft);font-size:.95rem;line-height:1.55}
+.hub-links{margin:0;font-size:.92rem}.hub-links a{margin-right:4px}
+.hub-cta{margin:22px 0 0;text-align:center}.hub-cta .jump{justify-content:center}
+.da-hubs{margin:18px auto 6px;max-width:680px;text-align:center;font-size:.95rem;line-height:1.9}
+.da-hubs .lbl{display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.da-hubs a{margin:0 6px;white-space:nowrap}
+</style>"""
+
+def card(x):
+    setting = " · ".join(b for b in (cap(x["place"]), year_text(x["year"]), dur_words(x)) if b)
+    summ = sentences(x["lead"], 2)
+    return (f'<li class="hub-ep"><h3><a href="/episodes/{x["slug"]}/">{E(x["title"])}</a></h3>'
+            f'<p class="hub-meta">{E(setting)}</p>'
+            + (f'<p class="hub-sum">{E(summ)}</p>' if summ else "")
+            + f'<p class="hub-links"><a href="/episodes/{x["slug"]}/">Episode page</a> · '
+              f'<a href="https://www.youtube.com/watch?v={x["vid"]}" target="_blank" rel="noopener">Watch on YouTube</a>'
+            + (f' · <a href="{x["reading"].replace(SITE, "")}">Reading list</a>' if x["reading"] else "")
+            + "</p></li>")
+
+def cross_links(hub, hubs):
+    others = [(h["slug"], h["nav"]) for h in hubs if h["slug"] != hub["slug"]]
+    links = others + [("episodes", "All episodes"), ("history-for-sleep", "History for sleep"),
+                      ("bedtime-history-stories", "Bedtime history stories"), ("our-approach", "Our approach")]
+    return " · ".join(f'<a href="/{s}/">{E(n)}</a>' for s, n in links)
+
+def build_page(hub, members, hubs, tpl, total):
+    head_top, assets, body_top, footer = tpl
+    slug, url = hub["slug"], f"{SITE}/{hub['slug']}/"
+    n = len(members)
+    title = hub["title"]
+    desc = meta_desc(hub["description"], n)
+    faqs = [(q.replace("{n}", str(n)), a.replace("{n}", str(n))) for q, a in hub["faq"]]
+    graph = [
+        {"@type": "CollectionPage", "@id": url + "#collection", "url": url, "name": hub["h1"], "description": desc,
+         "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": SITE + "/#website", "name": "Dreaming Ages", "url": SITE + "/"},
+         "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "Dreaming Ages History", "url": SITE + "/"},
+         "breadcrumb": {"@id": url + "#breadcrumb"},
+         "mainEntity": {"@type": "ItemList", "name": hub["list_name"], "numberOfItems": n,
+                        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                        "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["title"], "url": x["url"]}
+                                            for i, x in enumerate(members)]}},
+        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Episodes", "item": SITE + "/episodes/"},
+            {"@type": "ListItem", "position": 3, "name": hub["nav"], "item": url}]},
+        {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
+    ]
+    # head: reuse the template's icon/GA4/theme lines, with this page's own title/meta
+    top = head_top
+    top = re.sub(r"<title>.*?</title>", f"<title>{E(title)}</title>", top, count=1, flags=re.S)
+    top = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{E(desc)}">', top, count=1)
+    top = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', top, count=1)
+    top = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{E(hub["og_title"])}">', top, count=1)
+    top = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{E(desc)}">', top, count=1)
+    top = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', top, count=1)
+    if 'twitter:title' not in top:
+        top = top.replace('<meta name="twitter:card"', f'<meta name="twitter:title" content="{E(hub["og_title"])}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:card"', 1)
+    head = top + assets + HUB_CSS + "\n" + '<script type="application/ld+json">' + ld({"@context": "https://schema.org", "@graph": graph}) + "</script>\n</head>\n"
+
+    lens = [x["seconds"] for x in members if x.get("seconds")]
+    body = [body_top + '<div class="wrap" id="da-main">',
+            '<header class="hero">',
+            '<div class="moon" aria-hidden="true"></div>',
+            '<div class="brand">Dreaming Ages History</div>',
+            f'<p class="hub-crumb"><a href="/">Home</a> › <a href="/episodes/">Episodes</a> › {E(hub["nav"])}</p>',
+            f'<h1>{E(hub["h1"])}</h1>',
+            f'<p>{E(hub["tagline"].replace("{n}", str(n)))}</p>',
+            '<div class="jump">',
+            f'<a class="btn" href="{SUB}" target="_blank" rel="noopener">Subscribe on YouTube</a>',
+            '<a class="btn ghost" href="#episodes-h">Browse the episodes</a>',
+            '<a class="btn ghost" href="/episodes/">All episodes</a>',
+            '</div>',
+            '<p class="also-on">Also on <a href="' + SPOTIFY + '" target="_blank" rel="noopener noreferrer">Spotify</a> · <a href="' + APPLE + '" target="_blank" rel="noopener noreferrer">Apple Podcasts</a></p>',
+            '</header>', '',
+            '<section aria-labelledby="about-h">',
+            f'<div class="sec-title"><h2 id="about-h">{E(hub["about_h"])}</h2></div>',
+            '<div class="prose">' + "".join(f"<p>{p.replace('{n}', str(n))}</p>" for p in hub["intro"]) + '</div>',
+            '</section>', '',
+            '<section aria-labelledby="episodes-h">',
+            f'<div class="sec-title"><h2 id="episodes-h">{E(hub["list_h"])}</h2><p>{E(hub["list_sub"].replace("{n}", str(n)))}</p></div>',
+            '<ol class="hub-list">' + "\n".join(card(x) for x in members) + '</ol>',
+            f'<div class="note">{plural(n)} in this collection, listed oldest first. <a href="/episodes/">See all {total} live episodes</a> or <a href="/companions/">download the free printable Companion Guides</a>.</div>',
+            '<div class="hub-cta"><div class="jump">',
+            f'<a class="btn" href="{SUB}" target="_blank" rel="noopener">Subscribe on YouTube</a>',
+            '<a class="btn ghost" href="/companions/">Free Companion Guides</a>',
+            '</div>',
+            '<p class="also-on">Also on <a href="' + SPOTIFY + '" target="_blank" rel="noopener noreferrer">Spotify</a> · <a href="' + APPLE + '" target="_blank" rel="noopener noreferrer">Apple Podcasts</a></p></div>',
+            '</section>', '',
+            '<section aria-labelledby="faq-h">',
+            f'<div class="sec-title"><h2 id="faq-h">{E(hub["faq_h"])}</h2></div>',
+            '<div class="help-grid">' + "".join(f'<div class="hcard"><h3>{E(q)}</h3><p>{E(a)}</p></div>' for q, a in faqs) + '</div>',
+            '</section>', '',
+            '<section aria-labelledby="more-h">',
+            '<div class="sec-title"><h2 id="more-h">Browse by era &amp; region</h2></div>',
+            f'<div class="note">{cross_links(hub, hubs)}</div>',
+            '</section>', '']
+    foot = footer.replace('<a href="/bedtime-history-stories/">Bedtime history stories for adults</a>',
+                          '<a href="/bedtime-history-stories/">Bedtime history stories for adults</a>')
+    return head + "\n".join(body) + "\n" + foot
+
+# ---------- "Browse by era & region" blocks on existing pages ----------
+MARK_RX = re.compile(r"[ \t]*<!--HUBS:START-->.*?<!--HUBS:END-->\n?", re.S)
+# landing pages wrap the marked nav in its own section; remove the whole wrapper so re-runs stay identical
+WRAP_RX = re.compile(r'<section aria-labelledby="eras-h">\s*<div class="sec-title"><h2 id="eras-h">[^<]*</h2></div>\s*'
+                     r'(?:<!--HUBS:START-->.*?<!--HUBS:END-->\s*)?</section>\n*', re.S)
+
+def hubs_nav(hubs, counts, label=True):
+    links = " · ".join(f'<a href="/{h["slug"]}/">{E(h["nav"])}</a>' for h in hubs)
+    return ('<!--HUBS:START-->\n<nav class="da-hubs" aria-label="Browse by era and region">'
+            + ('<span class="lbl">Browse by era &amp; region</span>' if label else "") + links + '</nav>\n<!--HUBS:END-->\n')
+
+def place_block(page, text, block):
+    """Insert/replace the block at a page-specific anchor. Returns new text."""
+    text = WRAP_RX.sub("", text)
+    text = MARK_RX.sub("", text)
+    if page == "index.html":
+        anchor = '<p class="all-eps"><a class="btn ghost" href="/episodes/">All episodes</a></p>\n'
+        if anchor not in text: raise ValueError("home anchor not found")
+        return text.replace(anchor, anchor + block, 1)
+    if page == "episodes/index.html":
+        anchor = '<div class="da-catalog">'
+        if anchor not in text: raise ValueError("episodes anchor not found")
+        return text.replace(anchor, block + anchor, 1)
+    # landing pages: just before the closing "Listen wherever you wind down" section
+    anchor = '<section aria-labelledby="listen-h">'
+    if anchor not in text: raise ValueError(f"{page} anchor not found")
+    sec = ('<section aria-labelledby="eras-h">\n<div class="sec-title"><h2 id="eras-h">Browse by era &amp; region</h2></div>\n'
+           + block + '</section>\n\n')
+    return text.replace(anchor, sec + anchor, 1)
+
+LINK_PAGES = ["index.html", "episodes/index.html", "history-for-sleep/index.html", "bedtime-history-stories/index.html"]
+
+def ensure_css_link(text):
+    if 'id="da-hub-css"' in text: return text
+    return text.replace("</head>", HUB_CSS + "\n</head>", 1)
+
+def main():
+    check = "--check" in sys.argv
+    cat, eps = load_eps()
+    cfg = cat.get("hubs")
+    if not cfg: sys.exit("llms_catalog.json has no 'hubs' config")
+    hubs = cfg["pages"]
+    tpl = template_parts()
+    writes = {}
+    counts = {}
+    known = {x["slug"] for x in eps}
+    for s in cfg.get("overrides", {}):
+        if s not in known: print(f"note: hub override for {s} ignored (no live episode page)", file=sys.stderr)
+    covered = set()
+    for hub in hubs:
+        members = hub_members(hub, eps, cfg)
+        if not members: sys.exit(f"{hub['slug']}: no live episodes; refusing to write an empty hub")
+        counts[hub["slug"]] = len(members)
+        if hub.get("eras"): covered |= {x["slug"] for x in members}
+        writes[f"{hub['slug']}/index.html"] = build_page(hub, members, hubs, tpl, len(eps))
+        print(f"{hub['slug']}: {len(members)} episodes: " + ", ".join(x["slug"] for x in members))
+    missing = sorted(known - covered)
+    if missing: print("WARNING: live episodes on no era hub: " + ", ".join(missing), file=sys.stderr)
+    unknown = sorted(x["slug"] for x in eps if x["era_id"] not in {e for h in hubs for e in h.get("eras", [])})
+    if unknown: print("WARNING: episodes with unmapped era: " + ", ".join(unknown), file=sys.stderr)
+    for page in LINK_PAGES:
+        t = (ROOT / page).read_text(encoding="utf-8")
+        writes[page] = ensure_css_link(place_block(page, t, hubs_nav(hubs, counts, label=page in ("index.html", "episodes/index.html"))))
+    changed = []
+    for rel, text in writes.items():
+        p = ROOT / rel
+        old = p.read_text(encoding="utf-8") if p.is_file() else None
+        if old != text:
+            changed.append(rel)
+            if not check:
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(text, encoding="utf-8")
+    print(("would change: " if check else "") + (", ".join(changed) if changed else "nothing"))
+    print("CHANGED" if changed else "UNCHANGED")
+
+if __name__ == "__main__":
+    main()

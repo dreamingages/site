@@ -1,6 +1,6 @@
 name: Sitemap - rebuild and submit
 # Dreaming Ages site (GitHub Pages, branch gh-pages). Runs entirely on GitHub: no box, mini PC or assistant needed.
-# Job 1 "sitemap": rebuild llms.txt + llms-full.txt (.github/scripts/build_llms.py) and sitemap.xml from every indexable page (.github/scripts/build_sitemap.py) and commit it if it changed.
+# Job 1 "sitemap": rebuild the 4 era & region hub pages (.github/scripts/build_hubs.py, added 22 Dec 2026), llms.txt + llms-full.txt (.github/scripts/build_llms.py) and sitemap.xml from every indexable page (.github/scripts/build_sitemap.py) and commit it if it changed.
 # Job 2 "after-deploy" (only when the site really changed): wait for the Pages build + live sitemap, ping IndexNow
 #   (Bing/Yandex) with the changed URLs, then Search Console sitemaps.submit (.github/scripts/after_deploy.py).
 #   A failed submit turns only this job red (visible in Actions + GitHub's failed-run email); the Pages deploy is a
@@ -45,10 +45,11 @@ jobs:
           WR_SHA: ${{ github.event.workflow_run.head_sha }}
           IN_BEFORE: ${{ inputs.before }}
         run: |
+          python3 .github/scripts/build_hubs.py
           python3 .github/scripts/build_llms.py
           python3 .github/scripts/build_sitemap.py
           python3 -c "import xml.etree.ElementTree as E;E.parse('sitemap.xml');print('sitemap.xml is valid XML')"
-          if git diff --quiet -- sitemap.xml llms.txt llms-full.txt; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          if git diff --quiet -- sitemap.xml llms.txt llms-full.txt ancient-history-for-sleep medieval-history-for-sleep victorian-history-for-sleep world-history-for-sleep index.html episodes/index.html history-for-sleep/index.html bedtime-history-stories/index.html; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
           case "$EV" in
             push) B="$PUSH_BEFORE" ;;
             workflow_run) B="$WR_SHA" ;;
@@ -58,13 +59,13 @@ jobs:
           echo "before=$B" >> "$GITHUB_OUTPUT"
           # "site changed" = any published file changed (not just workflow files); dispatch always counts
           if [ "$EV" = "workflow_dispatch" ] || git diff --name-only "$B" HEAD | grep -qv '^\.github/'; then echo "site_changed=true" >> "$GITHUB_OUTPUT"; else echo "site_changed=false" >> "$GITHUB_OUTPUT"; fi
-          if git diff --name-only "$B" HEAD | grep -qE '^\.github/(scripts/(after_deploy|build_sitemap|build_llms)\.py|scripts/llms_catalog\.json|workflows/sitemap\.yml)$'; then echo "site_changed=true" >> "$GITHUB_OUTPUT"; fi
+          if git diff --name-only "$B" HEAD | grep -qE '^\.github/(scripts/(after_deploy|build_sitemap|build_llms|build_hubs)\.py|scripts/llms_catalog\.json|workflows/sitemap\.yml)$'; then echo "site_changed=true" >> "$GITHUB_OUTPUT"; fi
       - name: Commit if changed
         if: steps.build.outputs.changed == 'true'
         run: |
           git config user.name "dreamingages-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml llms.txt llms-full.txt
+          git add sitemap.xml llms.txt llms-full.txt ancient-history-for-sleep medieval-history-for-sleep victorian-history-for-sleep world-history-for-sleep index.html episodes/index.html history-for-sleep/index.html bedtime-history-stories/index.html
           git commit -m "Sitemap + llms.txt: rebuilt from pages [sitemap-bot]"
           for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 10; done; exit 1
   after-deploy:
