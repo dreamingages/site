@@ -15,7 +15,7 @@ import os, re, subprocess, sys, json
 from xml.sax.saxutils import escape
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITE = "https://dreamingages.com"
-EXCLUDE = {"/privacy/", "/terms/"}  # never in the sitemap (legal pages, kept out since 16 Oct 2026)
+EXCLUDE = set()  # all self-canonical indexable pages included (updated 22 Dec 2026)
 SM = os.path.join(ROOT, "sitemap.xml")
 
 def git_date(rel):

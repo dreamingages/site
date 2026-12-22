@@ -11,6 +11,10 @@ const NOT_A_PERSON = /bot|crawl|spider|slurp|scrap|preview|externalhit|externala
 const SLUG_RE = /^\/companions\/dl-[a-f0-9]{16}\/([a-z0-9][a-z0-9-]{0,120})\.pdf$/;
 // The retired public address /companions/<slug>.pdf never 404s: it is a permanent redirect to the signup page (Search Console 404 fix, 14 Dec 2026).
 const OLD_PDF_RE = /^\/companions\/([a-z0-9][a-z0-9-]{0,120})\.pdf$/;
+// 22 Dec 2026: 11 early episodes unlisted on YouTube and removed from the site (21 Dec) -> 301 to /episodes/.
+const REMOVED_EPISODE_SLUGS = new Set(["ancient-troy", "day-of-the-dead", "dracula", "egypt", "feudal-japan", "machu-picchu", "pilgrims-on-the-camino", "pompeii", "the-house-of-wisdom-in-baghdad", "the-ottoman-sultans-palace", "vikings"]);
+const REMOVED_PATH_RE = /^\/(?:episodes|reading)\/([a-z0-9-]+)(?:\/(?:index\.html)?)?$/;
+
 // Private files: keep them out of search results even if a link ever leaks.
 const PRIVATE_RE = /^\/companions\/(?:dl-[a-f0-9]{16}\/|library-[a-z0-9]+\/)/;
 const DEDUPE_MS = 30 * 60 * 1000;   // the same browser fetching the same PDF again within 30 min is one download
@@ -47,6 +51,8 @@ export default {
     }
     const old = OLD_PDF_RE.exec(url0.pathname);
     if (old) return Response.redirect("https://dreamingages.com/companions/?ref=pdf-" + old[1] + "#signup", 301);
+    const rem = REMOVED_PATH_RE.exec(url0.pathname);
+    if (rem && REMOVED_EPISODE_SLUGS.has(rem[1])) return Response.redirect("https://dreamingages.com/episodes/", 301);
     let res = await env.ASSETS.fetch(req);
     if (PRIVATE_RE.test(url0.pathname)) { res = new Response(res.body, res); res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive"); }
     try {
