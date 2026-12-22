@@ -114,12 +114,12 @@ def build_full(cat, eras, eps):
     groups = [(p, d, [x for x in eps if x["pillar"] == p]) for p, d in PILLARS]
     rest = [x for x in eps if x["pillar"] not in {p for p, _ in PILLARS}]
     L += [f"- [{p}](#{anchor(p)}) ({len(g)})" for p, _, g in groups if g]
-    if rest: L.append(f"- [Earlier shorter episodes](#earlier-shorter-episodes) ({len(rest)})")
+    if rest: L.append(f"- [Other episodes](#other-episodes) ({len(rest)})")
     for p, d, g in groups:
         if not g: continue
         L += ["", f"### {p}", "", f"{d[0].upper() + d[1:]}.", ""] + [f"- [{x['title']}]({x['url']}) — {label(x)}" for x in g]
     if rest:
-        L += ["", "### Earlier shorter episodes", "", "Earlier episodes of about one to two hours, set in the ancient and medieval world (no mood label assigned).", ""]
+        L += ["", "### Other episodes", "", "Episodes without a mood label (mostly the earlier one-to-two-hour ancient and medieval episodes).", ""]
         L += [f"- [{x['title']}]({x['url']}) — {label(x)}" for x in sorted(rest, key=lambda x: (x["year"] or 0, x["slug"]))]
     L += ["", "## Browse by era", ""]
     for era in sorted(eras, key=lambda e: e["order"]) + [E.MORE_ERA]:
