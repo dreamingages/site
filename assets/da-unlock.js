@@ -106,6 +106,11 @@
       if (a.classList && a.classList.contains("da-lib-btn")) window.gtag("event", "library_open", { link_url: u.href, page_path: location.pathname });
       else if (/\.pdf$/i.test(u.pathname)) window.gtag("event", "pdf_download", { file_name: u.pathname.split("/").pop(), link_url: u.href, page_path: location.pathname });
       else if (/(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$/i.test(u.hostname)) window.gtag("event", "youtube_click", { link_url: u.href, link_domain: u.hostname, page_path: location.pathname });
+      // 22 Dec 2026 (#4): Subscribe CTAs (?sub_confirmation=1) also fire youtube_subscribe_click; the click still counts as youtube_click above.
+      if (/(^|\.)youtube\.com$/i.test(u.hostname) && u.searchParams.get("sub_confirmation") === "1") window.gtag("event", "youtube_subscribe_click", { page_path: location.pathname, link_url: u.href, link_domain: u.hostname, method: "subscribe_cta" });
+      // 22 Dec 2026 (#4): podcast-app links (show or episode) fire podcast_click with method spotify / apple_podcasts.
+      else if (/(^|\.)spotify\.com$/i.test(u.hostname)) window.gtag("event", "podcast_click", { page_path: location.pathname, link_url: u.href, link_domain: u.hostname, method: "spotify" });
+      else if (/(^|\.)podcasts\.apple\.com$/i.test(u.hostname)) window.gtag("event", "podcast_click", { page_path: location.pathname, link_url: u.href, link_domain: u.hostname, method: "apple_podcasts" });
     } catch (err) {}
   }, true);
   function trackSignUp() {   // 15 Dec 2026: GA4 sign_up (key event) once Kit accepts the form
