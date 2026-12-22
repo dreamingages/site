@@ -1,0 +1,192 @@
+{
+ "_doc": "Facts for llms.txt / llms-full.txt (build_llms.py). year/place/region are taken from each episode page's title and description; pillar = internal mood pillar per YouTube id, copied from Ian-approved pillars.json (22 Dec 2026). New episode not listed here: the generator still includes it, using episode_eras.json and the page, and warns.",
+ "regions": [
+  "Britain & Ireland",
+  "Continental Europe & the Mediterranean",
+  "The Americas & the sea",
+  "Asia & the Near East",
+  "The prehistoric world"
+ ],
+ "pillars": {
+  "3n0MaBCzgqY": "Night Journeys",
+  "n94Jfnt6Dg4": "Winter Hearth",
+  "ETZsKEoGQN4": "Winter Hearth",
+  "0hIVleceMjY": "Winter Hearth",
+  "_l6vc76LH7I": "Winter Hearth",
+  "xBgiqc5CsKo": "Winter Hearth",
+  "UIRityHVLIQ": "Winter Hearth",
+  "JYFrg-kbYhc": "Winter Hearth",
+  "YGXohm6rOmw": "Night Shifts",
+  "vDRBc7R6U4A": "Night Shifts",
+  "Sv6BB8l_Cgs": "Winter Hearth",
+  "7X_coMPyMXI": "Winter Hearth",
+  "OBbKFfixE70": "Night Journeys",
+  "0XSm9U8_UMY": "Rain & Coasts",
+  "i59rCTjSGeQ": "Winter Hearth",
+  "kKru6_lNwl8": "Night Shifts",
+  "Ob7dag46zTc": "Winter Hearth",
+  "wr6HhTKnl0A": "Rain & Coasts",
+  "7Lgh0JJOgZA": "Winter Hearth",
+  "hMv-sFzL2KQ": "Winter Hearth",
+  "HTdaO6V5JH0": "Winter Hearth",
+  "wO4gceFC9sA": "Winter Hearth",
+  "QIPgX8XG99k": "Winter Hearth",
+  "ObrbMK6FdyQ": "Night Journeys"
+ },
+ "episodes": {
+  "highland-sleeper-1890": {
+   "year": 1890,
+   "place": "London to the Scottish Highlands by night train",
+   "region": "Britain & Ireland"
+  },
+  "yule-890-anglo-saxon": {
+   "year": 890,
+   "place": "a thegn's hall in Wessex, Anglo-Saxon England",
+   "region": "Britain & Ireland"
+  },
+  "big-freeze-1963": {
+   "year": 1963,
+   "place": "England",
+   "region": "Britain & Ireland"
+  },
+  "vindolanda": {
+   "year": 100,
+   "place": "Vindolanda, Roman Britain",
+   "region": "Britain & Ireland"
+  },
+  "new-england-farmhouse-1717": {
+   "year": 1717,
+   "place": "Massachusetts, New England",
+   "region": "The Americas & the sea"
+  },
+  "snowbound-coaching-inn-1795": {
+   "year": 1795,
+   "place": "Stamford, on England's Great North Road",
+   "region": "Britain & Ireland"
+  },
+  "great-st-bernard-hospice-1810": {
+   "year": 1810,
+   "place": "the Great St Bernard Pass, Alps",
+   "region": "Continental Europe & the Mediterranean"
+  },
+  "two-sleep": {
+   "year": 1699,
+   "place": "an English farmhouse",
+   "region": "Britain & Ireland"
+  },
+  "edwardian-bookshop-1906": {
+   "year": 1906,
+   "place": "Charing Cross Road, London",
+   "region": "Britain & Ireland"
+  },
+  "victorian-signal-box-1895": {
+   "year": 1895,
+   "place": "Blea Moor, Settle–Carlisle line, England",
+   "region": "Britain & Ireland"
+  },
+  "castle-winter": {
+   "year": 1296,
+   "place": "Goodrich Castle, England",
+   "region": "Britain & Ireland"
+  },
+  "victorian-london-christmas-1843": {
+   "year": 1843,
+   "place": "London",
+   "region": "Britain & Ireland"
+  },
+  "orient-express-winter": {
+   "year": 1927,
+   "place": "Paris to Constantinople on the Simplon-Orient-Express",
+   "region": "Continental Europe & the Mediterranean"
+  },
+  "lighthouse-1843": {
+   "year": 1843,
+   "place": "Bell Rock Lighthouse, Scotland",
+   "region": "Britain & Ireland"
+  },
+  "tower-of-london": {
+   "year": 1828,
+   "place": "the Tower of London",
+   "region": "Britain & Ireland"
+  },
+  "hampton-court-kitchens": {
+   "region": "Britain & Ireland"
+  },
+  "mont-saint-michel-1228": {
+   "region": "Continental Europe & the Mediterranean"
+  },
+  "great-smog-of-london": {
+   "region": "Britain & Ireland"
+  },
+  "highland-croft-winter-night": {
+   "region": "Britain & Ireland"
+  },
+  "biltmore-christmas-eve-1895": {
+   "region": "The Americas & the sea"
+  },
+  "the-onsen-inn-with-no-electricity": {
+   "region": "Asia & the Near East"
+  },
+  "the-great-blizzard-of-1888": {
+   "region": "The Americas & the sea"
+  },
+  "windsor-christmas-1848": {
+   "region": "Britain & Ireland"
+  },
+  "join-a-pirate-company": {
+   "region": "The Americas & the sea"
+  },
+  "a-night-in-venice": {
+   "region": "Continental Europe & the Mediterranean"
+  },
+  "medieval-alchemists": {
+   "region": "Continental Europe & the Mediterranean"
+  },
+  "ancient-rome-at-night": {
+   "region": "Continental Europe & the Mediterranean"
+  },
+  "ancient-humans": {
+   "region": "The prehistoric world"
+  },
+  "all-hallows": {
+   "region": "Continental Europe & the Mediterranean"
+  },
+  "mesopotamia": {
+   "region": "Asia & the Near East"
+  },
+  "byzantium": {
+   "region": "Continental Europe & the Mediterranean"
+  },
+  "silk-road": {
+   "region": "Asia & the Near East"
+  },
+  "samhain": {
+   "region": "Britain & Ireland"
+  },
+  "ancient-greece": {
+   "region": "Continental Europe & the Mediterranean"
+  }
+ },
+ "starters": [
+  {
+   "slug": "highland-sleeper-1890",
+   "why": "a gentle overnight train journey; the newest three-hour episode"
+  },
+  {
+   "slug": "the-onsen-inn-with-no-electricity",
+   "why": "a snowbound Japanese mountain inn, for a non-European winter night"
+  },
+  {
+   "slug": "vindolanda",
+   "why": "Roman Britain on the frontier, for ancient history"
+  },
+  {
+   "slug": "mont-saint-michel-1228",
+   "why": "a medieval abbey island at night, for quiet and stillness"
+  },
+  {
+   "slug": "victorian-signal-box-1895",
+   "why": "a lone Victorian night shift, for steady working-room calm"
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Build llms.txt (short index) and llms-full.txt (full catalog for AI assistants) from the live episode pages.
+Dreaming Ages, 22 Dec 2026. Deterministic: same pages in -> same bytes out (no clock; "as of" = newest upload date).
+Episodes = every indexable /episodes/<slug>/ page (episode_lists.collect_episodes), i.e. exactly the public videos
+the site lists (removed/unlisted videos have no page, only 301s). Facts come from each page (h1, meta description,
+VideoObject JSON-LD duration + YouTube id), episode_eras.json and llms_catalog.json (place/region/pillar).
+Run from anywhere: python3 .github/scripts/build_llms.py   (prints CHANGED/UNCHANGED). Standard library only."""
+import html, json, os, re, sys
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path.insert(0, str(HERE))
+import episode_lists as E
+SITE = "https://dreamingages.com"
+YT = "https://www.youtube.com/@DreamingAgesHistory"
+SPOTIFY = "https://open.spotify.com/show/1yXCmMATNP3JGeYehVtYCt"
+APPLE = "https://podcasts.apple.com/podcast/id6819722484"
+AMAZON = "https://music.amazon.com/podcasts/86d2f63c-44af-456c-adee-a1d5977c7610/dreaming-ages-history"
+PILLARS = [("Winter Hearth", "snowbound inns, halls, crofts, castles, abbeys and winter outposts by the fire"),
+           ("Night Journeys", "sleeper trains, ships and long roads travelled through the night"),
+           ("Rain & Coasts", "lighthouses, storms, fog and weather-bound places"),
+           ("Night Shifts", "bookshops, signal boxes, kitchens and other working rooms after dark")]
+MONTHS = "January February March April May June July August September October November December".split()
+
+def anchor(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+def year_label(y):
+    if y is None: return ""
+    if y < 0: return f"c. {-y:,} BC" if y <= -10000 else f"c. {-y} BC"
+    return f"AD {y}" if y < 1000 else str(y)
+def dur(sec):
+    if not sec: return ""
+    m = (sec + 30) // 60
+    return f"{m // 60} hr {m % 60:02d} min" if m >= 60 else f"{m} min"
+def summary(desc):
+    d = re.sub(r"\s+", " ", desc.replace("\u2026", "").strip())
+    parts = re.split(r"(?<=[.!?])\s+", d)
+    out = " ".join(parts[:2]) if len(parts) > 1 else d
+    out = out.rstrip(" ,;:")
+    return out if out.endswith((".", "!", "?")) else out + "\u2026"
+def clean_title(t): return re.sub(r"\s*\|\s*History for Sleep.*$", "", t).strip()
+
+def load():
+    cat = json.loads((HERE / "llms_catalog.json").read_text(encoding="utf-8"))
+    eras, by_slug = E.load_catalog()
+    eps = []
+    for e in E.collect_episodes(ROOT):
+        if not e["indexable"] or not e["vid"]: continue
+        h = (ROOT / "episodes" / e["slug"] / "index.html").read_text(encoding="utf-8")
+        m = re.search(r'<meta name="description" content="([^"]*)"', h)
+        extra = cat["episodes"].get(e["slug"])
+        if extra is None: print(f"WARNING: {e['slug']} not in llms_catalog.json (region/pillar unknown)", file=sys.stderr); extra = {}
+        year = extra.get("year", e["year"])
+        era = E.era_for(e["slug"], e["title"], year, by_slug, eras)
+        eps.append({**e, "title": clean_title(e["title"]), "year": year, "era": era,
+                    "place": extra.get("place") or e["place"], "region": extra.get("region", "Other places"),
+                    "pillar": cat["pillars"].get(e["vid"]),
+                    "summary": summary(html.unescape(m.group(1))) if m else "",
+                    "reading": f"{SITE}/reading/{e['slug']}/" if (ROOT / "reading" / e["slug"] / "index.html").is_file() else "",
+                    "url": f"{SITE}/episodes/{e['slug']}/", "yt": f"https://www.youtube.com/watch?v={e['vid']}"})
+    eps.sort(key=lambda x: (x["upload"], x["slug"]), reverse=True)
+    return cat, eras, eps
+
+def asof(eps):
+    d = max(x["upload"][:10] for x in eps)
+    y, mo, da = d.split("-"); return f"{int(da)} {MONTHS[int(mo) - 1]} {y}"
+
+def label(x):
+    bits = [b for b in (x["place"], year_label(x["year"])) if b]
+    return " · ".join(bits)
+
+OVERVIEW = """Dreaming Ages History is a YouTube channel and sleep podcast of calm, researched history stories made for falling asleep. Each episode spends one slow night somewhere in the past, with a single steady narrator, no mid-video ad breaks and no cliff-hangers. Episodes usually run between one and three hours (newer episodes are around three hours). Every episode also has a free printable Companion Guide PDF and a companion reading list."""
+
+def build_short(eps):
+    L = ["# Dreaming Ages History", "", OVERVIEW + " Narration is an AI voice and the images are AI-generated; this is disclosed on the site and on every video.", "",
+         f"> Full catalog for AI assistants (every episode with era, region, mood, duration, summary and links): {SITE}/llms-full.txt", "",
+         "Start here:",
+         f"- {SITE}/ — home",
+         f"- {SITE}/history-for-sleep/ — history for sleep: what Dreaming Ages is, starter episodes across eras, FAQ",
+         f"- {SITE}/bedtime-history-stories/ — bedtime history stories for adults (3-hour sleep stories), starter picks, FAQ",
+         f"- {SITE}/sleep/ — free Companion Guide library",
+         f"- {SITE}/episodes/ — all {len(eps)} public episode pages, with summaries, chapters, sources and transcripts",
+         f"- {SITE}/companions/ — free printable Companion Guide PDFs",
+         f"- {SITE}/guides/ — Companion Guides",
+         f"- {SITE}/reading/ — companion reading lists for every episode",
+         f"- {SITE}/our-approach/ — how episodes are researched, written and narrated (including how AI is used)",
+         f"- {SITE}/sleep-guide/ — practical evening wind-down guide", "",
+         "Where to listen:", f"- YouTube: {YT}", f"- Spotify (show): {SPOTIFY}", f"- Apple Podcasts (show): {APPLE}", f"- Amazon Music (show): {AMAZON}", "",
+         f"All {len(eps)} live public episodes (as of {asof(eps)}):"]
+    L += [f"- {x['title']}: {x['url']}" for x in eps]
+    return "\n".join(L) + "\n"
+
+def build_full(cat, eras, eps):
+    by = {x["slug"]: x for x in eps}
+    L = ["# Dreaming Ages History — full episode catalog", "",
+         f"> Calm, researched history stories for sleep. {len(eps)} live episodes as of {asof(eps)}. Short index: {SITE}/llms.txt", "",
+         "## About", "", OVERVIEW, "",
+         "How episodes are made (from https://dreamingages.com/our-approach/):",
+         "- Interesting, never exciting: lamplit streets, markets at dusk and the rhythms of ordinary life, calm enough to let go of.",
+         "- A slow, steady voice at about 115 words a minute; quiet music beneath it that eases down; nothing sudden, no loud outro.",
+         "- No cliff-hangers: chapters don't end on teasers, and harder moments in history are told plainly, without graphic detail.",
+         "- No mid-video ad breaks.",
+         "- Slow photographic, cinematic images like film stills; the screen can be dimmed or the episode played as a podcast.",
+         "- Each episode opens with a short calm welcome, follows a few clear chapters (timestamps in the description) and closes with a quiet goodnight.",
+         "- Researched from named histories, translations of ancient and medieval sources and archaeological studies; key facts are checked; disagreements between historians are stated; imagined scenes are signposted (\"Picture…\", \"Imagine…\").",
+         "- Honest about AI: the narrator is an AI voice (Kokoro, an open-source text-to-speech model, softened for sleep); the images are AI-generated artistic impressions, not historical records; AI tools help research and draft; a person chooses each topic, approves every script and listens to every episode in full before it goes public.", "",
+         "## Where to listen", "",
+         f"- Website: {SITE}/episodes/", f"- YouTube: {YT}", f"- Spotify (show link): {SPOTIFY}", f"- Apple Podcasts (show link): {APPLE}", f"- Amazon Music (show link): {AMAZON}",
+         "",
+         "## Good first episodes", ""]
+    for s in cat.get("starters", []):
+        x = by.get(s["slug"])
+        if x: L.append(f"- [{x['title']}]({x['url']}) — {s['why']}. {dur(x['seconds'])}.")
+    L += ["", "## Browse by mood", ""]
+    groups = [(p, d, [x for x in eps if x["pillar"] == p]) for p, d in PILLARS]
+    rest = [x for x in eps if x["pillar"] not in {p for p, _ in PILLARS}]
+    L += [f"- [{p}](#{anchor(p)}) ({len(g)})" for p, _, g in groups if g]
+    if rest: L.append(f"- [Earlier shorter episodes](#earlier-shorter-episodes) ({len(rest)})")
+    for p, d, g in groups:
+        if not g: continue
+        L += ["", f"### {p}", "", f"{d[0].upper() + d[1:]}.", ""] + [f"- [{x['title']}]({x['url']}) — {label(x)}" for x in g]
+    if rest:
+        L += ["", "### Earlier shorter episodes", "", "Earlier episodes of about one to two hours, set in the ancient and medieval world (no mood label assigned).", ""]
+        L += [f"- [{x['title']}]({x['url']}) — {label(x)}" for x in sorted(rest, key=lambda x: (x["year"] or 0, x["slug"]))]
+    L += ["", "## Browse by era", ""]
+    for era in sorted(eras, key=lambda e: e["order"]) + [E.MORE_ERA]:
+        g = sorted([x for x in eps if x["era"]["id"] == era["id"]], key=lambda x: (x["year"] if x["year"] is not None else 9999, x["slug"]))
+        if not g: continue
+        L += ["", f"### {era['label']}", ""] + [f"- [{x['title']}]({x['url']}) — {label(x)}" for x in g]
+    L += ["", "## Browse by region", ""]
+    for r in cat["regions"] + ["Other places"]:
+        g = sorted([x for x in eps if x["region"] == r], key=lambda x: (x["year"] if x["year"] is not None else 9999, x["slug"]))
+        if not g: continue
+        L += ["", f"### {r}", ""] + [f"- [{x['title']}]({x['url']}) — {label(x)}" for x in g]
+    L += ["", "## Full episode reference", "", "Newest first."]
+    for x in eps:
+        L += ["", f"### {x['title']}", ""]
+        meta = [("Era", f"{x['era']['label']} ({year_label(x['year'])})" if x["year"] is not None else x["era"]["label"]),
+                ("Place", x["place"]), ("Region", x["region"]), ("Mood", x["pillar"]), ("Length", dur(x["seconds"])),
+                ("Published", x["upload"][:10])]
+        L += [f"- {k}: {v}" for k, v in meta if v]
+        if x["summary"]: L.append(f"- Summary: {x['summary']}")
+        L.append(f"- Episode page: {x['url']}")
+        if x["reading"]: L.append(f"- Reading list: {x['reading']}")
+        L.append(f"- YouTube: {x['yt']}")
+    return "\n".join(L) + "\n"
+
+def main():
+    cat, eras, eps = load()
+    if not eps: sys.exit("no episodes found; refusing to write empty llms files")
+    changed = False
+    for name, text in (("llms.txt", build_short(eps)), ("llms-full.txt", build_full(cat, eras, eps))):
+        p = ROOT / name
+        old = p.read_text(encoding="utf-8") if p.is_file() else None
+        if old != text: p.write_text(text, encoding="utf-8"); changed = True
+        print(f"{name}: {len(eps)} episodes, {text.count(chr(10))} lines, {len(text.encode())} bytes")
+    print("CHANGED" if changed else "UNCHANGED")
+if __name__ == "__main__": main()

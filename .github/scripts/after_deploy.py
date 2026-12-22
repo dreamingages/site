@@ -58,6 +58,7 @@ def changed_urls(before):
     files = set(git("diff", "--name-only", before, "HEAD").splitlines())
     if not files and git("cat-file", "-t", before) != "commit": log(f"BEFORE {before[:7]} unknown; IndexNow skipped", "warning"); return []
     urls = sorted(u for u, rel in found.items() if rel in files)
+    urls += [f"{SITE}/{f}" for f in ("llms.txt", "llms-full.txt") if f in files]  # AI-crawler catalog (build_llms.py)
     return urls
 
 def indexnow(urls):

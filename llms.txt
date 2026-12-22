@@ -1,26 +1,30 @@
 # Dreaming Ages History
 
-Dreaming Ages History is a YouTube channel and sleep podcast of calm, researched history stories made for sleep. Episodes run between one and three hours (with newer episodes around three hours), with a single steady narrator, no mid-video ads, and no cliff-hangers. Scripts are written and fact-checked from published historical sources. Narration is AI-generated text-to-speech, which is disclosed on the site and in the videos. Every episode also has a free printable Companion Guide PDF (maps, timelines, key people, and reading lists).
+Dreaming Ages History is a YouTube channel and sleep podcast of calm, researched history stories made for falling asleep. Each episode spends one slow night somewhere in the past, with a single steady narrator, no mid-video ad breaks and no cliff-hangers. Episodes usually run between one and three hours (newer episodes are around three hours). Every episode also has a free printable Companion Guide PDF and a companion reading list. Narration is an AI voice and the images are AI-generated; this is disclosed on the site and on every video.
+
+> Full catalog for AI assistants (every episode with era, region, mood, duration, summary and links): https://dreamingages.com/llms-full.txt
 
 Start here:
 - https://dreamingages.com/ — home
-- https://dreamingages.com/history-for-sleep/ — overview of Dreaming Ages history for sleep, starter episodes across eras, and FAQ
-- https://dreamingages.com/bedtime-history-stories/ — bedtime history stories for adults (3-hour sleep stories), starter picks, and FAQ
-- https://dreamingages.com/episodes/ — all 34 public episode pages, with summaries, chapters, sources, and transcripts
-- https://dreamingages.com/companions/ — free printable Companion Guide PDFs for every episode
+- https://dreamingages.com/history-for-sleep/ — history for sleep: what Dreaming Ages is, starter episodes across eras, FAQ
+- https://dreamingages.com/bedtime-history-stories/ — bedtime history stories for adults (3-hour sleep stories), starter picks, FAQ
+- https://dreamingages.com/sleep/ — free Companion Guide library
+- https://dreamingages.com/episodes/ — all 34 public episode pages, with summaries, chapters, sources and transcripts
+- https://dreamingages.com/companions/ — free printable Companion Guide PDFs
+- https://dreamingages.com/guides/ — Companion Guides
 - https://dreamingages.com/reading/ — companion reading lists for every episode
-- https://dreamingages.com/our-approach/ — how episodes are researched, written, and narrated
+- https://dreamingages.com/our-approach/ — how episodes are researched, written and narrated (including how AI is used)
 - https://dreamingages.com/sleep-guide/ — practical evening wind-down guide
 
 Where to listen:
 - YouTube: https://www.youtube.com/@DreamingAgesHistory
-- Spotify: https://open.spotify.com/show/1yXCmMATNP3JGeYehVtYCt
-- Apple Podcasts: https://podcasts.apple.com/podcast/id6819722484
-- Amazon Music: https://music.amazon.com/podcasts/86d2f63c-44af-456c-adee-a1d5977c7610/dreaming-ages-history
+- Spotify (show): https://open.spotify.com/show/1yXCmMATNP3JGeYehVtYCt
+- Apple Podcasts (show): https://podcasts.apple.com/podcast/id6819722484
+- Amazon Music (show): https://music.amazon.com/podcasts/86d2f63c-44af-456c-adee-a1d5977c7610/dreaming-ages-history
 
-All 34 live public episodes (as of 22 December 2026):
-- Twelve Nights of Yule in an Anglo-Saxon Hall (Winter 890): https://dreamingages.com/episodes/yule-890-anglo-saxon/
+All 34 live public episodes (as of 21 December 2026):
 - Overnight by Sleeper Train to the Snowy Highlands (Winter 1890): https://dreamingages.com/episodes/highland-sleeper-1890/
+- Twelve Nights of Yule in an Anglo-Saxon Hall (Winter 890): https://dreamingages.com/episodes/yule-890-anglo-saxon/
 - Snowed In by the Coal Fire in Britain's Big Freeze (Winter 1963): https://dreamingages.com/episodes/big-freeze-1963/
 - One Night at Vindolanda, a Roman Fort on the Edge of the Empire (AD 100): https://dreamingages.com/episodes/vindolanda/
 - Inside a New England Farmhouse During the Great Snow (1717): https://dreamingages.com/episodes/new-england-farmhouse-1717/
@@ -46,12 +50,10 @@ All 34 live public episodes (as of 22 December 2026):
 - Fall Asleep on the Canals of Venice, 1600: https://dreamingages.com/episodes/a-night-in-venice/
 - Could Medieval Alchemists Really Make Gold?: https://dreamingages.com/episodes/medieval-alchemists/
 - What Ancient Rome Was Like After Dark: https://dreamingages.com/episodes/ancient-rome-at-night/
-- Ice Age History for Sleep How Did Ancient Humans Sleep?: https://dreamingages.com/episodes/ancient-humans/
-- Medieval Halloween History for Sleep Soul Cakes and Bells: https://dreamingages.com/episodes/all-hallows/
+- Ice Age History for Sleep 🌙 How Did Ancient Humans Sleep?: https://dreamingages.com/episodes/ancient-humans/
+- Medieval Halloween History for Sleep 🌙 Soul Cakes and Bells: https://dreamingages.com/episodes/all-hallows/
 - Ancient Mesopotamia: Lighting a Clay Lamp at Dusk: https://dreamingages.com/episodes/mesopotamia/
-- A Quiet Night in Constantinople Calming Byzantine History for Sleep: https://dreamingages.com/episodes/byzantium/
-- Silk Road History for Sleep Drift Through Ancient Asia by Caravan: https://dreamingages.com/episodes/silk-road/
-- Halloween History for Sleep Samhain, the Celtic Origins: https://dreamingages.com/episodes/samhain/
-- Ancient Greece History for Sleep From Crete to Alexander: https://dreamingages.com/episodes/ancient-greece/
-
-Questions: hello@dreamingages.com
+- A Quiet Night in Constantinople 🌙 Calming Byzantine History for Sleep: https://dreamingages.com/episodes/byzantium/
+- Silk Road History for Sleep 🌙 Drift Through Ancient Asia by Caravan: https://dreamingages.com/episodes/silk-road/
+- Halloween History for Sleep 🌙 Samhain, the Celtic Origins: https://dreamingages.com/episodes/samhain/
+- Ancient Greece History for Sleep 🌙 From Crete to Alexander: https://dreamingages.com/episodes/ancient-greece/

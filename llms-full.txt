@@ -1,0 +1,643 @@
+# Dreaming Ages History — full episode catalog
+
+> Calm, researched history stories for sleep. 34 live episodes as of 21 December 2026. Short index: https://dreamingages.com/llms.txt
+
+## About
+
+Dreaming Ages History is a YouTube channel and sleep podcast of calm, researched history stories made for falling asleep. Each episode spends one slow night somewhere in the past, with a single steady narrator, no mid-video ad breaks and no cliff-hangers. Episodes usually run between one and three hours (newer episodes are around three hours). Every episode also has a free printable Companion Guide PDF and a companion reading list.
+
+How episodes are made (from https://dreamingages.com/our-approach/):
+- Interesting, never exciting: lamplit streets, markets at dusk and the rhythms of ordinary life, calm enough to let go of.
+- A slow, steady voice at about 115 words a minute; quiet music beneath it that eases down; nothing sudden, no loud outro.
+- No cliff-hangers: chapters don't end on teasers, and harder moments in history are told plainly, without graphic detail.
+- No mid-video ad breaks.
+- Slow photographic, cinematic images like film stills; the screen can be dimmed or the episode played as a podcast.
+- Each episode opens with a short calm welcome, follows a few clear chapters (timestamps in the description) and closes with a quiet goodnight.
+- Researched from named histories, translations of ancient and medieval sources and archaeological studies; key facts are checked; disagreements between historians are stated; imagined scenes are signposted ("Picture…", "Imagine…").
+- Honest about AI: the narrator is an AI voice (Kokoro, an open-source text-to-speech model, softened for sleep); the images are AI-generated artistic impressions, not historical records; AI tools help research and draft; a person chooses each topic, approves every script and listens to every episode in full before it goes public.
+
+## Where to listen
+
+- Website: https://dreamingages.com/episodes/
+- YouTube: https://www.youtube.com/@DreamingAgesHistory
+- Spotify (show link): https://open.spotify.com/show/1yXCmMATNP3JGeYehVtYCt
+- Apple Podcasts (show link): https://podcasts.apple.com/podcast/id6819722484
+- Amazon Music (show link): https://music.amazon.com/podcasts/86d2f63c-44af-456c-adee-a1d5977c7610/dreaming-ages-history
+
+## Good first episodes
+
+- [Overnight by Sleeper Train to the Snowy Highlands (Winter 1890)](https://dreamingages.com/episodes/highland-sleeper-1890/) — a gentle overnight train journey; the newest three-hour episode. 3 hr 13 min.
+- [Fall Asleep in a Snowy Japanese Inn, 1900](https://dreamingages.com/episodes/the-onsen-inn-with-no-electricity/) — a snowbound Japanese mountain inn, for a non-European winter night. 3 hr 09 min.
+- [One Night at Vindolanda, a Roman Fort on the Edge of the Empire (AD 100)](https://dreamingages.com/episodes/vindolanda/) — Roman Britain on the frontier, for ancient history. 3 hr 01 min.
+- [Fall Asleep at Mont-Saint-Michel, Winter 1228](https://dreamingages.com/episodes/mont-saint-michel-1228/) — a medieval abbey island at night, for quiet and stillness. 2 hr 45 min.
+- [The Loneliest Night Shift on the Victorian Railway (Winter 1895)](https://dreamingages.com/episodes/victorian-signal-box-1895/) — a lone Victorian night shift, for steady working-room calm. 3 hr 00 min.
+
+## Browse by mood
+
+- [Winter Hearth](#winter-hearth) (16)
+- [Night Journeys](#night-journeys) (3)
+- [Rain & Coasts](#rain-coasts) (2)
+- [Night Shifts](#night-shifts) (3)
+- [Earlier shorter episodes](#earlier-shorter-episodes) (10)
+
+### Winter Hearth
+
+Snowbound inns, halls, crofts, castles, abbeys and winter outposts by the fire.
+
+- [Twelve Nights of Yule in an Anglo-Saxon Hall (Winter 890)](https://dreamingages.com/episodes/yule-890-anglo-saxon/) — a thegn's hall in Wessex, Anglo-Saxon England · AD 890
+- [Snowed In by the Coal Fire in Britain's Big Freeze (Winter 1963)](https://dreamingages.com/episodes/big-freeze-1963/) — England · 1963
+- [One Night at Vindolanda, a Roman Fort on the Edge of the Empire (AD 100)](https://dreamingages.com/episodes/vindolanda/) — Vindolanda, Roman Britain · AD 100
+- [Inside a New England Farmhouse During the Great Snow (1717)](https://dreamingages.com/episodes/new-england-farmhouse-1717/) — Massachusetts, New England · 1717
+- [Snowbound at an Old English Coaching Inn (Winter 1795)](https://dreamingages.com/episodes/snowbound-coaching-inn-1795/) — Stamford, on England's Great North Road · 1795
+- [The Great St Bernard Pass Where the Door Was Never Locked (Winter 1810)](https://dreamingages.com/episodes/great-st-bernard-hospice-1810/) — the Great St Bernard Pass, Alps · 1810
+- [The Forgotten Hour Between First and Second Sleep (Winter 1699)](https://dreamingages.com/episodes/two-sleep/) — an English farmhouse · 1699
+- [Cozy Night in a Medieval Castle in Winter](https://dreamingages.com/episodes/castle-winter/) — Goodrich Castle, England · 1296
+- [Fall Asleep in Victorian London, Christmas Eve 1843](https://dreamingages.com/episodes/victorian-london-christmas-1843/) — London · 1843
+- [Fall Asleep at the Tower of London, Winter 1828](https://dreamingages.com/episodes/tower-of-london/) — the Tower of London · 1828
+- [Fall Asleep at Mont-Saint-Michel, Winter 1228](https://dreamingages.com/episodes/mont-saint-michel-1228/) — Mont-Saint-Michel · 1228
+- [Scottish Highlands Winter Sleep Story, 1765](https://dreamingages.com/episodes/highland-croft-winter-night/) — the Scottish Highlands · 1765
+- [What Christmas Eve Was Really Like Inside the Biltmore Estate (1895)](https://dreamingages.com/episodes/biltmore-christmas-eve-1895/) — Biltmore · 1895
+- [Fall Asleep in a Snowy Japanese Inn, 1900](https://dreamingages.com/episodes/the-onsen-inn-with-no-electricity/) — Japan · 1900
+- [How New York Survived the Great Blizzard of 1888](https://dreamingages.com/episodes/the-great-blizzard-of-1888/) — New York · 1888
+- [A Christmas Eve Around the Queen's Tree at Windsor Castle (1848)](https://dreamingages.com/episodes/windsor-christmas-1848/) — Windsor · 1848
+
+### Night Journeys
+
+Sleeper trains, ships and long roads travelled through the night.
+
+- [Overnight by Sleeper Train to the Snowy Highlands (Winter 1890)](https://dreamingages.com/episodes/highland-sleeper-1890/) — London to the Scottish Highlands by night train · 1890
+- [Fall Asleep on the Orient Express, Winter 1927](https://dreamingages.com/episodes/orient-express-winter/) — Paris to Constantinople on the Simplon-Orient-Express · 1927
+- [Fall Asleep to Quiet Nights Aboard a 1700s Pirate Ship](https://dreamingages.com/episodes/join-a-pirate-company/) — a 1700s pirate ship · 1716
+
+### Rain & Coasts
+
+Lighthouses, storms, fog and weather-bound places.
+
+- [Fall Asleep at Bell Rock Lighthouse, Winter 1843](https://dreamingages.com/episodes/lighthouse-1843/) — Bell Rock Lighthouse, Scotland · 1843
+- [The Great Smog of London, 1952: A Night You Couldn't See](https://dreamingages.com/episodes/great-smog-of-london/) — London · 1952
+
+### Night Shifts
+
+Bookshops, signal boxes, kitchens and other working rooms after dark.
+
+- [What Christmas Eve Was Really Like Inside an Edwardian Bookshop](https://dreamingages.com/episodes/edwardian-bookshop-1906/) — Charing Cross Road, London · 1906
+- [The Loneliest Night Shift on the Victorian Railway (Winter 1895)](https://dreamingages.com/episodes/victorian-signal-box-1895/) — Blea Moor, Settle–Carlisle line, England · 1895
+- [Fall Asleep in Hampton Court's Kitchens, 1540](https://dreamingages.com/episodes/hampton-court-kitchens/) — Hampton Court · 1540
+
+### Earlier shorter episodes
+
+Earlier episodes of about one to two hours, set in the ancient and medieval world (no mood label assigned).
+
+- [Ice Age History for Sleep 🌙 How Did Ancient Humans Sleep?](https://dreamingages.com/episodes/ancient-humans/) — the Ice Age · c. 20,000 BC
+- [Ancient Mesopotamia: Lighting a Clay Lamp at Dusk](https://dreamingages.com/episodes/mesopotamia/) — Mesopotamia · c. 1800 BC
+- [Ancient Greece History for Sleep 🌙 From Crete to Alexander](https://dreamingages.com/episodes/ancient-greece/) — Greece · c. 400 BC
+- [Silk Road History for Sleep 🌙 Drift Through Ancient Asia by Caravan](https://dreamingages.com/episodes/silk-road/) — the Silk Road · c. 100 BC
+- [What Ancient Rome Was Like After Dark](https://dreamingages.com/episodes/ancient-rome-at-night/) — Rome · AD 100
+- [Halloween History for Sleep 🌙 Samhain, the Celtic Origins](https://dreamingages.com/episodes/samhain/) — Ireland · AD 800
+- [A Quiet Night in Constantinople 🌙 Calming Byzantine History for Sleep](https://dreamingages.com/episodes/byzantium/) — Constantinople · 1000
+- [Fall Asleep on the Canals of Venice, 1600](https://dreamingages.com/episodes/a-night-in-venice/) — Venice · 1400
+- [Medieval Halloween History for Sleep 🌙 Soul Cakes and Bells](https://dreamingages.com/episodes/all-hallows/) — medieval Europe · 1400
+- [Could Medieval Alchemists Really Make Gold?](https://dreamingages.com/episodes/medieval-alchemists/) — medieval Europe · 1400
+
+## Browse by era
+
+
+### Ancient
+
+- [Ice Age History for Sleep 🌙 How Did Ancient Humans Sleep?](https://dreamingages.com/episodes/ancient-humans/) — the Ice Age · c. 20,000 BC
+- [Ancient Mesopotamia: Lighting a Clay Lamp at Dusk](https://dreamingages.com/episodes/mesopotamia/) — Mesopotamia · c. 1800 BC
+- [Ancient Greece History for Sleep 🌙 From Crete to Alexander](https://dreamingages.com/episodes/ancient-greece/) — Greece · c. 400 BC
+- [Silk Road History for Sleep 🌙 Drift Through Ancient Asia by Caravan](https://dreamingages.com/episodes/silk-road/) — the Silk Road · c. 100 BC
+- [What Ancient Rome Was Like After Dark](https://dreamingages.com/episodes/ancient-rome-at-night/) — Rome · AD 100
+- [One Night at Vindolanda, a Roman Fort on the Edge of the Empire (AD 100)](https://dreamingages.com/episodes/vindolanda/) — Vindolanda, Roman Britain · AD 100
+
+### Medieval
+
+- [Halloween History for Sleep 🌙 Samhain, the Celtic Origins](https://dreamingages.com/episodes/samhain/) — Ireland · AD 800
+- [Twelve Nights of Yule in an Anglo-Saxon Hall (Winter 890)](https://dreamingages.com/episodes/yule-890-anglo-saxon/) — a thegn's hall in Wessex, Anglo-Saxon England · AD 890
+- [A Quiet Night in Constantinople 🌙 Calming Byzantine History for Sleep](https://dreamingages.com/episodes/byzantium/) — Constantinople · 1000
+- [Fall Asleep at Mont-Saint-Michel, Winter 1228](https://dreamingages.com/episodes/mont-saint-michel-1228/) — Mont-Saint-Michel · 1228
+- [Cozy Night in a Medieval Castle in Winter](https://dreamingages.com/episodes/castle-winter/) — Goodrich Castle, England · 1296
+- [Fall Asleep on the Canals of Venice, 1600](https://dreamingages.com/episodes/a-night-in-venice/) — Venice · 1400
+- [Medieval Halloween History for Sleep 🌙 Soul Cakes and Bells](https://dreamingages.com/episodes/all-hallows/) — medieval Europe · 1400
+- [Could Medieval Alchemists Really Make Gold?](https://dreamingages.com/episodes/medieval-alchemists/) — medieval Europe · 1400
+
+### Renaissance and Tudor
+
+- [Fall Asleep in Hampton Court's Kitchens, 1540](https://dreamingages.com/episodes/hampton-court-kitchens/) — Hampton Court · 1540
+
+### 17th–18th century
+
+- [The Forgotten Hour Between First and Second Sleep (Winter 1699)](https://dreamingages.com/episodes/two-sleep/) — an English farmhouse · 1699
+- [Fall Asleep to Quiet Nights Aboard a 1700s Pirate Ship](https://dreamingages.com/episodes/join-a-pirate-company/) — a 1700s pirate ship · 1716
+- [Inside a New England Farmhouse During the Great Snow (1717)](https://dreamingages.com/episodes/new-england-farmhouse-1717/) — Massachusetts, New England · 1717
+- [Scottish Highlands Winter Sleep Story, 1765](https://dreamingages.com/episodes/highland-croft-winter-night/) — the Scottish Highlands · 1765
+- [Snowbound at an Old English Coaching Inn (Winter 1795)](https://dreamingages.com/episodes/snowbound-coaching-inn-1795/) — Stamford, on England's Great North Road · 1795
+
+### Victorian and the 19th century
+
+- [The Great St Bernard Pass Where the Door Was Never Locked (Winter 1810)](https://dreamingages.com/episodes/great-st-bernard-hospice-1810/) — the Great St Bernard Pass, Alps · 1810
+- [Fall Asleep at the Tower of London, Winter 1828](https://dreamingages.com/episodes/tower-of-london/) — the Tower of London · 1828
+- [Fall Asleep at Bell Rock Lighthouse, Winter 1843](https://dreamingages.com/episodes/lighthouse-1843/) — Bell Rock Lighthouse, Scotland · 1843
+- [Fall Asleep in Victorian London, Christmas Eve 1843](https://dreamingages.com/episodes/victorian-london-christmas-1843/) — London · 1843
+- [A Christmas Eve Around the Queen's Tree at Windsor Castle (1848)](https://dreamingages.com/episodes/windsor-christmas-1848/) — Windsor · 1848
+- [How New York Survived the Great Blizzard of 1888](https://dreamingages.com/episodes/the-great-blizzard-of-1888/) — New York · 1888
+- [Overnight by Sleeper Train to the Snowy Highlands (Winter 1890)](https://dreamingages.com/episodes/highland-sleeper-1890/) — London to the Scottish Highlands by night train · 1890
+- [What Christmas Eve Was Really Like Inside the Biltmore Estate (1895)](https://dreamingages.com/episodes/biltmore-christmas-eve-1895/) — Biltmore · 1895
+- [The Loneliest Night Shift on the Victorian Railway (Winter 1895)](https://dreamingages.com/episodes/victorian-signal-box-1895/) — Blea Moor, Settle–Carlisle line, England · 1895
+- [Fall Asleep in a Snowy Japanese Inn, 1900](https://dreamingages.com/episodes/the-onsen-inn-with-no-electricity/) — Japan · 1900
+
+### 20th century
+
+- [What Christmas Eve Was Really Like Inside an Edwardian Bookshop](https://dreamingages.com/episodes/edwardian-bookshop-1906/) — Charing Cross Road, London · 1906
+- [Fall Asleep on the Orient Express, Winter 1927](https://dreamingages.com/episodes/orient-express-winter/) — Paris to Constantinople on the Simplon-Orient-Express · 1927
+- [The Great Smog of London, 1952: A Night You Couldn't See](https://dreamingages.com/episodes/great-smog-of-london/) — London · 1952
+- [Snowed In by the Coal Fire in Britain's Big Freeze (Winter 1963)](https://dreamingages.com/episodes/big-freeze-1963/) — England · 1963
+
+## Browse by region
+
+
+### Britain & Ireland
+
+- [One Night at Vindolanda, a Roman Fort on the Edge of the Empire (AD 100)](https://dreamingages.com/episodes/vindolanda/) — Vindolanda, Roman Britain · AD 100
+- [Halloween History for Sleep 🌙 Samhain, the Celtic Origins](https://dreamingages.com/episodes/samhain/) — Ireland · AD 800
+- [Twelve Nights of Yule in an Anglo-Saxon Hall (Winter 890)](https://dreamingages.com/episodes/yule-890-anglo-saxon/) — a thegn's hall in Wessex, Anglo-Saxon England · AD 890
+- [Cozy Night in a Medieval Castle in Winter](https://dreamingages.com/episodes/castle-winter/) — Goodrich Castle, England · 1296
+- [Fall Asleep in Hampton Court's Kitchens, 1540](https://dreamingages.com/episodes/hampton-court-kitchens/) — Hampton Court · 1540
+- [The Forgotten Hour Between First and Second Sleep (Winter 1699)](https://dreamingages.com/episodes/two-sleep/) — an English farmhouse · 1699
+- [Scottish Highlands Winter Sleep Story, 1765](https://dreamingages.com/episodes/highland-croft-winter-night/) — the Scottish Highlands · 1765
+- [Snowbound at an Old English Coaching Inn (Winter 1795)](https://dreamingages.com/episodes/snowbound-coaching-inn-1795/) — Stamford, on England's Great North Road · 1795
+- [Fall Asleep at the Tower of London, Winter 1828](https://dreamingages.com/episodes/tower-of-london/) — the Tower of London · 1828
+- [Fall Asleep at Bell Rock Lighthouse, Winter 1843](https://dreamingages.com/episodes/lighthouse-1843/) — Bell Rock Lighthouse, Scotland · 1843
+- [Fall Asleep in Victorian London, Christmas Eve 1843](https://dreamingages.com/episodes/victorian-london-christmas-1843/) — London · 1843
+- [A Christmas Eve Around the Queen's Tree at Windsor Castle (1848)](https://dreamingages.com/episodes/windsor-christmas-1848/) — Windsor · 1848
+- [Overnight by Sleeper Train to the Snowy Highlands (Winter 1890)](https://dreamingages.com/episodes/highland-sleeper-1890/) — London to the Scottish Highlands by night train · 1890
+- [The Loneliest Night Shift on the Victorian Railway (Winter 1895)](https://dreamingages.com/episodes/victorian-signal-box-1895/) — Blea Moor, Settle–Carlisle line, England · 1895
+- [What Christmas Eve Was Really Like Inside an Edwardian Bookshop](https://dreamingages.com/episodes/edwardian-bookshop-1906/) — Charing Cross Road, London · 1906
+- [The Great Smog of London, 1952: A Night You Couldn't See](https://dreamingages.com/episodes/great-smog-of-london/) — London · 1952
+- [Snowed In by the Coal Fire in Britain's Big Freeze (Winter 1963)](https://dreamingages.com/episodes/big-freeze-1963/) — England · 1963
+
+### Continental Europe & the Mediterranean
+
+- [Ancient Greece History for Sleep 🌙 From Crete to Alexander](https://dreamingages.com/episodes/ancient-greece/) — Greece · c. 400 BC
+- [What Ancient Rome Was Like After Dark](https://dreamingages.com/episodes/ancient-rome-at-night/) — Rome · AD 100
+- [A Quiet Night in Constantinople 🌙 Calming Byzantine History for Sleep](https://dreamingages.com/episodes/byzantium/) — Constantinople · 1000
+- [Fall Asleep at Mont-Saint-Michel, Winter 1228](https://dreamingages.com/episodes/mont-saint-michel-1228/) — Mont-Saint-Michel · 1228
+- [Fall Asleep on the Canals of Venice, 1600](https://dreamingages.com/episodes/a-night-in-venice/) — Venice · 1400
+- [Medieval Halloween History for Sleep 🌙 Soul Cakes and Bells](https://dreamingages.com/episodes/all-hallows/) — medieval Europe · 1400
+- [Could Medieval Alchemists Really Make Gold?](https://dreamingages.com/episodes/medieval-alchemists/) — medieval Europe · 1400
+- [The Great St Bernard Pass Where the Door Was Never Locked (Winter 1810)](https://dreamingages.com/episodes/great-st-bernard-hospice-1810/) — the Great St Bernard Pass, Alps · 1810
+- [Fall Asleep on the Orient Express, Winter 1927](https://dreamingages.com/episodes/orient-express-winter/) — Paris to Constantinople on the Simplon-Orient-Express · 1927
+
+### The Americas & the sea
+
+- [Fall Asleep to Quiet Nights Aboard a 1700s Pirate Ship](https://dreamingages.com/episodes/join-a-pirate-company/) — a 1700s pirate ship · 1716
+- [Inside a New England Farmhouse During the Great Snow (1717)](https://dreamingages.com/episodes/new-england-farmhouse-1717/) — Massachusetts, New England · 1717
+- [How New York Survived the Great Blizzard of 1888](https://dreamingages.com/episodes/the-great-blizzard-of-1888/) — New York · 1888
+- [What Christmas Eve Was Really Like Inside the Biltmore Estate (1895)](https://dreamingages.com/episodes/biltmore-christmas-eve-1895/) — Biltmore · 1895
+
+### Asia & the Near East
+
+- [Ancient Mesopotamia: Lighting a Clay Lamp at Dusk](https://dreamingages.com/episodes/mesopotamia/) — Mesopotamia · c. 1800 BC
+- [Silk Road History for Sleep 🌙 Drift Through Ancient Asia by Caravan](https://dreamingages.com/episodes/silk-road/) — the Silk Road · c. 100 BC
+- [Fall Asleep in a Snowy Japanese Inn, 1900](https://dreamingages.com/episodes/the-onsen-inn-with-no-electricity/) — Japan · 1900
+
+### The prehistoric world
+
+- [Ice Age History for Sleep 🌙 How Did Ancient Humans Sleep?](https://dreamingages.com/episodes/ancient-humans/) — the Ice Age · c. 20,000 BC
+
+## Full episode reference
+
+Newest first.
+
+### Overnight by Sleeper Train to the Snowy Highlands (Winter 1890)
+
+- Era: Victorian and the 19th century (1890)
+- Place: London to the Scottish Highlands by night train
+- Region: Britain & Ireland
+- Mood: Night Journeys
+- Length: 3 hr 13 min
+- Published: 2026-12-21
+- Summary: Fall asleep on the night train from London to the Scottish Highlands in December 1890, the coldest December ever measured in England, in a warm sleeping…
+- Episode page: https://dreamingages.com/episodes/highland-sleeper-1890/
+- Reading list: https://dreamingages.com/reading/highland-sleeper-1890/
+- YouTube: https://www.youtube.com/watch?v=3n0MaBCzgqY
+
+### Twelve Nights of Yule in an Anglo-Saxon Hall (Winter 890)
+
+- Era: Medieval (AD 890)
+- Place: a thegn's hall in Wessex, Anglo-Saxon England
+- Region: Britain & Ireland
+- Mood: Winter Hearth
+- Length: 3 hr 04 min
+- Published: 2026-12-20
+- Summary: Anglo-Saxon history for sleep. Spend the twelve days of Midwinter, the season also called Yule, in one thegn's timber hall in Wessex, around the year 890…
+- Episode page: https://dreamingages.com/episodes/yule-890-anglo-saxon/
+- Reading list: https://dreamingages.com/reading/yule-890-anglo-saxon/
+- YouTube: https://www.youtube.com/watch?v=n94Jfnt6Dg4
+
+### Snowed In by the Coal Fire in Britain's Big Freeze (Winter 1963)
+
+- Era: 20th century (1963)
+- Place: England
+- Region: Britain & Ireland
+- Mood: Winter Hearth
+- Length: 3 hr 04 min
+- Published: 2026-12-19
+- Summary: Fall asleep to the Big Freeze of 1963, the coldest winter in England and Wales since 1740. Snow arrived on Boxing Day 1962 and stayed until March, and…
+- Episode page: https://dreamingages.com/episodes/big-freeze-1963/
+- Reading list: https://dreamingages.com/reading/big-freeze-1963/
+- YouTube: https://www.youtube.com/watch?v=ETZsKEoGQN4
+
+### One Night at Vindolanda, a Roman Fort on the Edge of the Empire (AD 100)
+
+- Era: Ancient (AD 100)
+- Place: Vindolanda, Roman Britain
+- Region: Britain & Ireland
+- Mood: Winter Hearth
+- Length: 3 hr 01 min
+- Published: 2026-12-18
+- Summary: Roman Britain history for sleep. Tonight I'll walk with you into Vindolanda, a Roman fort on the edge of the empire, in AD 100.
+- Episode page: https://dreamingages.com/episodes/vindolanda/
+- Reading list: https://dreamingages.com/reading/vindolanda/
+- YouTube: https://www.youtube.com/watch?v=0hIVleceMjY
+
+### Inside a New England Farmhouse During the Great Snow (1717)
+
+- Era: 17th–18th century (1717)
+- Place: Massachusetts, New England
+- Region: The Americas & the sea
+- Mood: Winter Hearth
+- Length: 3 hr 05 min
+- Published: 2026-12-17
+- Summary: Fall asleep in a snowbound New England farmhouse during the Great Snow of 1717, when storm after storm buried Massachusetts so deep that people dug…
+- Episode page: https://dreamingages.com/episodes/new-england-farmhouse-1717/
+- Reading list: https://dreamingages.com/reading/new-england-farmhouse-1717/
+- YouTube: https://www.youtube.com/watch?v=_l6vc76LH7I
+
+### Snowbound at an Old English Coaching Inn (Winter 1795)
+
+- Era: 17th–18th century (1795)
+- Place: Stamford, on England's Great North Road
+- Region: Britain & Ireland
+- Mood: Winter Hearth
+- Length: 3 hr 03 min
+- Published: 2026-12-16
+- Summary: Fall asleep at the George in Stamford, a great coaching inn on the Great North Road, in January 1795, the coldest month in the Central England Temperature…
+- Episode page: https://dreamingages.com/episodes/snowbound-coaching-inn-1795/
+- Reading list: https://dreamingages.com/reading/snowbound-coaching-inn-1795/
+- YouTube: https://www.youtube.com/watch?v=xBgiqc5CsKo
+
+### The Great St Bernard Pass Where the Door Was Never Locked (Winter 1810)
+
+- Era: Victorian and the 19th century (1810)
+- Place: the Great St Bernard Pass, Alps
+- Region: Continental Europe & the Mediterranean
+- Mood: Winter Hearth
+- Length: 3 hr 02 min
+- Published: 2026-12-15
+- Summary: Great St Bernard history for sleep: a winter night in 1810 at the hospice on the high Alpine pass, where the door was never locked, the canons took in…
+- Episode page: https://dreamingages.com/episodes/great-st-bernard-hospice-1810/
+- Reading list: https://dreamingages.com/reading/great-st-bernard-hospice-1810/
+- YouTube: https://www.youtube.com/watch?v=UIRityHVLIQ
+
+### The Forgotten Hour Between First and Second Sleep (Winter 1699)
+
+- Era: 17th–18th century (1699)
+- Place: an English farmhouse
+- Region: Britain & Ireland
+- Mood: Winter Hearth
+- Length: 3 hr 01 min
+- Published: 2026-12-14
+- Summary: How people slept 500 years ago. Waking at night was normal for centuries.
+- Episode page: https://dreamingages.com/episodes/two-sleep/
+- Reading list: https://dreamingages.com/reading/two-sleep/
+- YouTube: https://www.youtube.com/watch?v=JYFrg-kbYhc
+
+### What Christmas Eve Was Really Like Inside an Edwardian Bookshop
+
+- Era: 20th century (1906)
+- Place: Charing Cross Road, London
+- Region: Britain & Ireland
+- Mood: Night Shifts
+- Length: 3 hr 05 min
+- Published: 2026-12-13
+- Summary: Edwardian bookshop history for sleep: Christmas Eve 1906 in a second-hand bookshop on Charing Cross Road, London, with gaslight, old books and the last…
+- Episode page: https://dreamingages.com/episodes/edwardian-bookshop-1906/
+- Reading list: https://dreamingages.com/reading/edwardian-bookshop-1906/
+- YouTube: https://www.youtube.com/watch?v=YGXohm6rOmw
+
+### The Loneliest Night Shift on the Victorian Railway (Winter 1895)
+
+- Era: Victorian and the 19th century (1895)
+- Place: Blea Moor, Settle–Carlisle line, England
+- Region: Britain & Ireland
+- Mood: Night Shifts
+- Length: 3 hr 00 min
+- Published: 2026-12-12
+- Summary: Victorian signal box history for sleep: a night shift at Blea Moor on the Settle–Carlisle line, with bells, lamps, a long tunnel and falling snow, January…
+- Episode page: https://dreamingages.com/episodes/victorian-signal-box-1895/
+- Reading list: https://dreamingages.com/reading/victorian-signal-box-1895/
+- YouTube: https://www.youtube.com/watch?v=vDRBc7R6U4A
+
+### Cozy Night in a Medieval Castle in Winter
+
+- Era: Medieval (1296)
+- Place: Goodrich Castle, England
+- Region: Britain & Ireland
+- Mood: Winter Hearth
+- Length: 2 hr 49 min
+- Published: 2026-12-11
+- Summary: Goodrich Castle history for sleep: one midwinter night in 1296, the kitchen, the linen, the great hall and the chapel bell, in a newly built red sandstone…
+- Episode page: https://dreamingages.com/episodes/castle-winter/
+- Reading list: https://dreamingages.com/reading/castle-winter/
+- YouTube: https://www.youtube.com/watch?v=Sv6BB8l_Cgs
+
+### Fall Asleep in Victorian London, Christmas Eve 1843
+
+- Era: Victorian and the 19th century (1843)
+- Place: London
+- Region: Britain & Ireland
+- Mood: Winter Hearth
+- Length: 3 hr 06 min
+- Published: 2026-12-10
+- Summary: Fall asleep on Christmas Eve in Victorian London, 1843, the week Charles Dickens's A Christmas Carol came out. We spend it with one family in a small…
+- Episode page: https://dreamingages.com/episodes/victorian-london-christmas-1843/
+- Reading list: https://dreamingages.com/reading/victorian-london-christmas-1843/
+- YouTube: https://www.youtube.com/watch?v=7X_coMPyMXI
+
+### Fall Asleep on the Orient Express, Winter 1927
+
+- Era: 20th century (1927)
+- Place: Paris to Constantinople on the Simplon-Orient-Express
+- Region: Continental Europe & the Mediterranean
+- Mood: Night Journeys
+- Length: 3 hr 09 min
+- Published: 2026-12-09
+- Summary: Orient Express history for sleep: three days and three nights from Paris to Constantinople on the Simplon-Orient-Express in the winter of 1927, with the…
+- Episode page: https://dreamingages.com/episodes/orient-express-winter/
+- Reading list: https://dreamingages.com/reading/orient-express-winter/
+- YouTube: https://www.youtube.com/watch?v=OBbKFfixE70
+
+### Fall Asleep at Bell Rock Lighthouse, Winter 1843
+
+- Era: Victorian and the 19th century (1843)
+- Place: Bell Rock Lighthouse, Scotland
+- Region: Britain & Ireland
+- Mood: Rain & Coasts
+- Length: 3 hr 10 min
+- Published: 2026-12-08
+- Summary: Bell Rock Lighthouse history for sleep: one December night in 1843, the lamps and reflectors, the fog bells, the keepers' rations and the three-hour…
+- Episode page: https://dreamingages.com/episodes/lighthouse-1843/
+- Reading list: https://dreamingages.com/reading/lighthouse-1843/
+- YouTube: https://www.youtube.com/watch?v=0XSm9U8_UMY
+
+### Fall Asleep at the Tower of London, Winter 1828
+
+- Era: Victorian and the 19th century (1828)
+- Place: the Tower of London
+- Region: Britain & Ireland
+- Mood: Winter Hearth
+- Length: 2 hr 49 min
+- Published: 2026-12-07
+- Summary: Tower of London history for sleep: one winter night in 1828, the Yeoman Warders, the moat, the Jewel House, and the ten o'clock keys.
+- Episode page: https://dreamingages.com/episodes/tower-of-london/
+- Reading list: https://dreamingages.com/reading/tower-of-london/
+- YouTube: https://www.youtube.com/watch?v=i59rCTjSGeQ
+
+### Fall Asleep in Hampton Court's Kitchens, 1540
+
+- Era: Renaissance and Tudor (1540)
+- Place: Hampton Court
+- Region: Britain & Ireland
+- Mood: Night Shifts
+- Length: 2 hr 47 min
+- Published: 2026-12-05
+- Summary: Tudor history for sleep: one Christmas night in 1540 in the great kitchens of Hampton Court, with the cooks, the clerks, the pastry and the kitchen boys…
+- Episode page: https://dreamingages.com/episodes/hampton-court-kitchens/
+- Reading list: https://dreamingages.com/reading/hampton-court-kitchens/
+- YouTube: https://www.youtube.com/watch?v=kKru6_lNwl8
+
+### Fall Asleep at Mont-Saint-Michel, Winter 1228
+
+- Era: Medieval (1228)
+- Place: Mont-Saint-Michel
+- Region: Continental Europe & the Mediterranean
+- Mood: Winter Hearth
+- Length: 2 hr 45 min
+- Published: 2026-12-04
+- Summary: Mont-Saint-Michel history for sleep: a winter night in a Benedictine abbey, 1228, the Merveille, the cloister, and the tidal bay.
+- Episode page: https://dreamingages.com/episodes/mont-saint-michel-1228/
+- Reading list: https://dreamingages.com/reading/mont-saint-michel-1228/
+- YouTube: https://www.youtube.com/watch?v=Ob7dag46zTc
+
+### The Great Smog of London, 1952: A Night You Couldn't See
+
+- Era: 20th century (1952)
+- Place: London
+- Region: Britain & Ireland
+- Mood: Rain & Coasts
+- Length: 2 hr 50 min
+- Published: 2026-12-02
+- Summary: Great Smog of London, 1952, history for sleep: a thick yellow-brown pea-souper, so dense that people couldn't see their own feet.
+- Episode page: https://dreamingages.com/episodes/great-smog-of-london/
+- Reading list: https://dreamingages.com/reading/great-smog-of-london/
+- YouTube: https://www.youtube.com/watch?v=wr6HhTKnl0A
+
+### Scottish Highlands Winter Sleep Story, 1765
+
+- Era: 17th–18th century (1765)
+- Place: the Scottish Highlands
+- Region: Britain & Ireland
+- Mood: Winter Hearth
+- Length: 2 hr 54 min
+- Published: 2026-11-30
+- Summary: A Scottish Highlands sleep story and history for sleep: a winter night in a turf-and-stone township house, 1765, the peat fire in the middle of the floor, cattle under the…
+- Episode page: https://dreamingages.com/episodes/highland-croft-winter-night/
+- Reading list: https://dreamingages.com/reading/highland-croft-winter-night/
+- YouTube: https://www.youtube.com/watch?v=7Lgh0JJOgZA
+
+### What Christmas Eve Was Really Like Inside the Biltmore Estate (1895)
+
+- Era: Victorian and the 19th century (1895)
+- Place: Biltmore
+- Region: The Americas & the sea
+- Mood: Winter Hearth
+- Length: 2 hr 56 min
+- Published: 2026-11-29
+- Summary: Biltmore history for sleep: Christmas Eve, 1895, the night Biltmore House first opened to the Vanderbilt family, upstairs and below stairs.
+- Episode page: https://dreamingages.com/episodes/biltmore-christmas-eve-1895/
+- Reading list: https://dreamingages.com/reading/biltmore-christmas-eve-1895/
+- YouTube: https://www.youtube.com/watch?v=hMv-sFzL2KQ
+
+### Fall Asleep in a Snowy Japanese Inn, 1900
+
+- Era: Victorian and the 19th century (1900)
+- Place: Japan
+- Region: Asia & the Near East
+- Mood: Winter Hearth
+- Length: 3 hr 09 min
+- Published: 2026-11-28
+- Summary: Japanese onsen history for sleep: a snowbound night at Tsurunoyu, a thatched hot-spring inn in the mountains of Akita, northern Japan, in December 1900.
+- Episode page: https://dreamingages.com/episodes/the-onsen-inn-with-no-electricity/
+- Reading list: https://dreamingages.com/reading/the-onsen-inn-with-no-electricity/
+- YouTube: https://www.youtube.com/watch?v=HTdaO6V5JH0
+
+### How New York Survived the Great Blizzard of 1888
+
+- Era: Victorian and the 19th century (1888)
+- Place: New York
+- Region: The Americas & the sea
+- Mood: Winter Hearth
+- Length: 2 hr 53 min
+- Published: 2026-11-27
+- Summary: Great Blizzard history for sleep: New York, March 1888, a West Side maid keeping the house warm through the storm.
+- Episode page: https://dreamingages.com/episodes/the-great-blizzard-of-1888/
+- Reading list: https://dreamingages.com/reading/the-great-blizzard-of-1888/
+- YouTube: https://www.youtube.com/watch?v=wO4gceFC9sA
+
+### A Christmas Eve Around the Queen's Tree at Windsor Castle (1848)
+
+- Era: Victorian and the 19th century (1848)
+- Place: Windsor
+- Region: Britain & Ireland
+- Mood: Winter Hearth
+- Length: 2 hr 53 min
+- Published: 2026-11-23
+- Summary: Victorian Christmas history for sleep: Christmas 1848 below stairs at Windsor Castle with Queen Victoria's servants, the Great Kitchen and the royal trees.
+- Episode page: https://dreamingages.com/episodes/windsor-christmas-1848/
+- Reading list: https://dreamingages.com/reading/windsor-christmas-1848/
+- YouTube: https://www.youtube.com/watch?v=QIPgX8XG99k
+
+### Fall Asleep to Quiet Nights Aboard a 1700s Pirate Ship
+
+- Era: 17th–18th century (1716)
+- Place: a 1700s pirate ship
+- Region: The Americas & the sea
+- Mood: Night Journeys
+- Length: 2 hr 23 min
+- Published: 2026-11-20
+- Summary: Pirate history for sleep: what it was like to join a pirate company, as a recruit out of Port Royal, Jamaica, around 1716, and the seasons of a whole…
+- Episode page: https://dreamingages.com/episodes/join-a-pirate-company/
+- Reading list: https://dreamingages.com/reading/join-a-pirate-company/
+- YouTube: https://www.youtube.com/watch?v=ObrbMK6FdyQ
+
+### Fall Asleep on the Canals of Venice, 1600
+
+- Era: Medieval (1400)
+- Place: Venice
+- Region: Continental Europe & the Mediterranean
+- Length: 1 hr 52 min
+- Published: 2026-11-19
+- Summary: A Night in Venice history for sleep: water-steps, gondolas and the dark lagoon of the Venetian Republic after nightfall, around 1600…
+- Episode page: https://dreamingages.com/episodes/a-night-in-venice/
+- Reading list: https://dreamingages.com/reading/a-night-in-venice/
+- YouTube: https://www.youtube.com/watch?v=v7HcjSC7oB4
+
+### Could Medieval Alchemists Really Make Gold?
+
+- Era: Medieval (1400)
+- Place: medieval Europe
+- Region: Continental Europe & the Mediterranean
+- Length: 1 hr 48 min
+- Published: 2026-11-16
+- Summary: Medieval Alchemists history for sleep: a small workshop lane on the Left Bank of Paris, autumn 1400, in the reign of Charles VI…
+- Episode page: https://dreamingages.com/episodes/medieval-alchemists/
+- Reading list: https://dreamingages.com/reading/medieval-alchemists/
+- YouTube: https://www.youtube.com/watch?v=GjtqKfgGko8
+
+### What Ancient Rome Was Like After Dark
+
+- Era: Ancient (AD 100)
+- Place: Rome
+- Region: Continental Europe & the Mediterranean
+- Length: 1 hr 44 min
+- Published: 2026-11-02
+- Summary: Ancient Rome history for sleep: one calm autumn night in Trajan's Rome, AD 113, from the first evening lamps to the bakers' bread at dawn.
+- Episode page: https://dreamingages.com/episodes/ancient-rome-at-night/
+- Reading list: https://dreamingages.com/reading/ancient-rome-at-night/
+- YouTube: https://www.youtube.com/watch?v=i4boXLDp4v0
+
+### Ice Age History for Sleep 🌙 How Did Ancient Humans Sleep?
+
+- Era: Ancient (c. 20,000 BC)
+- Place: the Ice Age
+- Region: The prehistoric world
+- Length: 1 hr 58 min
+- Published: 2026-10-26
+- Summary: How did ancient humans sleep? A bedtime story for grown-ups in calming history narration: relaxing bedtime history from one long Ice Age night.
+- Episode page: https://dreamingages.com/episodes/ancient-humans/
+- Reading list: https://dreamingages.com/reading/ancient-humans/
+- YouTube: https://www.youtube.com/watch?v=yeMuBHqDXB8
+
+### Medieval Halloween History for Sleep 🌙 Soul Cakes and Bells
+
+- Era: Medieval (1400)
+- Place: medieval Europe
+- Region: Continental Europe & the Mediterranean
+- Length: 1 hr 57 min
+- Published: 2026-10-23
+- Summary: Medieval Halloween history for sleep: a calm, two-hour night on All Hallows' Eve in a late-medieval English village, with soul cakes, souling, and church…
+- Episode page: https://dreamingages.com/episodes/all-hallows/
+- Reading list: https://dreamingages.com/reading/all-hallows/
+- YouTube: https://www.youtube.com/watch?v=Xu7BU5ZFYcI
+
+### Ancient Mesopotamia: Lighting a Clay Lamp at Dusk
+
+- Era: Ancient (c. 1800 BC)
+- Place: Mesopotamia
+- Region: Asia & the Near East
+- Length: 54 min
+- Published: 2026-10-21
+- Summary: A calm, hour-long sleep story about nights in ancient Mesopotamia: clay lamps, barley stew and beer, lullabies, dreams and Babylon's star-watchers.
+- Episode page: https://dreamingages.com/episodes/mesopotamia/
+- Reading list: https://dreamingages.com/reading/mesopotamia/
+- YouTube: https://www.youtube.com/watch?v=dQ1JFN4K7kk
+
+### A Quiet Night in Constantinople 🌙 Calming Byzantine History for Sleep
+
+- Era: Medieval (1000)
+- Place: Constantinople
+- Region: Continental Europe & the Mediterranean
+- Length: 55 min
+- Published: 2026-10-19
+- Summary: A calm, nearly hour-long Byzantium sleep story: Constantinople, Hagia Sophia, the Basilica Cistern, daily life on the Mese and 1453. Chapters, sources.
+- Episode page: https://dreamingages.com/episodes/byzantium/
+- Reading list: https://dreamingages.com/reading/byzantium/
+- YouTube: https://www.youtube.com/watch?v=GAf-Lmkk8K0
+
+### Silk Road History for Sleep 🌙 Drift Through Ancient Asia by Caravan
+
+- Era: Ancient (c. 100 BC)
+- Place: the Silk Road
+- Region: Asia & the Near East
+- Length: 58 min
+- Published: 2026-10-17
+- Summary: A calm, hour-long Silk Road sleep story: how silk was made, what was traded, Sogdian merchants, Xuanzang, Marco Polo and Samarkand. Chapters and sources.
+- Episode page: https://dreamingages.com/episodes/silk-road/
+- Reading list: https://dreamingages.com/reading/silk-road/
+- YouTube: https://www.youtube.com/watch?v=raJcWLf-178
+
+### Halloween History for Sleep 🌙 Samhain, the Celtic Origins
+
+- Era: Medieval (AD 800)
+- Place: Ireland
+- Region: Britain & Ireland
+- Length: 54 min
+- Published: 2026-10-15
+- Summary: A calm sleep story on Samhain's real history: early Irish tales, Tlachtga, soul cakes, turnip lanterns and the first trick or treat. Chapters and sources.
+- Episode page: https://dreamingages.com/episodes/samhain/
+- Reading list: https://dreamingages.com/reading/samhain/
+- YouTube: https://www.youtube.com/watch?v=2_El8CXvGPQ
+
+### Ancient Greece History for Sleep 🌙 From Crete to Alexander
+
+- Era: Ancient (c. 400 BC)
+- Place: Greece
+- Region: Continental Europe & the Mediterranean
+- Length: 1 hr 06 min
+- Published: 2026-10-10
+- Summary: A calm, hour-long ancient Greece sleep story: Minoans, Sparta and Athens, what Greeks ate, sleep temples and Alexander. Summary, chapters, free PDF.
+- Episode page: https://dreamingages.com/episodes/ancient-greece/
+- Reading list: https://dreamingages.com/reading/ancient-greece/
+- YouTube: https://www.youtube.com/watch?v=WoPYw0nuvA0
