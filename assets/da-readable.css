@@ -147,14 +147,14 @@ html{font-size:112.5%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:24rem){:root:root body .da-site{padding-left:0;padding-right:0}:root:root body .da-site .g{max-width:none}:root:root body .da-site .g a{padding:.2rem 0;font-size:.9rem}}
 
 /* 17. Long unbroken text (source URLs on the episode pages) wraps instead of pushing the page wider than a phone screen (all-hallows was 409px wide at 400px) */
-:root:root body :is(main,article) :is(p,li,dd,figcaption,a){overflow-wrap:break-word}
+:root:root body :is(main,article) :is(p,li,dd,figcaption,a){overflow-wrap:anywhere;word-break:break-word}
 
 
 /* Logo header is taller than the old text wordmark, and wraps on a 390px phone.
    Pages with an absolutely positioned top nav (reading lists, gear, etc.) need
    extra body padding so the page card does not sit under the header. */
 body:has(.da-topnav.abs){padding-top:104px}
-@media (max-width:699px){body:has(.da-topnav.abs){padding-top:152px}}
+@media (max-width:699px){body:has(.da-topnav.abs){padding-top:106px}}
 
 /* Companion Library signup result (no device flag, no cookies) */
 .da-unlock-ok{margin:1em 0;text-align:center}
@@ -167,8 +167,8 @@ form.da-kit{margin:.9rem auto 0;max-width:30rem;text-align:left}
 form.da-kit input{width:100%;box-sizing:border-box;padding:.8rem;border-radius:8px;border:1px solid #3a4470;background:#0b1022;color:#e8e4d8;font:inherit;margin-bottom:.8rem}
 form.da-kit button{width:100%;padding:.8rem;border:0;border-radius:8px;background:#d9c98f;color:#141a30;font:inherit;cursor:pointer}
 form.da-kit button[disabled]{opacity:.7;cursor:wait}
-:root:root[data-theme="day"] body form.da-kit input{background:#fffdf6;color:#1b2342;border-color:#6b7390}
-:root:root[data-theme="day"] body form.da-kit button{background:#7a5200;color:#fffdf6}
+:root:root[data-theme="day"] body form.da-kit input{background:#fbf6e8;color:#1b2342;border-color:#6b7390}
+:root:root[data-theme="day"] body form.da-kit button{background:#e3c77a;color:#151b38;box-shadow:inset 0 0 0 1px rgba(122,82,0,.55)}
 
 /* 18. Day / Night switch (preview 26 Oct 2026). Night is the default look and is not touched by anything below.
    Day (<html data-theme="day">, set by the inline script in <head> from localStorage) is a calm cream page with deep-navy text and dark-gold
@@ -180,8 +180,8 @@ form.da-kit button[disabled]{opacity:.7;cursor:wait}
 .da-theme[hidden]{display:none}
 .da-theme svg{flex:none;display:block}
 .da-theme:hover{border-color:#f3e6b4;color:#fff}
-:root{--dd-ink:#1b2342;--dd-ink2:#39426a;--dd-gold:#7a5200;--dd-line:#6b7390;--dd-card:rgba(255,255,255,.72)}
-:root:root[data-theme="day"]{--ink:#1b2342;--soft:#39426a;--mute:#4f5878;--muted:#4f5878;--quiet:#4f5878;--gold:#7a5200;--gold2:#7a5200;--gold-soft:#7a5200;--gold-line:rgba(122,82,0,.5);--card:rgba(255,255,255,.72);--line:rgba(122,82,0,.45)}   /* the pages' own colour variables */
+:root{--dd-ink:#1b2342;--dd-ink2:#39426a;--dd-gold:#7a5200;--dd-line:#6b7390;--dd-card:rgba(235,222,190,.52)}
+:root:root[data-theme="day"]{--ink:#1b2342;--soft:#39426a;--mute:#4f5878;--muted:#4f5878;--quiet:#4f5878;--gold:#7a5200;--gold2:#7a5200;--gold-soft:#7a5200;--gold-line:rgba(122,82,0,.5);--card:rgba(235,222,190,.52);--line:rgba(122,82,0,.45)}   /* the pages' own colour variables */
 :root:root[data-theme="day"] body{background:linear-gradient(180deg,#fcf8ec 0,#f8f1de 55%,#f2e9d0 100%) fixed;background-color:#f8f1de;color:var(--dd-ink);text-shadow:none}
 :root:root[data-theme="day"] body :is(h1,h2,h3,h4,h5,p,li,ul,ol,div,span,small,em,strong,b,i,cite,time,dt,dd,td,th,label,summary,details,blockquote,figcaption,section,article,header,main,footer){color:var(--dd-ink);text-shadow:none}
 :root:root[data-theme="day"] body :is(.small,.meta,.fine,.sub,.lead,.crumbs,.t,.date,.sources li,.cinzel,figcaption,.da-site .c,.da-site .c span,.ep small,.ep span,.chapters .t,.note,.disc){color:var(--dd-ink2)}
@@ -199,11 +199,12 @@ form.da-kit button[disabled]{opacity:.7;cursor:wait}
 :root:root[data-theme="day"] body :is(h1,a)[style*="color"]{color:var(--dd-gold)!important}
 :root:root[data-theme="day"] body h1[style*="color"]{color:var(--dd-ink)!important}
 /* cards, panels, forms */
-:root:root[data-theme="day"] body :is(.card,.ep,.hcard,.comp,.prose,.signup,.quiz,.cta,.book,.note,details.narr,li.comp,main.card,.steps li,.tips li,.ai li){background:var(--dd-card);background-image:none;border-color:rgba(27,35,66,.2)}
+:root:root[data-theme="day"] body :is(.card,.ep,.hcard,.comp,.signup,.quiz,.cta,.note,details.narr,li.comp,.steps li,.tips li,.ai li,.art-card,.art-toc,.art-listen,.hub-ep){background:var(--dd-card);background-image:none;border-color:rgba(122,82,0,.26)}
+:root:root[data-theme="day"] body .book{background:transparent;background-image:none;border-color:rgba(27,35,66,.18)}
 :root:root[data-theme="day"] body main :is(.card,.ep){background:var(--dd-card)}
 :root:root[data-theme="day"] body :is(.badge,.chip,.n,a.tl,a.getit,.back){border-color:rgba(122,82,0,.5)}
 :root:root[data-theme="day"] body :is(li,.chapters li,.book){border-color:rgba(27,35,66,.18)}
-:root:root[data-theme="day"] body input,:root:root[data-theme="day"] body select,:root:root[data-theme="day"] body textarea{background:#fff;color:var(--dd-ink);border:1px solid var(--dd-line)}
+:root:root[data-theme="day"] body input,:root:root[data-theme="day"] body select,:root:root[data-theme="day"] body textarea{background:#fbf6e8;color:var(--dd-ink);border:1px solid var(--dd-line)}
 :root:root[data-theme="day"] body input::placeholder{color:#575f80;opacity:1}
 /* buttons: gold fill with dark text stays; ghost buttons get a navy outline */
 :root:root[data-theme="day"] body :is(a.btn,button.btn,.btn,button:not(.da-theme):not(.yt)){color:#151b38}
@@ -277,9 +278,9 @@ form.da-kit button[disabled]{opacity:.7;cursor:wait}
 .transcript-body h3{margin:1.5em 0 .5em;font-size:1.08rem;color:#f0e3b4;font-weight:600}
 .transcript-body h3:first-child{margin-top:.2em}
 .transcript-body p{margin:0 0 1em}
-:root:root[data-theme="day"] .related-grid .ep{background:rgba(255,255,255,.76);border-color:rgba(122,82,0,.28);color:var(--dd-ink)}
+:root:root[data-theme="day"] .related-grid .ep{background:var(--dd-card);border-color:rgba(122,82,0,.28);color:var(--dd-ink)}
 :root:root[data-theme="day"] .related-grid .ep:hover{border-color:rgba(122,82,0,.65)}
-:root:root[data-theme="day"] .transcript-details{background:rgba(255,255,255,.74);border-color:rgba(122,82,0,.3)}
+:root:root[data-theme="day"] .transcript-details{background:var(--dd-card);border-color:rgba(122,82,0,.3)}
 :root:root[data-theme="day"] .transcript-details summary{color:var(--dd-gold)}
 :root:root[data-theme="day"] .transcript-details summary::after{color:var(--dd-gold)}
 :root:root[data-theme="day"] .transcript-meta{color:var(--dd-ink2)}
@@ -299,7 +300,7 @@ form.da-kit button[disabled]{opacity:.7;cursor:wait}
 :root:root body .da-support-note{text-align:center;max-width:520px;margin:.1em auto 1.8em;font-size:1.02rem;line-height:1.7;color:#b9bed8}
 :root:root body .da-support-note a{color:#f0e3b4;text-decoration:underline;text-decoration-color:rgba(240,227,180,.7);text-underline-offset:3px}
 :root:root body .da-support-note a:hover{color:#fff3c4}
-:root:root[data-theme="day"] body .da-support{background:rgba(255,255,255,.74);border-color:rgba(122,82,0,.3)}
+:root:root[data-theme="day"] body .da-support{background:var(--dd-card);border-color:rgba(122,82,0,.3)}
 :root:root[data-theme="day"] body .da-support h2{color:var(--dd-gold)}
 :root:root[data-theme="day"] body .da-support p{color:var(--dd-ink)}
 :root:root[data-theme="day"] body .da-support a.da-support-btn{color:var(--dd-gold);border-color:rgba(122,82,0,.55)}
@@ -334,3 +335,32 @@ form.da-kit button[disabled]{opacity:.7;cursor:wait}
 :root:root[data-theme="day"] body .da-reading-card{background:var(--dd-card);border-color:rgba(122,82,0,.45);box-shadow:none}
 :root:root[data-theme="day"] body .da-reading-card .da-reading-kicker{color:var(--dd-gold)}
 :root:root[data-theme="day"] body .da-reading-card h2{color:var(--dd-ink)}
+
+/* Site-wide UI audit polish (24 Dec 2026) */
+/* A. Daytime: full-page text wrappers (.prose, main.card) sit directly on the parchment with no bright-white box */
+:root:root[data-theme="day"] body :is(article.prose,div.prose,main.card){background:transparent;background-image:none;border-color:transparent;box-shadow:none}
+/* B. Daytime: email signup button high contrast (10.9:1 WCAG AAA, matches primary buttons) */
+:root:root[data-theme="day"] body form.da-kit button{background:#e3c77a;color:#151b38;box-shadow:inset 0 0 0 1px rgba(122,82,0,.55)}
+:root:root[data-theme="day"] body form.da-kit button:hover{background:#d9b85e;color:#151b38}
+/* C. Mobile header: compact 2-row layout (brand + theme toggle on row 1, nav links on row 2; <= ~94px tall) */
+@media (max-width:699px){
+  :root:root body .da-topnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:0 12px;padding:6px 14px 2px}
+  :root:root body .da-topnav .wm{order:1;margin-right:auto;padding:.2rem 0}
+  :root:root body .da-topnav .l{display:contents}
+  :root:root body .da-topnav .da-theme{order:2;min-height:40px;padding:0 .65rem;font-size:.82rem}
+  :root:root body .da-topnav::after{content:"";order:2;flex-basis:100%;height:0}
+  :root:root body .da-topnav .l a{order:3;min-height:42px;padding:.15rem .35rem .15rem 0;margin:0}
+}
+/* D. /gear/ product image frame: calm dark surface in Night mode, warm parchment in Day mode (zero stark white box) */
+.gear-img-wrap{display:block;background:rgba(15,20,40,.65);border-radius:16px;padding:10px;border:1px solid rgba(232,220,180,.28);box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.gear-img-wrap img{display:block;width:100%;height:auto;border-radius:10px;filter:brightness(.92)}
+:root:root[data-theme="day"] body .gear-img-wrap{background:var(--dd-card);border-color:rgba(122,82,0,.28);box-shadow:none}
+:root:root[data-theme="day"] body .gear-img-wrap img{filter:none}
+/* E. Balanced link rows: prevent single-link orphan wraps on Browse rows and "Also on" platform links */
+:root:root body nav.da-hubs{text-wrap:balance;max-width:44rem;margin-left:auto;margin-right:auto}
+:root:root body nav.da-hubs a{white-space:nowrap}
+:root:root body p.also-on{text-wrap:balance}
+:root:root body p.also-on a{white-space:nowrap}
+/* F. Tighter lower-page spacing on episode & companion pages */
+:root:root body .episode-transcript{margin:1.5em 0 1.3em}
+:root:root body .da-site{margin:1.8rem auto 1.25rem}
