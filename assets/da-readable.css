@@ -285,3 +285,24 @@ form.da-kit button[disabled]{opacity:.7;cursor:wait}
 :root:root[data-theme="day"] .transcript-meta{color:var(--dd-ink2)}
 :root:root[data-theme="day"] .transcript-body{border-top-color:rgba(122,82,0,.2);color:var(--dd-ink)}
 :root:root[data-theme="day"] .transcript-body h3{color:var(--dd-gold)}
+
+/* Support: "Keep the lamp lit" card + library note (Ian approved Option B, 24 Dec 2026) */
+.da-support{margin:2.6em 0 0;padding:26px 30px 28px;border-radius:14px;text-align:center;background:rgba(15,20,40,.55);border:1px solid rgba(217,201,143,.30);backdrop-filter:blur(4px)}
+.da-support h2{margin:0 0 .45em;font-weight:normal;font-size:1.45rem;line-height:1.3;color:#f0e3b4;text-align:center}
+.da-support p{margin:0 auto;max-width:34em;line-height:1.75;color:#cfd2e6}
+.da-support .da-support-cta{margin-top:1.15em}
+:root:root body .da-support a.da-support-btn{display:inline-block;margin:0;padding:10px 22px;border-radius:999px;background:transparent;color:#f0e3b4;border:1px solid rgba(217,201,143,.55);text-decoration:none;font-size:.98rem;line-height:1.4;box-shadow:none}
+:root:root body .da-support a.da-support-btn:hover,:root:root body .da-support a.da-support-btn:focus-visible{background:rgba(217,201,143,.12);color:#fff3c4}
+.da-support.compact{margin:2.2em 0 .4em;padding:20px 26px 22px}
+.da-support.compact h2{font-size:1.3rem}
+.da-support.compact p{font-size:.97rem}
+:root:root body .da-support-note{text-align:center;max-width:520px;margin:.1em auto 1.8em;font-size:1.02rem;line-height:1.7;color:#b9bed8}
+:root:root body .da-support-note a{color:#f0e3b4;text-decoration:underline;text-decoration-color:rgba(240,227,180,.7);text-underline-offset:3px}
+:root:root body .da-support-note a:hover{color:#fff3c4}
+:root:root[data-theme="day"] body .da-support{background:rgba(255,255,255,.74);border-color:rgba(122,82,0,.3)}
+:root:root[data-theme="day"] body .da-support h2{color:var(--dd-gold)}
+:root:root[data-theme="day"] body .da-support p{color:var(--dd-ink)}
+:root:root[data-theme="day"] body .da-support a.da-support-btn{color:var(--dd-gold);border-color:rgba(122,82,0,.55)}
+:root:root[data-theme="day"] body .da-support a.da-support-btn:hover{background:rgba(227,199,122,.25);color:var(--dd-ink)}
+:root:root[data-theme="day"] body .da-support-note{color:var(--dd-ink2)}
+:root:root[data-theme="day"] body .da-support-note a{color:var(--dd-gold);text-decoration-color:rgba(122,82,0,.6)}
