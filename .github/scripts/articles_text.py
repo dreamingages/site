@@ -350,3 +350,85 @@ BACKFILL = [
 ]
 
 ARTICLES = ARTICLES + BACKFILL
+
+# Scott's Antarctic Hut (Winter 1911), added 25 Dec 2026 for the live episode /episodes/scott-hut-1911/.
+# Facts drawn from the episode script and fact sheet (Scott, "Scott's Last Expedition" vol. 1, 1913; Cherry-Garrard,
+# "The Worst Journey in the World", 1922; Antarctic Heritage Trust). "figures" places graded episode stills after a section.
+SCOTT_HUT = [
+{
+ "slug": "scott-hut-1911",
+ "title": "Scott's Hut at Cape Evans: Life Through the Antarctic Winter of 1911",
+ "desc": "What was life like in Scott's Antarctic hut in the winter of 1911? Cape Evans, the polar night, seaweed-lined walls, the cook's oven bell, lectures by lamplight and Midwinter Day.",
+ "h1": "Scott's Hut at Cape Evans: Life Through the Antarctic Winter of 1911",
+ "crumb": "Scott's Hut, Winter 1911",
+ "kicker": "Cape Evans, Antarctica, 1911",
+ "ep": "scott-hut-1911", "vid": "rzYdzYFBs94", "ref": "article-scott-hut",
+ "ep_name": "Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)",
+ "img_alt": "Thumbnail of the Dreaming Ages sleep story about the polar winter of 1911 in Scott's hut at Cape Evans, Antarctica",
+ "published": "2026-12-25",
+ "lead": "In the autumn of 1911, on a black beach of volcanic rock in Antarctica, the sun went down and did not come back for four months. Twenty-five men of Captain Robert Falcon Scott's British Antarctic Expedition spent that long polar night together in one wooden hut at Cape Evans. Outside, blizzards swept across the frozen sea. Inside, the stove glowed, the gramophone played, and the bread in the oven rang a little bell when it was ready.",
+ "sections": [
+  ("Where was Scott's hut?", [
+   "Antarctica is the frozen continent at the very bottom of the world, and Cape Evans lies on its Ross Island, a volcanic island in a wide bay of the Ross Sea called McMurdo Sound. The cape is a low spit of dark volcanic rock, a spur of Mount Erebus, the great volcano that rises behind it with a plume of steam drifting from its summit. Across the Sound, far to the west, stand the mountains the men called the Western Mountains, and to the north the ice cliffs of the Barne Glacier fall into a bay about two miles across.",
+   "Scott's expedition, often called the Terra Nova expedition after its ship, landed here in January 1911, in the middle of the southern summer, and built the hut in a matter of days. The ship then sailed north to wait out the winter in New Zealand. There was no radio, and no post came or went. Nobody would come or go from Cape Evans until the following year.",
+   "The word <em>hut</em> is a little misleading. Scott himself said so. The building was about 50 feet long, 25 feet wide and 9 feet to the eaves, a prefabricated wooden house made in London and put up as a trial in Lyttelton, New Zealand, before the voyage south. It was home to the twenty-five men of the shore party: scientists and sailors, a doctor and an artist, a cook, a photographer, a soldier, and two young Russians, Anton the groom and Demetri the dog driver.",
+  ]),
+  ("Why did the sun disappear for four months?", [
+   "Because the Earth is tilted, the far south leans away from the sun during the southern winter. Near the South Pole the sun sinks below the horizon in the autumn and stays there for months, a time called the <strong>polar night</strong>. At the latitude of Cape Evans the sun was below the horizon from about 21 April until 21 August.",
+   "The last day of the sun was Sunday 23 April 1911. The light was low and golden over the Barne Glacier, and the men came outside to watch it fade. After that it was not dark all the time: for a few weeks there were long twilights around midday, and through the winter there was moonlight, starlight and the pale green curtains of the aurora australis, the southern lights. But the sun itself did not rise again until late August.",
+  ]),
+  ("A house built to keep out the cold", [
+   "The hut was kept warm by something surprising: seaweed. The walls were double, with boards on the inside and the outside, and between them a thick layer of dried seaweed sewn into quilted sacking. The roof had layers of boards, a waterproof roofing felt called ruberoid, and seaweed. The floor had its own quilt, felt, a second layer of boards and linoleum on top. Outside, the men piled volcanic sand against the walls so that no wind could get underneath, and stacked bales of fodder along the south and east sides.",
+   "It worked. Scott noted that the hut stayed quite warm even when the fires were out. A lean-to stable for the ponies stood against the north side, and an annexe built by Bowers sheltered the porch. Behind the hut a small hill, Wind Vane Hill, carried an anemometer, an instrument with spinning cups that measured the wind and was wired to a recording dial inside.",
+  ]),
+  ("Inside the hut: the Tenements and the corners", [
+   "A bulkhead made of stacked provision cases divided the hut in two, giving the seamen, grooms and cook their own space at the door end and the officers and scientists theirs beyond. On the officers' side a long table covered in white oilcloth ran down the middle, lit by acetylene lamps, a bright gas made from carbide.",
+   "Beside the table was a small, crowded space with five bunks, known as <strong>the Tenements</strong>, shared by Bowers, Oates, Atkinson, Meares and Cherry-Garrard. In one corner, Simpson the meteorologist kept shelves of self-recording instruments, with ticking clocks, the whir of a motor and the trembling note of an electric bell. Ponting the photographer had a dark room with a porcelain sink and two acetylene burners, where he also slept. Nelson and Day shared a neat cubicle with bunks stained mahogany brown, candle sconces and a microscope under the biggest window.",
+   "At the galley, the cook Clissold baked bread in an oven fitted with a clever alarm: when the rising loaf closed an electrical circuit, it rang a bell and lit a red lamp, so nobody had to watch it.",
+  ]),
+  ("A winter day in the hut", [
+   "Clissold was up at about seven to start breakfast, and at half past seven Hooper the steward swept the floor and laid the table, calling the time a quarter of an hour ahead of the clock. Breakfast was porridge and fried seal liver. From half past nine until half past one the men worked on sledging gear: provision bags, crampons, sealskin soles and clothes for the ponies.",
+   "Lunch was meatless: bread and butter, jam or cheese, tea or cocoa, with buttered toast made at the galley fire. After lunch the ponies were exercised in the dark and fed snow and fodder, with a hot bran mash at five. Supper, between half past six and seven, was soup, often tomato, seal or penguin, New Zealand mutton twice a week, tinned vegetables and pudding, with lime juice and water to drink.",
+   "On Saturdays and Sundays there was extra washing and shaving, and on Sundays a short service with hymns, with only seven hymn books to share at first. In the fading light of the early winter the men played football on the sea ice at noon, and a fish trap off the west beach sometimes brought in more than forty fish in a single haul.",
+  ]),
+  ("Evenings by lamplight: music, arguments and lectures", [
+   "Before supper the pianola, a player piano made by Broadwood, was often played, and the gramophone lived on top of it, with its records on a home-made shelf. After supper the men read, wrote, and played chess, draughts or backgammon. The books included Thackeray, Charlotte Brontë, Dickens and Kipling, and Oates read Napier's history of the Peninsular War.",
+   "Three nights a week there were lectures. Wilson talked about his drawings, Simpson about the weather, and Ponting showed lantern slides of Burma, Japan and India. Others lectured on volcanoes, horse management, sledging diets, biology, scurvy and ice. Long arguments at table, which the men called a <em>cag</em>, were settled by the Times Atlas and Chambers's Encyclopaedia.",
+   "The acetylene lamps went out at about half past ten or eleven, and candles followed by midnight. Most men were in their bunks by ten with a candle and a book. On calm nights the hut was quiet except for the ticking instruments, a dog's whine or a pony's kick; in a blizzard the roof ventilator roared and pebbles rattled against the south wall.",
+  ]),
+  ("The night watch and the weather", [
+   "From 24 April a night watchman stayed up to look for the aurora, going round every hour. He was allowed cocoa, sardines, bread and butter, and made his cocoa on a small acetylene burner. At seven he woke the cook and made up the fire.",
+   "The weather was recorded carefully all winter. Bowers set up instrument screens on the sea ice, and silk balloons filled with hydrogen were sent up to measure the upper air. A telephone line ran from the hut to Nelson's ice hole, three-quarters of a mile away.",
+  ]),
+  ("Midwinter Day and the South Polar Times", [
+   "Midwinter Day, 22 June, was the expedition's midwinter festival, a kind of Christmas in the dark. There was cake at tea, flags were hung, and dinner brought seal soup, roast beef and Yorkshire pudding, fried potatoes, Brussels sprouts, a flaming plum pudding, mince pies and savouries, followed by burnt almonds, crystallised fruit and chocolates. Scott gave a speech, Ponting showed lantern slides, and outside the aurora shone.",
+   "Bowers made a Christmas tree from sticks, string and coloured paper, hung with candles and presents. The same day the <em>South Polar Times</em>, the expedition's own magazine, was revived under Cherry-Garrard's editorship, and Day bound it in carved wood and sealskin.",
+  ]),
+  ("The winter journey and the return of the sun", [
+   "On 27 June, Wilson, Bowers and Cherry-Garrard set out in the dark for Cape Crozier, at the far end of Ross Island, to collect eggs of the emperor penguin, which nests in winter. They came back on 1 August after five weeks, exhausted and changed by the cold.",
+   "Between 21 and 23 August the sun returned. On 22 August the men drank a toast in champagne, and on 26 August Scott and Ponting climbed an overturned iceberg and stood in the sunshine; Scott wrote that they felt very young, and sang and cheered. The ponies grew frisky in the returning light, and on 1 November 1911 the polar party set out southward. Scott and his four companions did not return.",
+   "The hut was used again by the Ross Sea Party of Shackleton's expedition from 1914 to 1917. Today it is cared for by the Antarctic Heritage Trust, with the bunks, stores and belongings of 1911 still inside.",
+  ]),
+ ],
+ "figures": [
+  {"after": 0, "src": "/articles/scott-hut-1911/img/cape-evans-hut-last-light.jpg", "alt": "A wooden hut on a dark rocky beach beneath a snow-covered volcano in low golden light", "caption": "The hut at Cape Evans beneath Mount Erebus, in the last golden light of April. (Artistic impression from the episode.)"},
+  {"after": 1, "src": "/articles/scott-hut-1911/img/barne-glacier-ice-cliffs.jpg", "alt": "Four men with a loaded sledge on sea ice below tall blue ice cliffs, with a volcano in the low light", "caption": "The ice cliffs of the Barne Glacier, north of the cape, glowing in the last light before the polar night. (Artistic impression from the episode.)"},
+  {"after": 3, "src": "/articles/scott-hut-1911/img/clissolds-range-and-bread.jpg", "alt": "Loaves of bread rising in the open oven of a black iron range in a lamplit wooden hut", "caption": "Clissold's range at the galley end of the hut, where the rising bread rang a bell and lit a red lamp. (Artistic impression from the episode.)"},
+  {"after": 5, "src": "/articles/scott-hut-1911/img/long-table-by-lamplight.jpg", "alt": "Men in woollen clothes reading and writing at a long wooden table lit by oil lamps", "caption": "The long table under the lamps, where the men ate, worked, read and argued through the winter evenings. (Artistic impression from the episode.)"},
+  {"after": 6, "src": "/articles/scott-hut-1911/img/simpsons-recording-instruments.jpg", "alt": "A brass recording instrument with a paper drum and pen on a wooden table beside an oil lamp, with bunks behind", "caption": "A self-recording instrument of the kind kept in Simpson's corner, its pen tracing the weather on a turning paper drum. (Artistic impression from the episode.)"},
+  {"after": 8, "src": "/articles/scott-hut-1911/img/blizzard-night-at-cape-evans.jpg", "alt": "Two men with a lantern walking through blowing snow toward a lamplit wooden hut under a full moon and a snowy volcano", "caption": "A winter night at Cape Evans: moonlight, blowing snow, and the warm windows of the hut. (Artistic impression from the episode.)"},
+ ],
+ "faq": [
+  ("Where is Scott's hut at Cape Evans?", "It stands on Cape Evans, a low spit of volcanic rock on Ross Island in McMurdo Sound, Antarctica, at the foot of Mount Erebus."),
+  ("How long was the polar night at Cape Evans in 1911?", "At that latitude the sun stayed below the horizon from about 21 April until 21 August, roughly four months, although there was twilight, moonlight and aurora."),
+  ("How many men lived in Scott's hut in the winter of 1911?", "Twenty-five men of the shore party of Scott's British Antarctic Expedition, the Terra Nova expedition."),
+  ("How was the hut kept warm?", "The walls, roof and floor were insulated with quilted dried seaweed between layers of boards, and volcanic sand was piled around the outside. The hut stayed warm even when the fires were out."),
+  ("What was Midwinter Day?", "22 June, the middle of the polar night, celebrated like Christmas with a feast, speeches, lantern slides, a home-made tree and the South Polar Times."),
+  ("Can you visit Scott's hut today?", "The hut is conserved by the Antarctic Heritage Trust and still holds many of the belongings left by the expeditions of 1911 and 1914–17."),
+ ],
+ "related": [("lighthouse-1843", None), ("highland-croft-winter-night", None), ("great-smog-of-london", None)],
+ "hubs": [("/cozy-winter-history-stories/", "Cozy winter history stories"), ("/history-for-sleep/", "History for sleep"), ("/bedtime-history-stories/", "Bedtime history stories")],
+},
+]
+
+ARTICLES = ARTICLES + SCOTT_HUT

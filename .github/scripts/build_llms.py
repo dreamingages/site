@@ -194,6 +194,7 @@ ARTICLES = [
     ("what-were-the-vindolanda-tablets", "What Were the Vindolanda Tablets?", "ink letters on thin wooden leaves from a Roman fort in northern Britain: socks, a birthday invitation and a request for beer"),
     ("great-smog-of-london-1952", "The Great Smog of London, 1952", "the December 1952 pea-souper, why the coal smoke stayed, and how it led to the Clean Air Act of 1956"),
     ("what-was-the-silk-road", "What Was the Silk Road?", "a web of paths across Asia: silk, Zhang Qian, Sogdian merchants, oasis towns and mountain caravanserais"),
+    ("scott-hut-1911", "Scott's Hut at Cape Evans: Life Through the Antarctic Winter of 1911", "the polar night at Cape Evans on Ross Island, the seaweed-lined hut, daily life, lectures by lamplight and Midwinter Day in 1911"),
 ]
 
 def article_lines(short=False):

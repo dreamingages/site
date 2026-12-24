@@ -202,7 +202,7 @@ def signup_section():
             '<p>Each winter episode has a free printable Companion Guide PDF with maps, timelines, key people and further reading, '
             'to keep by the lamp or read in the morning.</p>\n<div class="jump">'
             '<a class="btn" href="/companions/?ref=cozy-winter-history-stories#signup">Get the free Companion Guides by email</a>'
-            '<a class="btn ghost" href="/companions/">Browse the guides</a></div>\n</div>\n</section>\n\n')
+            '</div>\n</div>\n</section>\n\n')
 
 SUPPORT = ('<aside class="da-support compact" aria-labelledby="h-support">\n<h2 id="h-support">Keep the lamp lit</h2>\n'
            "<p>Every episode and printable companion guide is free to listen to and download. If these quiet nights have helped you rest, "
