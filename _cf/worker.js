@@ -50,7 +50,8 @@ export default {
       return Response.redirect("https://dreamingages.com/companions/" + url0.search, 301);
     }
     const old = OLD_PDF_RE.exec(url0.pathname);
-    if (old) return Response.redirect("https://dreamingages.com/companions/?ref=pdf-" + old[1] + "#signup", 301);
+    // 24 Dec 2026 (Google organic SEO): the retired PDF address also says noindex, so search engines drop it.
+    if (old) return new Response(null, { status: 301, headers: { "Location": "https://dreamingages.com/companions/?ref=pdf-" + old[1] + "#signup", "X-Robots-Tag": "noindex, nofollow" } });
     const rem = REMOVED_PATH_RE.exec(url0.pathname);
     if (rem && REMOVED_EPISODE_SLUGS.has(rem[1])) return Response.redirect("https://dreamingages.com/episodes/", 301);
     let res = await env.ASSETS.fetch(req);

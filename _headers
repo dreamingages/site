@@ -5,3 +5,7 @@
   Content-Type: text/plain; charset=utf-8
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
+
+# 24 Dec 2026 (Google organic SEO): retired public PDF addresses and private companion PDFs stay out of search results.
+/companions/*.pdf
+  X-Robots-Tag: noindex, nofollow
