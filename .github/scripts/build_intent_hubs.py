@@ -303,6 +303,8 @@ LINK_PAGES = ["index.html", "episodes/index.html", "history-for-sleep/index.html
 
 def themes_nav(labelled):
     links = " · ".join(f'<a href="/{p["slug"]}/">{E(p["nav"])}</a>' for p in PAGES)
+    if (ROOT / "articles" / "index.html").is_file():   # 24 Dec 2026: illustrated history articles (phase 3)
+        links += ' · <a href="/articles/">Illustrated history articles</a>'
     return ('<!--THEMES:START-->\n<nav class="da-hubs da-themes" aria-label="Browse by mood and format">'
             + ('<span class="lbl">Browse by mood &amp; format</span>' if labelled else "") + links + '</nav>\n<!--THEMES:END-->\n')
 

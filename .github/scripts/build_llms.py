@@ -79,7 +79,7 @@ def build_short(eps):
          f"- {SITE}/bedtime-history-stories/ — bedtime history stories for adults (3-hour sleep stories), starter picks, FAQ",
          f"- {SITE}/sleep/ — free Companion Guide library",
          f"- {SITE}/episodes/ — all {len(eps)} public episode pages, with summaries, chapters, sources and transcripts",
-         ] + hub_lines(eps, short=True) + intent_lines(eps, short=True) + [
+         ] + hub_lines(eps, short=True) + intent_lines(eps, short=True) + article_lines(short=True) + [
          f"- {SITE}/companions/ — free printable Companion Guide PDFs",
          f"- {SITE}/guides/ — Companion Guides",
          f"- {SITE}/reading/ — companion reading lists for every episode",
@@ -113,6 +113,7 @@ def build_full(cat, eras, eps):
         if x: L.append(f"- [{x['title']}]({x['url']}) — {s['why']}. {dur(x['seconds'])}.")
     L += ["", "## Collections by era & region", ""] + hub_lines(eps)
     L += ["", "## Collections by mood & format", ""] + intent_lines(eps)
+    if article_lines(): L += ["", "## Illustrated history articles", ""] + article_lines()
     L += ["", "## Browse by mood", ""]
     groups = [(p, d, [x for x in eps if x["pillar"] == p]) for p, d in PILLARS]
     rest = [x for x in eps if x["pillar"] not in {p for p, _ in PILLARS}]
@@ -184,6 +185,22 @@ def intent_lines(eps, short=False):
     except Exception as e:  # never break llms generation because of the intent hub pages
         print(f"WARNING: intent hub pages not listed in llms files: {e}", file=sys.stderr)
         return []
+
+ARTICLES = [
+    ("why-did-people-have-two-sleeps", "Why Did People Have Two Sleeps?", "first and second sleep in early modern England, the quiet hour between, and why the habit faded"),
+    ("tudor-kitchen-hampton-court", "The Tudor Kitchens at Hampton Court", "how about 200 cooks, clerks and boys fed Henry VIII's court at Christmas 1540"),
+    ("what-was-ancient-rome-like-at-night", "What Was Ancient Rome Like at Night?", "lamps, insulae, night-time carts, the vigiles and the bakers in Trajan's Rome"),
+]
+
+def article_lines(short=False):
+    """Illustrated history articles under /articles/ (24 Dec 2026), only those that exist."""
+    if not (ROOT / "articles" / "index.html").is_file(): return []
+    out = [f"- {SITE}/articles/ — illustrated history articles: short, sourced explainers paired with episodes" if short
+           else f"- [Illustrated history articles]({SITE}/articles/) — short, sourced explainers paired with episodes"]
+    for slug, title, what in ARTICLES:
+        if not (ROOT / "articles" / slug / "index.html").is_file(): continue
+        out.append(f"- {SITE}/articles/{slug}/ — {title}: {what}" if short else f"- [{title}]({SITE}/articles/{slug}/) — {what}")
+    return out
 
 def main():
     cat, eras, eps = load()

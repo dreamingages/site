@@ -45,6 +45,13 @@ How episodes are made (from https://dreamingages.com/our-approach/):
 - [Relaxing History Documentaries for Sleep](https://dreamingages.com/relaxing-history-documentaries/) — relaxing history documentaries for sleep: the one-to-two-hour episodes (10 episodes)
 - [Cozy Winter History Stories for Sleep](https://dreamingages.com/cozy-winter-history-stories/) — cozy winter history stories for sleep: snow, hearths, inns and Christmas nights (23 episodes)
 
+## Illustrated history articles
+
+- [Illustrated history articles](https://dreamingages.com/articles/) — short, sourced explainers paired with episodes
+- [Why Did People Have Two Sleeps?](https://dreamingages.com/articles/why-did-people-have-two-sleeps/) — first and second sleep in early modern England, the quiet hour between, and why the habit faded
+- [The Tudor Kitchens at Hampton Court](https://dreamingages.com/articles/tudor-kitchen-hampton-court/) — how about 200 cooks, clerks and boys fed Henry VIII's court at Christmas 1540
+- [What Was Ancient Rome Like at Night?](https://dreamingages.com/articles/what-was-ancient-rome-like-at-night/) — lamps, insulae, night-time carts, the vigiles and the bakers in Trajan's Rome
+
 ## Browse by mood
 
 - [Winter Hearth](#winter-hearth) (16)
@@ -238,7 +245,7 @@ Newest first.
 - Region: Other places
 - Length: 3 hr 17 min
 - Published: 2026-12-23
-- Summary: German Christmas history for sleep: Christmas Eve 1886 in Seiffen, the toy-makers' village high in the Ore Mountains of Saxony, where nearly every family…
+- Summary: What was a German Christmas like in 1886? Christmas Eve in Seiffen, the toymakers' village in the Ore Mountains, by a tiled stove as snow falls, calmly.
 - Episode page: https://dreamingages.com/episodes/german-christmas-1886/
 - Reading list: https://dreamingages.com/reading/german-christmas-1886/
 - YouTube: https://www.youtube.com/watch?v=qNUFqHRQ_Cc
@@ -249,7 +256,7 @@ Newest first.
 - Region: Other places
 - Length: 2 hr 44 min
 - Published: 2026-12-22
-- Summary: Versailles history for sleep: one night in the great frost of 1709, the kitchens, the footmen, the maids and the water carriers, in a palace whose…
+- Summary: What was Versailles like in the great frost of 1709? Follow the kitchens, footmen, maids and water carriers who kept the frozen palace warm until morning.
 - Episode page: https://dreamingages.com/episodes/versailles-1709/
 - Reading list: https://dreamingages.com/reading/versailles-1709/
 - YouTube: https://www.youtube.com/watch?v=AQK-FCGjhDI
@@ -262,7 +269,7 @@ Newest first.
 - Mood: Night Journeys
 - Length: 3 hr 13 min
 - Published: 2026-12-21
-- Summary: Fall asleep on the night train from London to the Scottish Highlands in December 1890, the coldest December ever measured in England, in a warm sleeping…
+- Summary: What was a Victorian sleeper train like? Ride the night train from London to the Scottish Highlands in December 1890, in a warm sleeping saloon, calmly.
 - Episode page: https://dreamingages.com/episodes/highland-sleeper-1890/
 - Reading list: https://dreamingages.com/reading/highland-sleeper-1890/
 - YouTube: https://www.youtube.com/watch?v=3n0MaBCzgqY
@@ -275,7 +282,7 @@ Newest first.
 - Mood: Winter Hearth
 - Length: 3 hr 04 min
 - Published: 2026-12-20
-- Summary: Anglo-Saxon history for sleep. Spend the twelve days of Midwinter, the season also called Yule, in one thegn's timber hall in Wessex, around the year 890…
+- Summary: What was Yule in Anglo-Saxon England? Spend the twelve days of Midwinter around 890 in a thegn's timber hall in Wessex, where Alfred's law gave days off.
 - Episode page: https://dreamingages.com/episodes/yule-890-anglo-saxon/
 - Reading list: https://dreamingages.com/reading/yule-890-anglo-saxon/
 - YouTube: https://www.youtube.com/watch?v=n94Jfnt6Dg4
@@ -288,7 +295,7 @@ Newest first.
 - Mood: Winter Hearth
 - Length: 3 hr 04 min
 - Published: 2026-12-19
-- Summary: Fall asleep to the Big Freeze of 1963, the coldest winter in England and Wales since 1740. Snow arrived on Boxing Day 1962 and stayed until March, and…
+- Summary: What was the Big Freeze of 1963 like? The coldest winter in England and Wales since 1740, with snow from Boxing Day to March, spent calmly with one family.
 - Episode page: https://dreamingages.com/episodes/big-freeze-1963/
 - Reading list: https://dreamingages.com/reading/big-freeze-1963/
 - YouTube: https://www.youtube.com/watch?v=ETZsKEoGQN4
@@ -314,7 +321,7 @@ Newest first.
 - Mood: Winter Hearth
 - Length: 3 hr 05 min
 - Published: 2026-12-17
-- Summary: Fall asleep in a snowbound New England farmhouse during the Great Snow of 1717, when storm after storm buried Massachusetts so deep that people dug…
+- Summary: What was the Great Snow of 1717? Storm after storm buried Massachusetts so deep that people dug tunnels to barns.
 - Episode page: https://dreamingages.com/episodes/new-england-farmhouse-1717/
 - Reading list: https://dreamingages.com/reading/new-england-farmhouse-1717/
 - YouTube: https://www.youtube.com/watch?v=_l6vc76LH7I
@@ -327,7 +334,7 @@ Newest first.
 - Mood: Winter Hearth
 - Length: 3 hr 03 min
 - Published: 2026-12-16
-- Summary: Fall asleep at the George in Stamford, a great coaching inn on the Great North Road, in January 1795, the coldest month in the Central England Temperature…
+- Summary: What was a coaching inn like in winter? Stay snowbound at the George in Stamford in January 1795, the coldest month on record, with warming pans and fires.
 - Episode page: https://dreamingages.com/episodes/snowbound-coaching-inn-1795/
 - Reading list: https://dreamingages.com/reading/snowbound-coaching-inn-1795/
 - YouTube: https://www.youtube.com/watch?v=xBgiqc5CsKo
@@ -340,7 +347,7 @@ Newest first.
 - Mood: Winter Hearth
 - Length: 3 hr 02 min
 - Published: 2026-12-15
-- Summary: Great St Bernard history for sleep: a winter night in 1810 at the hospice on the high Alpine pass, where the door was never locked, the canons took in…
+- Summary: What was the Great St Bernard Hospice like in winter? In 1810 its door was never locked and canons took in every traveller.
 - Episode page: https://dreamingages.com/episodes/great-st-bernard-hospice-1810/
 - Reading list: https://dreamingages.com/reading/great-st-bernard-hospice-1810/
 - YouTube: https://www.youtube.com/watch?v=UIRityHVLIQ
@@ -366,7 +373,7 @@ Newest first.
 - Mood: Night Shifts
 - Length: 3 hr 05 min
 - Published: 2026-12-13
-- Summary: Edwardian bookshop history for sleep: Christmas Eve 1906 in a second-hand bookshop on Charing Cross Road, London, with gaslight, old books and the last…
+- Summary: What was an Edwardian bookshop like at Christmas? Spend Christmas Eve 1906 in a second-hand bookshop on London's Charing Cross Road, gaslit and calm.
 - Episode page: https://dreamingages.com/episodes/edwardian-bookshop-1906/
 - Reading list: https://dreamingages.com/reading/edwardian-bookshop-1906/
 - YouTube: https://www.youtube.com/watch?v=YGXohm6rOmw
@@ -379,7 +386,7 @@ Newest first.
 - Mood: Night Shifts
 - Length: 3 hr 00 min
 - Published: 2026-12-12
-- Summary: Victorian signal box history for sleep: a night shift at Blea Moor on the Settle–Carlisle line, with bells, lamps, a long tunnel and falling snow, January…
+- Summary: What was a Victorian signal box like at night? Keep the night watch at Blea Moor on the Settle-Carlisle line in January 1895, with bells, lamps and snow.
 - Episode page: https://dreamingages.com/episodes/victorian-signal-box-1895/
 - Reading list: https://dreamingages.com/reading/victorian-signal-box-1895/
 - YouTube: https://www.youtube.com/watch?v=vDRBc7R6U4A
@@ -392,7 +399,7 @@ Newest first.
 - Mood: Winter Hearth
 - Length: 2 hr 49 min
 - Published: 2026-12-11
-- Summary: Goodrich Castle history for sleep: one midwinter night in 1296, the kitchen, the linen, the great hall and the chapel bell, in a newly built red sandstone…
+- Summary: What was a medieval castle like in winter? One midwinter night in 1296 at Goodrich Castle on the River Wye: the kitchen, linen, great hall and chapel bell.
 - Episode page: https://dreamingages.com/episodes/castle-winter/
 - Reading list: https://dreamingages.com/reading/castle-winter/
 - YouTube: https://www.youtube.com/watch?v=Sv6BB8l_Cgs
@@ -405,7 +412,7 @@ Newest first.
 - Mood: Winter Hearth
 - Length: 3 hr 06 min
 - Published: 2026-12-10
-- Summary: Fall asleep on Christmas Eve in Victorian London, 1843, the week Charles Dickens's A Christmas Carol came out. We spend it with one family in a small…
+- Summary: What was a Victorian Christmas like? Spend Christmas Eve 1843, the week Dickens's A Christmas Carol came out, with one Camden Town family by the fire.
 - Episode page: https://dreamingages.com/episodes/victorian-london-christmas-1843/
 - Reading list: https://dreamingages.com/reading/victorian-london-christmas-1843/
 - YouTube: https://www.youtube.com/watch?v=7X_coMPyMXI
@@ -418,7 +425,7 @@ Newest first.
 - Mood: Night Journeys
 - Length: 3 hr 09 min
 - Published: 2026-12-09
-- Summary: Orient Express history for sleep: three days and three nights from Paris to Constantinople on the Simplon-Orient-Express in the winter of 1927, with the…
+- Summary: What was the Orient Express like? Three days and three nights from Paris to Constantinople on the Simplon-Orient-Express in winter 1927, told calmly.
 - Episode page: https://dreamingages.com/episodes/orient-express-winter/
 - Reading list: https://dreamingages.com/reading/orient-express-winter/
 - YouTube: https://www.youtube.com/watch?v=OBbKFfixE70
@@ -431,7 +438,7 @@ Newest first.
 - Mood: Rain & Coasts
 - Length: 3 hr 10 min
 - Published: 2026-12-08
-- Summary: Bell Rock Lighthouse history for sleep: one December night in 1843, the lamps and reflectors, the fog bells, the keepers' rations and the three-hour…
+- Summary: What was life like in a lighthouse? One December night in 1843 at Bell Rock, on a sunken reef eleven miles off Scotland, with lamps, fog bells and watches.
 - Episode page: https://dreamingages.com/episodes/lighthouse-1843/
 - Reading list: https://dreamingages.com/reading/lighthouse-1843/
 - YouTube: https://www.youtube.com/watch?v=0XSm9U8_UMY
@@ -444,7 +451,7 @@ Newest first.
 - Mood: Winter Hearth
 - Length: 2 hr 49 min
 - Published: 2026-12-07
-- Summary: Tower of London history for sleep: one winter night in 1828, the Yeoman Warders, the moat, the Jewel House, and the ten o'clock keys.
+- Summary: What was the Tower of London like at night? Spend one December night in 1828 as a Yeoman Warder inside the walls, until the gates lock at ten o'clock.
 - Episode page: https://dreamingages.com/episodes/tower-of-london/
 - Reading list: https://dreamingages.com/reading/tower-of-london/
 - YouTube: https://www.youtube.com/watch?v=i59rCTjSGeQ
@@ -457,7 +464,7 @@ Newest first.
 - Mood: Night Shifts
 - Length: 2 hr 47 min
 - Published: 2026-12-05
-- Summary: Tudor history for sleep: one Christmas night in 1540 in the great kitchens of Hampton Court, with the cooks, the clerks, the pastry and the kitchen boys…
+- Summary: What were the Tudor kitchens at Hampton Court like? Spend one Christmas night in 1540 as a kitchen boy with the cooks, clerks and pastry, told calmly.
 - Episode page: https://dreamingages.com/episodes/hampton-court-kitchens/
 - Reading list: https://dreamingages.com/reading/hampton-court-kitchens/
 - YouTube: https://www.youtube.com/watch?v=kKru6_lNwl8
@@ -470,7 +477,7 @@ Newest first.
 - Mood: Winter Hearth
 - Length: 2 hr 45 min
 - Published: 2026-12-04
-- Summary: Mont-Saint-Michel history for sleep: a winter night in a Benedictine abbey, 1228, the Merveille, the cloister, and the tidal bay.
+- Summary: What was life like at Mont-Saint-Michel? Cross the tidal sands at dusk to the Benedictine abbey in December 1228, the year the Merveille was finished.
 - Episode page: https://dreamingages.com/episodes/mont-saint-michel-1228/
 - Reading list: https://dreamingages.com/reading/mont-saint-michel-1228/
 - YouTube: https://www.youtube.com/watch?v=Ob7dag46zTc
@@ -483,7 +490,7 @@ Newest first.
 - Mood: Rain & Coasts
 - Length: 2 hr 50 min
 - Published: 2026-12-02
-- Summary: Great Smog of London, 1952, history for sleep: a thick yellow-brown pea-souper, so dense that people couldn't see their own feet.
+- Summary: What was the Great Smog of London like? On 5 December 1952 a thick yellow-brown fog settled over London.
 - Episode page: https://dreamingages.com/episodes/great-smog-of-london/
 - Reading list: https://dreamingages.com/reading/great-smog-of-london/
 - YouTube: https://www.youtube.com/watch?v=wr6HhTKnl0A
@@ -496,7 +503,7 @@ Newest first.
 - Mood: Winter Hearth
 - Length: 2 hr 54 min
 - Published: 2026-11-30
-- Summary: A Scottish Highlands sleep story and history for sleep: a winter night in a turf-and-stone township house, 1765, the peat fire in the middle of the floor, cattle under the…
+- Summary: What was a Highland croft like in winter? A December night in 1765 in a turf-and-stone township house, with the peat fire in the middle of the floor.
 - Episode page: https://dreamingages.com/episodes/highland-croft-winter-night/
 - Reading list: https://dreamingages.com/reading/highland-croft-winter-night/
 - YouTube: https://www.youtube.com/watch?v=7Lgh0JJOgZA
@@ -509,7 +516,7 @@ Newest first.
 - Mood: Winter Hearth
 - Length: 2 hr 56 min
 - Published: 2026-11-29
-- Summary: Biltmore history for sleep: Christmas Eve, 1895, the night Biltmore House first opened to the Vanderbilt family, upstairs and below stairs.
+- Summary: What was Christmas Eve 1895 like at Biltmore? Spend it as a housemaid, from the electric bell board to the Banquet Hall's forty-foot tree, in a calm story.
 - Episode page: https://dreamingages.com/episodes/biltmore-christmas-eve-1895/
 - Reading list: https://dreamingages.com/reading/biltmore-christmas-eve-1895/
 - YouTube: https://www.youtube.com/watch?v=hMv-sFzL2KQ
@@ -522,7 +529,7 @@ Newest first.
 - Mood: Winter Hearth
 - Length: 3 hr 09 min
 - Published: 2026-11-28
-- Summary: Japanese onsen history for sleep: a snowbound night at Tsurunoyu, a thatched hot-spring inn in the mountains of Akita, northern Japan, in December 1900.
+- Summary: What was a Japanese hot-spring inn like in 1900? A snowbound winter at Tsurunoyu in the mountains of Akita, lit by lamps and floor fires, told calmly.
 - Episode page: https://dreamingages.com/episodes/the-onsen-inn-with-no-electricity/
 - Reading list: https://dreamingages.com/reading/the-onsen-inn-with-no-electricity/
 - YouTube: https://www.youtube.com/watch?v=HTdaO6V5JH0
@@ -535,7 +542,7 @@ Newest first.
 - Mood: Winter Hearth
 - Length: 2 hr 53 min
 - Published: 2026-11-27
-- Summary: Great Blizzard history for sleep: New York, March 1888, a West Side maid keeping the house warm through the storm.
+- Summary: How did New York survive the Great Blizzard of 1888? Spend the storm with one young West Side maid keeping a house warm, from mild evening to dig-out.
 - Episode page: https://dreamingages.com/episodes/the-great-blizzard-of-1888/
 - Reading list: https://dreamingages.com/reading/the-great-blizzard-of-1888/
 - YouTube: https://www.youtube.com/watch?v=wO4gceFC9sA
@@ -548,7 +555,7 @@ Newest first.
 - Mood: Winter Hearth
 - Length: 2 hr 53 min
 - Published: 2026-11-23
-- Summary: Victorian Christmas history for sleep: Christmas 1848 below stairs at Windsor Castle with Queen Victoria's servants, the Great Kitchen and the royal trees.
+- Summary: What was a Victorian Christmas at Windsor Castle like? Spend Christmas 1848 below stairs with Queen Victoria's servants, the Great Kitchen and royal trees.
 - Episode page: https://dreamingages.com/episodes/windsor-christmas-1848/
 - Reading list: https://dreamingages.com/reading/windsor-christmas-1848/
 - YouTube: https://www.youtube.com/watch?v=QIPgX8XG99k
@@ -561,7 +568,7 @@ Newest first.
 - Mood: Night Journeys
 - Length: 2 hr 23 min
 - Published: 2026-11-20
-- Summary: Pirate history for sleep: what it was like to join a pirate company, as a recruit out of Port Royal, Jamaica, around 1716, and the seasons of a whole…
+- Summary: What was it like to join a pirate company? Follow a young recruit out of Port Royal, Jamaica, around 1716, from the berth offered through the seasons.
 - Episode page: https://dreamingages.com/episodes/join-a-pirate-company/
 - Reading list: https://dreamingages.com/reading/join-a-pirate-company/
 - YouTube: https://www.youtube.com/watch?v=ObrbMK6FdyQ
@@ -573,7 +580,7 @@ Newest first.
 - Region: Continental Europe & the Mediterranean
 - Length: 1 hr 52 min
 - Published: 2026-11-19
-- Summary: A Night in Venice history for sleep: water-steps, gondolas and the dark lagoon of the Venetian Republic after nightfall, around 1600…
+- Summary: What was Venice like after dark around 1600? A city of water-streets with little fixed light, where you carried a lamp.
 - Episode page: https://dreamingages.com/episodes/a-night-in-venice/
 - Reading list: https://dreamingages.com/reading/a-night-in-venice/
 - YouTube: https://www.youtube.com/watch?v=v7HcjSC7oB4
@@ -585,7 +592,7 @@ Newest first.
 - Region: Continental Europe & the Mediterranean
 - Length: 1 hr 48 min
 - Published: 2026-11-16
-- Summary: Medieval Alchemists history for sleep: a small workshop lane on the Left Bank of Paris, autumn 1400, in the reign of Charles VI…
+- Summary: Could medieval alchemists really make gold? Spend one quiet autumn night in 1400 in a small workshop lane on the Left Bank of Paris, among glass stills.
 - Episode page: https://dreamingages.com/episodes/medieval-alchemists/
 - Reading list: https://dreamingages.com/reading/medieval-alchemists/
 - YouTube: https://www.youtube.com/watch?v=GjtqKfgGko8
@@ -609,7 +616,7 @@ Newest first.
 - Region: The prehistoric world
 - Length: 1 hr 58 min
 - Published: 2026-10-26
-- Summary: How did ancient humans sleep? A bedtime story for grown-ups in calming history narration: relaxing bedtime history from one long Ice Age night.
+- Summary: How did ancient humans sleep? From the grass beds of Border Cave and Sibudu to mammoth-bone houses, spend one long Ice Age night by the hearth, calmly.
 - Episode page: https://dreamingages.com/episodes/ancient-humans/
 - Reading list: https://dreamingages.com/reading/ancient-humans/
 - YouTube: https://www.youtube.com/watch?v=yeMuBHqDXB8
@@ -645,7 +652,7 @@ Newest first.
 - Region: Continental Europe & the Mediterranean
 - Length: 55 min
 - Published: 2026-10-19
-- Summary: A calm, nearly hour-long Byzantium sleep story: Constantinople, Hagia Sophia, the Basilica Cistern, daily life on the Mese and 1453. Chapters, sources.
+- Summary: What was Byzantium? The eastern Roman Empire and Constantinople, its capital on the water between Europe and Asia for over eleven hundred years, calmly.
 - Episode page: https://dreamingages.com/episodes/byzantium/
 - Reading list: https://dreamingages.com/reading/byzantium/
 - YouTube: https://www.youtube.com/watch?v=GAf-Lmkk8K0

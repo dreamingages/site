@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Build the /articles/ hub and the illustrated history articles on dreamingages.com (24 Dec 2026, Google organic SEO, phase 3).
+Deterministic and idempotent: same inputs -> same bytes. Look, head assets, top nav and footer are copied from the live
+/history-for-sleep/ page through build_hubs.template_parts(), so the articles always match the rest of the site.
+/guides/ (the redirect to /companions/) is never touched.
+Run from the site root: python3 .github/scripts/build_articles.py"""
+import html, json, re, sys
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path.insert(0, str(HERE))
+import build_hubs as H
+from articles_text import ARTICLES
+
+SITE = "https://dreamingages.com"
+E = html.escape
+PUBLISHED = "2026-12-24"
+
+SUPPORT = """<aside class="da-support compact" aria-labelledby="h-support">
+<h2 id="h-support">Keep the lamp lit</h2>
+<p>Every episode and printable companion guide is free to listen to and download. If these quiet nights have helped you rest, you're welcome to offer a little support toward the next story — never expected, always appreciated.</p>
+<p class="da-support-cta"><a class="da-support-btn" href="https://buymeacoffee.com/dreamingages" target="_blank" rel="noopener">Support on Buy Me a Coffee →</a></p>
+</aside>"""
+
+CSS = """<style id="da-articles-css">
+.art-hero{margin:18px 0 22px;border-radius:16px;overflow:hidden;line-height:0;border:1px solid rgba(198,203,226,.14)}
+.art-hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0b1022}
+.art-kicker{margin:0 0 6px;text-align:center;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.art-lead{font-size:1.12rem;line-height:1.7}
+.art-body h2{margin-top:1.4em}
+.art-body p{line-height:1.75}
+.art-toc{margin:14px 0 6px;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid rgba(198,203,226,.14);font-size:.95rem}
+.art-toc ol{margin:6px 0 0;padding-left:1.3em}.art-toc li{margin:2px 0}
+.art-listen{margin:18px 0}
+.art-list{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.art-card{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start;background:var(--card);border:1px solid rgba(198,203,226,.14);border-radius:16px;padding:14px 16px}
+.art-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#0b1022}
+.art-card h3{margin:0 0 6px;font-size:1.12rem;line-height:1.35}.art-card h3 a{color:var(--ink);text-decoration:none}
+.art-card p{margin:0 0 8px;color:var(--soft);font-size:.95rem;line-height:1.55}
+.art-rel{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.art-rel li{background:var(--card);border:1px solid rgba(198,203,226,.14);border-radius:12px;overflow:hidden}
+.art-rel img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.art-rel a.t{display:block;padding:8px 10px 10px;font-size:.92rem;line-height:1.4}
+@media (max-width:640px){.art-card{grid-template-columns:1fr}.art-rel{grid-template-columns:1fr}}
+</style>"""
+
+def ld(obj):
+    return json.dumps(obj, ensure_ascii=False, separators=(", ", ": ")).replace("</", "<\\/")
+
+def vid_of(slug):
+    h = (ROOT / "episodes" / slug / "index.html").read_text(encoding="utf-8")
+    return re.search(r'og:image" content="https://i\.ytimg\.com/vi/([^/"]+)/', h).group(1)
+
+def h1_of(slug):
+    h = (ROOT / "episodes" / slug / "index.html").read_text(encoding="utf-8")
+    return html.unescape(re.sub("<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1))).replace(" 🌙", "").strip()
+
+def head(title, desc, url, image, ogtype, graph):
+    hp, assets, bt, ft = H.template_parts()
+    assets = assets.replace('href="../our-approach/style.css"', 'href="/our-approach/style.css"')
+    if "/assets/da-readable.css" not in assets:
+        assets = assets.replace('<link rel="stylesheet" href="/our-approach/style.css">', '<link rel="stylesheet" href="/our-approach/style.css"><link rel="stylesheet" href="/assets/da-readable.css">', 1)
+    hub_css = re.search(r'<style id="da-hub-css">.*?</style>', (ROOT / "cozy-winter-history-stories" / "index.html").read_text(encoding="utf-8"), re.S).group(0)
+    metas = "\n".join([
+        f"<title>{E(title)}</title>",
+        f'<meta name="description" content="{E(desc)}">',
+        f'<link rel="canonical" href="{url}">',
+        f'<meta property="og:title" content="{E(title)}">',
+        f'<meta property="og:description" content="{E(desc)}">',
+        f'<meta property="og:type" content="{ogtype}">',
+        f'<meta property="og:url" content="{url}">',
+        '<meta property="og:site_name" content="Dreaming Ages">',
+        f'<meta property="og:image" content="{image}"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">',
+        f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image}">',
+    ])
+    return "\n".join(['<!doctype html>', '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/img/icon_dusk_32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+        metas, "", assets.rstrip("\n"), hub_css, CSS, f'<script type="application/ld+json">{ld({"@context": "https://schema.org", "@graph": graph})}</script>', "</head>", bt.rstrip("\n")])
+
+def foot():
+    return H.template_parts()[3]
+
+def crumb_ld(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+
+def anchor(i): return f"s{i+1}"
+
+def article_page(a):
+    url = f"{SITE}/articles/{a['slug']}/"
+    img = f"https://i.ytimg.com/vi/{a['vid']}/maxresdefault.jpg"
+    ep_url = f"{SITE}/episodes/{a['ep']}/"
+    graph = [
+        {"@type": "Article", "@id": url + "#article", "headline": a["h1"], "description": a["desc"], "image": img,
+         "datePublished": PUBLISHED, "dateModified": PUBLISHED, "inLanguage": "en",
+         "author": {"@type": "Organization", "name": "Dreaming Ages", "url": SITE + "/"},
+         "publisher": {"@type": "Organization", "name": "Dreaming Ages", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/img/logo_dusk_circle_256.webp"}},
+         "mainEntityOfPage": {"@type": "WebPage", "@id": url}, "about": a["ep_name"]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in a["faq"]]},
+        crumb_ld([("Home", SITE + "/"), ("Articles", SITE + "/articles/"), (a["crumb"], url)]),
+    ]
+    out = [head(a["title"], a["desc"], url, img, "article", graph)]
+    b = ['<div class="wrap" id="da-main">', '<header class="hero">', '<div class="moon" aria-hidden="true"></div>',
+         '<div class="brand">Dreaming Ages History</div>',
+         f'<p class="hub-crumb"><a href="/">Home</a> › <a href="/articles/">Articles</a> › {E(a["crumb"])}</p>',
+         f'<p class="art-kicker">{E(a["kicker"])}</p>', f'<h1>{E(a["h1"])}</h1>',
+         '<div class="jump">', f'<a class="btn" href="/episodes/{a["ep"]}/">Listen to the episode</a>',
+         f'<a class="btn ghost" href="https://www.youtube.com/watch?v={a["vid"]}" target="_blank" rel="noopener">Watch on YouTube</a>',
+         f'<a class="btn ghost" href="/companions/?ref={a["ref"]}#signup">Free Companion Guide</a>', '</div>', '</header>', '',
+         f'<figure class="art-hero"><a href="/episodes/{a["ep"]}/"><img src="{img}" alt="{E(a["img_alt"])}" width="1280" height="720"></a></figure>', '',
+         '<article class="prose art-body">', f'<p class="art-lead">{a["lead"]}</p>',
+         '<nav class="art-toc" aria-label="In this article"><strong>In this article</strong><ol>' + "".join(f'<li><a href="#{anchor(i)}">{E(h)}</a></li>' for i, (h, _) in enumerate(a["sections"])) + '<li><a href="#faq-h">Common questions</a></li></ol></nav>']
+    for i, (h, ps) in enumerate(a["sections"]):
+        b.append(f'<h2 id="{anchor(i)}">{E(h)}</h2>')
+        b += [f"<p>{p}</p>" for p in ps if p]
+        if i == 2:
+            b.append(f'<p class="art-listen">Hear the whole story slowly told: <a href="/episodes/{a["ep"]}/">{E(a["ep_name"])}</a>, a calm Dreaming Ages sleep story with no mid-video ads.</p>')
+    b.append('</article>')
+    b += ['', '<section aria-labelledby="listen-h">', '<div class="cta">', '<h3 id="listen-h">Listen to the episode</h3>',
+          f'<p>This article draws on the research behind <a href="/episodes/{a["ep"]}/">{E(a["ep_name"])}</a>. Settle in and let the story carry you to sleep.</p>',
+          '<div class="jump">', f'<a class="btn" href="/episodes/{a["ep"]}/">Episode page</a>',
+          f'<a class="btn ghost" href="https://www.youtube.com/watch?v={a["vid"]}" target="_blank" rel="noopener">Watch on YouTube</a>',
+          f'<a class="btn ghost" href="/reading/{a["ep"]}/">Reading list</a>', '</div>', '</div>', '</section>', '',
+          '<section aria-labelledby="guides-h">', '<div class="cta">', '<h3 id="guides-h">Free printable Companion Guide</h3>',
+          '<p>Every episode has a free printable Companion Guide PDF with maps, timelines, key people and further reading, to keep by the lamp or read in the morning.</p>',
+          f'<div class="jump"><a class="btn" href="/companions/?ref={a["ref"]}#signup">Get the free Companion Guides by email</a><a class="btn ghost" href="/companions/">Browse the guides</a></div>',
+          '</div>', '</section>', '',
+          '<section aria-labelledby="faq-h">', '<div class="sec-title"><h2 id="faq-h">Common questions</h2></div>',
+          '<div class="help-grid">' + "".join(f'<div class="hcard"><h3>{E(q)}</h3><p>{E(ans)}</p></div>' for q, ans in a["faq"]) + '</div>', '</section>', '']
+    rel = []
+    for slug, _ in a["related"]:
+        if not (ROOT / "episodes" / slug / "index.html").is_file(): continue
+        rel.append(f'<li><a href="/episodes/{slug}/"><img src="https://i.ytimg.com/vi/{vid_of(slug)}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"></a><a class="t" href="/episodes/{slug}/">{E(h1_of(slug))}</a></li>')
+    others = [x for x in ARTICLES if x["slug"] != a["slug"]]
+    b += ['<section aria-labelledby="rel-h">', '<div class="sec-title"><h2 id="rel-h">Related sleep stories</h2></div>', '<ul class="art-rel">' + "".join(rel) + '</ul>', '</section>', '',
+          '<section aria-labelledby="more-h">', '<div class="sec-title"><h2 id="more-h">More to explore</h2></div>',
+          '<div class="note">' + " · ".join(f'<a href="/articles/{x["slug"]}/">{E(x["h1"])}</a>' for x in others) + " · " + " · ".join(f'<a href="{u}">{t}</a>' for u, t in a["hubs"]) + ' · <a href="/articles/">All articles</a> · <a href="/episodes/">All episodes</a></div>',
+          '</section>', '', SUPPORT, '']
+    return "\n".join(out) + "\n" + "\n".join(b) + "\n" + foot()
+
+HUB_TITLE = "Illustrated History Articles: Everyday Life Explained"
+HUB_DESC = "Illustrated history articles from Dreaming Ages: why people once had two sleeps, the Tudor kitchens at Hampton Court, and ancient Rome at night."
+
+def hub_page():
+    url = SITE + "/articles/"
+    img = "https://dreamingages.com/sleep-guide/og-image.png"
+    graph = [
+        {"@type": "CollectionPage", "@id": url, "name": "Illustrated history articles", "description": HUB_DESC, "url": url,
+         "hasPart": [{"@type": "Article", "headline": a["h1"], "url": f"{SITE}/articles/{a['slug']}/"} for a in ARTICLES]},
+        crumb_ld([("Home", SITE + "/"), ("Articles", url)]),
+    ]
+    out = [head(HUB_TITLE, HUB_DESC, url, img, "website", graph)]
+    cards = []
+    for a in ARTICLES:
+        cards.append(f'<li class="art-card"><a href="/articles/{a["slug"]}/"><img src="https://i.ytimg.com/vi/{a["vid"]}/mqdefault.jpg" alt="{E(a["img_alt"])}" loading="lazy" width="320" height="180"></a><div><p class="hub-meta">{E(a["kicker"])}</p><h3><a href="/articles/{a["slug"]}/">{E(a["h1"])}</a></h3><p>{E(a["desc"])}</p><p class="hub-links"><a href="/articles/{a["slug"]}/">Read the article</a> · <a href="/episodes/{a["ep"]}/">Episode page</a></p></div></li>')
+    b = ['<div class="wrap" id="da-main">', '<header class="hero">', '<div class="moon" aria-hidden="true"></div>',
+         '<div class="brand">Dreaming Ages History</div>', '<p class="hub-crumb"><a href="/">Home</a> › Articles</p>',
+         '<h1>Illustrated History Articles</h1>',
+         '<p>Short, calm, illustrated answers to curious questions about everyday life in the past, each one paired with a Dreaming Ages sleep story.</p>',
+         '<div class="jump"><a class="btn ghost" href="#articles-h">Browse the articles</a><a class="btn ghost" href="/episodes/">All episodes</a></div>', '</header>', '',
+         '<section aria-labelledby="articles-h">', '<div class="sec-title"><h2 id="articles-h">History questions, answered</h2></div>',
+         '<ul class="art-list">' + "\n".join(cards) + '</ul>', '</section>', '',
+         '<section aria-labelledby="guides-h">', '<div class="cta">', '<h3 id="guides-h">Free printable Companion Guides</h3>',
+         '<p>Every episode has a free printable Companion Guide PDF with maps, timelines, key people and further reading.</p>',
+         '<div class="jump"><a class="btn" href="/companions/?ref=articles#signup">Get the free Companion Guides by email</a><a class="btn ghost" href="/companions/">Browse the guides</a></div>', '</div>', '</section>', '',
+         '<section aria-labelledby="more-h">', '<div class="sec-title"><h2 id="more-h">More ways to browse</h2></div>',
+         '<div class="note"><a href="/history-for-sleep/">History for sleep</a> · <a href="/bedtime-history-stories/">Bedtime history stories</a> · <a href="/ancient-history-for-sleep/">Ancient &amp; classical</a> · <a href="/medieval-history-for-sleep/">Medieval &amp; early modern</a> · <a href="/cozy-winter-history-stories/">Cozy winter history stories</a> · <a href="/relaxing-history-documentaries/">Relaxing history documentaries</a> · <a href="/history-podcasts-for-sleep/">History podcasts for sleep</a> · <a href="/episodes/">All episodes</a> · <a href="/reading/">Reading lists</a></div>',
+         '</section>', '', SUPPORT, '']
+    return "\n".join(out) + "\n" + "\n".join(b) + "\n" + foot()
+
+def write(rel, text):
+    p = ROOT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    old = p.read_text(encoding="utf-8") if p.is_file() else None
+    if old != text:
+        p.write_text(text, encoding="utf-8"); return True
+    return False
+
+def main():
+    changed = []
+    if write("articles/index.html", hub_page()): changed.append("articles/index.html")
+    for a in ARTICLES:
+        if write(f"articles/{a['slug']}/index.html", article_page(a)): changed.append(f"articles/{a['slug']}/index.html")
+    print("articles:", "changed " + ", ".join(changed) if changed else "unchanged")
+
+if __name__ == "__main__":
+    main()
