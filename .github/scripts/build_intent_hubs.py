@@ -80,6 +80,7 @@ def card(x):
             + f'<p class="hub-links"><a href="/episodes/{x["slug"]}/">Episode page</a> · '
               f'<a href="https://www.youtube.com/watch?v={x["vid"]}" target="_blank" rel="noopener">Watch on YouTube</a>'
             + (f' · <a href="{x["reading"].replace(SITE, "")}">Reading list</a>' if x["reading"] else "")
+            + H.article_link(x["slug"])   # 24 Dec 2026: illustrated article link (build_hubs.article_link)
             + "</p></div></li>")
 
 INTENT_CSS = """<style id="da-intent-css">

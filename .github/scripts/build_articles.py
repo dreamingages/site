@@ -137,7 +137,7 @@ def article_page(a):
     return "\n".join(out) + "\n" + "\n".join(b) + "\n" + foot()
 
 HUB_TITLE = "Illustrated History Articles: Everyday Life Explained"
-HUB_DESC = "Illustrated history articles from Dreaming Ages: why people once had two sleeps, the Tudor kitchens at Hampton Court, and ancient Rome at night."
+HUB_DESC = "Illustrated history articles from Dreaming Ages: two sleeps, the Tudor kitchens, ancient Rome at night, Mesopotamia, the Vindolanda tablets, the Great Smog and the Silk Road."
 
 def hub_page():
     url = SITE + "/articles/"

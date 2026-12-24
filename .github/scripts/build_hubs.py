@@ -108,6 +108,18 @@ HUB_CSS = """<style id="da-hub-css">
 .da-hubs a{margin:0 6px;white-space:nowrap}
 </style>"""
 
+# 24 Dec 2026 (Ian): hub cards link the matching Illustrated History Article. The episode -> article map comes from
+# articles_text.ARTICLES (the same list build_articles.py builds from), and a link is only added once the article page exists.
+def article_link(slug):
+    try:
+        from articles_text import ARTICLES as _arts
+    except Exception:
+        return ""
+    for a in _arts:
+        if a.get("ep") == slug and (ROOT / "articles" / a["slug"] / "index.html").is_file():
+            return f' · <a href="/articles/{a["slug"]}/">Illustrated article</a>'
+    return ""
+
 def card(x):
     setting = " · ".join(b for b in (cap(x["place"]), year_text(x["year"]), dur_words(x)) if b)
     summ = sentences(x["lead"], 2)
@@ -117,6 +129,7 @@ def card(x):
             + f'<p class="hub-links"><a href="/episodes/{x["slug"]}/">Episode page</a> · '
               f'<a href="https://www.youtube.com/watch?v={x["vid"]}" target="_blank" rel="noopener">Watch on YouTube</a>'
             + (f' · <a href="{x["reading"].replace(SITE, "")}">Reading list</a>' if x["reading"] else "")
+            + article_link(x["slug"])
             + "</p></li>")
 
 def cross_links(hub, hubs):
@@ -213,6 +226,36 @@ def hubs_nav(hubs, counts, label=True):
     return ('<!--HUBS:START-->\n<nav class="da-hubs" aria-label="Browse by era and region">'
             + ('<span class="lbl">Browse by era &amp; region</span>' if label else "") + links + '</nav>\n<!--HUBS:END-->\n')
 
+# 24 Dec 2026 (Ian): /episodes/ cards are single links (image + title), so the "Illustrated article" link goes right after
+# each such card, wrapped with it in <div class="ep-with-art"> that carries the card's data-search, so the search and
+# "Show more" script on /episodes/ still hides and shows the whole card. Rebuilt from articles_text on every run, never duplicated.
+EP_CARD_RX = re.compile(
+    r'<div class="ep-with-art" data-search="([^"]*)">(<a class="ep era-item" href="/episodes/([^/"]+)/")(.*?</a>)'
+    r'(?:<a class="ep-art" href="/articles/[^"]+/">Illustrated article</a>)?</div>'
+    r'|<a class="ep era-item" href="/episodes/([^/"]+)/" data-search="([^"]*)">(.*?)</a>', re.S)
+EP_ART_CSS = ('<style id="da-ep-art-css">.ep-with-art{display:flex;flex-direction:column}'
+              '.ep-with-art .ep{flex:1 1 auto}'
+              '.ep-art{display:block;margin:6px 2px 0;font-size:.86rem;color:var(--gold,#E3C77A)}</style>')
+
+def episodes_index_article_links(text):
+    def sub(m):
+        if m.group(2):
+            search, ep, inner = m.group(1), m.group(3), m.group(2) + f' data-search="{m.group(1)}"' + m.group(4)
+        else:
+            ep, search, inner = m.group(5), m.group(6), m.group(0)
+        link = article_link(ep)
+        if not link:
+            return inner
+        a = link.split(' · ', 1)[1].replace('<a ', '<a class="ep-art" ', 1)
+        card = inner.replace(f' data-search="{search}"', "", 1)
+        return f'<div class="ep-with-art" data-search="{search}">{card}{a}</div>'
+    new = EP_CARD_RX.sub(sub, text)
+    if 'class="ep-with-art"' in new and 'id="da-ep-art-css"' not in new:
+        new = new.replace("</head>", EP_ART_CSS + chr(10) + "</head>", 1)
+    if 'class="ep-with-art"' not in new:
+        new = new.replace(EP_ART_CSS + chr(10), "", 1)
+    return new
+
 def place_block(page, text, block):
     """Insert/replace the block at a page-specific anchor. Returns new text."""
     # 24 Dec 2026: drop the "Browse by mood & format" block (THEMES, build_intent_hubs.py, which runs right after this
@@ -268,6 +311,8 @@ def main():
     for page in LINK_PAGES:
         t = (ROOT / page).read_text(encoding="utf-8")
         writes[page] = ensure_css_link(place_block(page, t, hubs_nav(hubs, counts, label=page in ("index.html", "episodes/index.html"))))
+        if page == "episodes/index.html":
+            writes[page] = episodes_index_article_links(writes[page])
     changed = []
     for rel, text in writes.items():
         p = ROOT / rel

@@ -190,6 +190,10 @@ ARTICLES = [
     ("why-did-people-have-two-sleeps", "Why Did People Have Two Sleeps?", "first and second sleep in early modern England, the quiet hour between, and why the habit faded"),
     ("tudor-kitchen-hampton-court", "The Tudor Kitchens at Hampton Court", "how about 200 cooks, clerks and boys fed Henry VIII's court at Christmas 1540"),
     ("what-was-ancient-rome-like-at-night", "What Was Ancient Rome Like at Night?", "lamps, insulae, night-time carts, the vigiles and the bakers in Trajan's Rome"),
+    ("daily-life-in-ancient-mesopotamia", "Daily Life in Ancient Mesopotamia", "evenings in Sumer, Babylon and Assyria: clay lamps, barley and beer, beds and lullabies, dreams and the night sky"),
+    ("what-were-the-vindolanda-tablets", "What Were the Vindolanda Tablets?", "ink letters on thin wooden leaves from a Roman fort in northern Britain: socks, a birthday invitation and a request for beer"),
+    ("great-smog-of-london-1952", "The Great Smog of London, 1952", "the December 1952 pea-souper, why the coal smoke stayed, and how it led to the Clean Air Act of 1956"),
+    ("what-was-the-silk-road", "What Was the Silk Road?", "a web of paths across Asia: silk, Zhang Qian, Sogdian merchants, oasis towns and mountain caravanserais"),
 ]
 
 def article_lines(short=False):
