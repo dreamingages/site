@@ -202,6 +202,7 @@ def build_page(hub, members, hubs, tpl, total):
     return head + "\n".join(body) + "\n" + foot
 
 # ---------- "Browse by era & region" blocks on existing pages ----------
+THEMES_RX = re.compile(r"[ \t]*<!--THEMES:START-->.*?<!--THEMES:END-->\n?", re.S)
 MARK_RX = re.compile(r"[ \t]*<!--HUBS:START-->.*?<!--HUBS:END-->\n?", re.S)
 # landing pages wrap the marked nav in its own section; remove the whole wrapper so re-runs stay identical
 WRAP_RX = re.compile(r'<section aria-labelledby="eras-h">\s*<div class="sec-title"><h2 id="eras-h">[^<]*</h2></div>\s*'
@@ -214,6 +215,9 @@ def hubs_nav(hubs, counts, label=True):
 
 def place_block(page, text, block):
     """Insert/replace the block at a page-specific anchor. Returns new text."""
+    # 24 Dec 2026: drop the "Browse by mood & format" block (THEMES, build_intent_hubs.py, which runs right after this
+    # script and puts it back after HUBS:END) so it never splits the wrapper/anchor this script looks for
+    text = THEMES_RX.sub("", text)
     text = WRAP_RX.sub("", text)
     text = MARK_RX.sub("", text)
     if page == "index.html":

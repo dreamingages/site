@@ -79,7 +79,7 @@ def build_short(eps):
          f"- {SITE}/bedtime-history-stories/ — bedtime history stories for adults (3-hour sleep stories), starter picks, FAQ",
          f"- {SITE}/sleep/ — free Companion Guide library",
          f"- {SITE}/episodes/ — all {len(eps)} public episode pages, with summaries, chapters, sources and transcripts",
-         ] + hub_lines(eps, short=True) + [
+         ] + hub_lines(eps, short=True) + intent_lines(eps, short=True) + [
          f"- {SITE}/companions/ — free printable Companion Guide PDFs",
          f"- {SITE}/guides/ — Companion Guides",
          f"- {SITE}/reading/ — companion reading lists for every episode",
@@ -112,6 +112,7 @@ def build_full(cat, eras, eps):
         x = by.get(s["slug"])
         if x: L.append(f"- [{x['title']}]({x['url']}) — {s['why']}. {dur(x['seconds'])}.")
     L += ["", "## Collections by era & region", ""] + hub_lines(eps)
+    L += ["", "## Collections by mood & format", ""] + intent_lines(eps)
     L += ["", "## Browse by mood", ""]
     groups = [(p, d, [x for x in eps if x["pillar"] == p]) for p, d in PILLARS]
     rest = [x for x in eps if x["pillar"] not in {p for p, _ in PILLARS}]
@@ -162,6 +163,26 @@ def hub_lines(eps, short=False):
         return out
     except Exception as e:  # never break llms generation because of the hub pages
         print(f"WARNING: hub pages not listed in llms files: {e}", file=sys.stderr)
+        return []
+
+def intent_lines(eps, short=False):
+    """Search-intent hub pages by mood & format (build_intent_hubs.py, 24 Dec 2026), with live counts."""
+    try:
+        import build_intent_hubs as I
+        import build_hubs as H
+        live = [{**x, "era_id": x["era"]["id"]} for x in eps if x["vid"] not in H.REMOVED_IDS]
+        what = {"podcasts": "history podcasts for sleep: calm starter episodes of the Dreaming Ages sleep history podcast (Spotify, Apple Podcasts, YouTube)",
+                "documentaries": "relaxing history documentaries for sleep: the one-to-two-hour episodes",
+                "winter": "cozy winter history stories for sleep: snow, hearths, inns and Christmas nights"}
+        out = []
+        for page in I.PAGES:
+            if not (ROOT / page["slug"] / "index.html").is_file(): continue
+            n = len(I.members_for(page["kind"], live))
+            w = what.get(page["kind"], page["h1"])
+            out.append(f"- {SITE}/{page['slug']}/ — {w} ({n} episodes)" if short else f"- [{page['h1']}]({SITE}/{page['slug']}/) — {w} ({n} episodes)")
+        return out
+    except Exception as e:  # never break llms generation because of the intent hub pages
+        print(f"WARNING: intent hub pages not listed in llms files: {e}", file=sys.stderr)
         return []
 
 def main():
