@@ -55,6 +55,13 @@ export default {
     if (rem && REMOVED_EPISODE_SLUGS.has(rem[1])) return Response.redirect("https://dreamingages.com/episodes/", 301);
     let res = await env.ASSETS.fetch(req);
     if (PRIVATE_RE.test(url0.pathname)) { res = new Response(res.body, res); res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive"); }
+    // 24 Dec 2026 (Android download fix): /companions/dl-<token>/<slug>.pdf?download=1 is sent as an attachment so phones save the file
+    // instead of only opening it in the browser's PDF viewer. The bare URL stays inline for reading in the browser.
+    const dlm = SLUG_RE.exec(url0.pathname);
+    if (dlm && url0.searchParams.get("download") === "1" && (res.status === 200 || res.status === 206)) {
+      res = new Response(res.body, res);
+      res.headers.set("Content-Disposition", `attachment; filename="${dlm[1]}.pdf"`);
+    }
     try {
       const url = new URL(req.url);
       const m = SLUG_RE.exec(url.pathname);
