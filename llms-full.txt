@@ -1,6 +1,6 @@
 # Dreaming Ages History — full episode catalog
 
-> Calm, researched history stories for sleep. 36 live episodes as of 23 December 2026. Short index: https://dreamingages.com/llms.txt
+> Calm, researched history stories for sleep. 37 live episodes as of 24 December 2026. Short index: https://dreamingages.com/llms.txt
 
 ## About
 
@@ -36,7 +36,7 @@ How episodes are made (from https://dreamingages.com/our-approach/):
 
 - [Ancient History for Sleep](https://dreamingages.com/ancient-history-for-sleep/) — ancient & classical history for sleep: Ice Age, Mesopotamia, Greece, the Silk Road, Rome (6 episodes)
 - [Medieval & Early-Modern History for Sleep](https://dreamingages.com/medieval-history-for-sleep/) — medieval, Tudor and early-modern history for sleep (16 episodes)
-- [Victorian & 19th-Century History for Sleep](https://dreamingages.com/victorian-history-for-sleep/) — Victorian and 19th-century history for sleep, plus the later Edwardian and 20th-century episodes (15 episodes)
+- [Victorian & 19th-Century History for Sleep](https://dreamingages.com/victorian-history-for-sleep/) — Victorian and 19th-century history for sleep, plus the later Edwardian and 20th-century episodes (16 episodes)
 - [World History for Sleep](https://dreamingages.com/world-history-for-sleep/) — world history for sleep: episodes set outside Europe (Asia, the Near East, the Americas, the prehistoric world) (8 episodes)
 
 ## Collections by mood & format
@@ -62,7 +62,7 @@ How episodes are made (from https://dreamingages.com/our-approach/):
 - [Night Journeys](#night-journeys) (3)
 - [Rain & Coasts](#rain-coasts) (2)
 - [Night Shifts](#night-shifts) (3)
-- [Other episodes](#other-episodes) (12)
+- [Other episodes](#other-episodes) (13)
 
 ### Winter Hearth
 
@@ -117,6 +117,7 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 - [Ancient Greece History for Sleep 🌙 From Crete to Alexander](https://dreamingages.com/episodes/ancient-greece/) — Greece · c. 400 BC
 - [Silk Road History for Sleep 🌙 Drift Through Ancient Asia by Caravan](https://dreamingages.com/episodes/silk-road/) — the Silk Road · c. 100 BC
 - [Christmas Eve in a German Toymakers' Mountain Village (Winter 1886)](https://dreamingages.com/episodes/german-christmas-1886/) — 
+- [Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)](https://dreamingages.com/episodes/scott-hut-1911/) — 
 - [The Great Frost That Froze Versailles (Winter 1709)](https://dreamingages.com/episodes/versailles-1709/) — 
 - [What Ancient Rome Was Like After Dark](https://dreamingages.com/episodes/ancient-rome-at-night/) — Rome · AD 100
 - [Halloween History for Sleep 🌙 Samhain, the Celtic Origins](https://dreamingages.com/episodes/samhain/) — Ireland · AD 800
@@ -181,6 +182,7 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 - [Fall Asleep on the Orient Express, Winter 1927](https://dreamingages.com/episodes/orient-express-winter/) — Paris to Constantinople on the Simplon-Orient-Express · 1927
 - [The Great Smog of London, 1952: A Night You Couldn't See](https://dreamingages.com/episodes/great-smog-of-london/) — London · 1952
 - [Snowed In by the Coal Fire in Britain's Big Freeze (Winter 1963)](https://dreamingages.com/episodes/big-freeze-1963/) — England · 1963
+- [Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)](https://dreamingages.com/episodes/scott-hut-1911/) — 
 
 ## Browse by region
 
@@ -237,11 +239,23 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 ### Other places
 
 - [Christmas Eve in a German Toymakers' Mountain Village (Winter 1886)](https://dreamingages.com/episodes/german-christmas-1886/) — 
+- [Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)](https://dreamingages.com/episodes/scott-hut-1911/) — 
 - [The Great Frost That Froze Versailles (Winter 1709)](https://dreamingages.com/episodes/versailles-1709/) — 
 
 ## Full episode reference
 
 Newest first.
+
+### Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)
+
+- Era: 20th century
+- Region: Other places
+- Length: 3 hr 07 min
+- Published: 2026-12-24
+- Summary: Fall asleep in Captain Scott's hut at Cape Evans, Antarctica, through the polar winter of 1911. The sun has gone for four months, and twenty-five men are…
+- Episode page: https://dreamingages.com/episodes/scott-hut-1911/
+- Reading list: https://dreamingages.com/reading/scott-hut-1911/
+- YouTube: https://www.youtube.com/watch?v=rzYdzYFBs94
 
 ### Christmas Eve in a German Toymakers' Mountain Village (Winter 1886)
 
