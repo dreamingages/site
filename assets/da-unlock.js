@@ -10,9 +10,10 @@
   function okEmail(v) {
     return EMAIL.test(String(v || "").trim());
   }
-  // 15 Dec 2026 (Ian approved): after a real Kit success the thank-you gives the private library link at once, names the confirmation email's
-  // subject and points to Promotions. Keep CONFIRM_SUBJECT identical to the subject of the Kit confirmation email.
-  var CONFIRM_SUBJECT = "Your Bedtime Companion is here \uD83C\uDF19";
+  // 15 Dec 2026 (Ian approved): after a real Kit success the thank-you gives the private library link at once, names the welcome email's
+  // subject and points to Promotions/Spam. 24 Dec 2026 (Ian approved): single opt-in, so no confirm step; the welcome email subject is
+  // "Your Companion Guide library is ready \uD83C\uDF19". Keep WELCOME_SUBJECT identical to the subject of the Kit welcome email.
+  var WELCOME_SUBJECT = "Your Companion Guide library is ready \uD83C\uDF19";
   var LIB_PATH = atob("L2NvbXBhbmlvbnMvbGlicmFyeS0xbHMwem4wM2sya2JyNy8=");   // the private Companion Library; only ever shown after a successful signup
   function ensureCss() {
     if (document.getElementById("da-unlock-css")) return;
@@ -34,7 +35,7 @@
     box.innerHTML =
       "<p><strong>Thank you. Your library is ready.</strong></p>" +
       '<p><a class="da-lib-btn" href="' + LIB_PATH + '">Open the Companion Library</a></p>' +
-      "<p>We have also emailed you from hello@dreamingages.com. The subject is \u201C" + CONFIRM_SUBJECT + "\u201D. Open it and tap the confirm button, so new guides can reach you. If you do not see it within a few minutes, check your Promotions tab.</p>";
+      "<p>We have also emailed you from hello@dreamingages.com. The subject is \u201C" + WELCOME_SUBJECT + "\u201D, with the link to your Companion Guide library. If you do not see it within a few minutes, check your Promotions or Spam folder.</p>";
     f.hidden = true;
     f.insertAdjacentElement("afterend", box);
     var m = f.parentNode && f.parentNode.querySelector(".da-unlock-msg");
