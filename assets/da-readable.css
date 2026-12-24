@@ -353,7 +353,7 @@ form.da-kit button[disabled]{opacity:.7;cursor:wait}
 }
 /* D. /gear/ product image frame: calm dark surface in Night mode, warm parchment in Day mode (zero stark white box) */
 .gear-img-wrap{display:block;background:rgba(15,20,40,.65);border-radius:16px;padding:10px;border:1px solid rgba(232,220,180,.28);box-shadow:0 6px 22px rgba(0,0,0,.35)}
-.gear-img-wrap img{display:block;width:100%;height:auto;border-radius:10px;filter:brightness(.92)}
+.gear-img-wrap img{display:block;width:100%;height:auto;border-radius:10px;filter:brightness(.84) contrast(.96) sepia(.12)}
 :root:root[data-theme="day"] body .gear-img-wrap{background:var(--dd-card);border-color:rgba(122,82,0,.28);box-shadow:none}
 :root:root[data-theme="day"] body .gear-img-wrap img{filter:none}
 /* E. Balanced link rows: prevent single-link orphan wraps on Browse rows and "Also on" platform links */
