@@ -306,3 +306,31 @@ form.da-kit button[disabled]{opacity:.7;cursor:wait}
 :root:root[data-theme="day"] body .da-support a.da-support-btn:hover{background:rgba(227,199,122,.25);color:var(--dd-ink)}
 :root:root[data-theme="day"] body .da-support-note{color:var(--dd-ink2)}
 :root:root[data-theme="day"] body .da-support-note a{color:var(--dd-gold);text-decoration-color:rgba(122,82,0,.6)}
+
+/* Episode-page UX refresh (Ian, 24 Dec 2026). Daytime and nighttime themes are both kept as they are. */
+/* 1. Daytime: episode pages (<article class="prose">) sit straight on the parchment; no bright-white panel.
+      Hubs and Our Approach use <div class="prose"> and keep their panel. */
+:root:root[data-theme="day"] body article.prose{background:transparent;background-image:none;border-color:transparent;box-shadow:none}
+/* 2. One size and weight for every button (the .ytm class was also caught by the small-text rule: 16.2px/600) */
+:root:root body :is(a.btn,button.btn,.btn){font-family:Georgia,"Times New Roman",serif;font-size:1.0625rem;font-weight:400}
+/* 3. Episode intro paragraph at the same comfortable reading size as the body text */
+:root:root body article.prose p.lead{font-size:1rem;line-height:1.7}
+/* 4. "Also on" links: clean underlines, like every other text link */
+:root:root body p.also-on{font-size:.95rem}
+:root:root body p.also-on a{text-decoration-line:underline !important;text-decoration-thickness:.075em;text-underline-offset:.2em}
+/* 5. Calm secondary "Subscribe on YouTube" line, lower on the page after the Companion Guide card */
+:root:root body p.da-subscribe-later{margin:1.4em auto 1.6em;text-align:center}
+:root:root body p.da-subscribe-later a.btn.ghost{font-size:1.0625rem;font-weight:400}
+/* 6. Prominent "Further Reading" card right above Sources (same look as the Illustrated History Article card) */
+.da-reading-card{margin:2.2em auto 1.8em;max-width:680px;padding:22px 26px 24px;border-radius:14px;text-align:center;background:rgba(15,20,40,.62);border:1px solid rgba(217,201,143,.45);box-shadow:0 0 26px rgba(217,201,143,.10);backdrop-filter:blur(4px)}
+.da-reading-card .da-reading-kicker{margin:0 0 6px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#E3C77A}
+:root:root body .da-reading-card .da-reading-kicker{font-size:.8rem}
+.da-reading-card h2{margin:.1em 0 .4em;font-weight:normal;font-size:1.45rem;line-height:1.3;color:#f0e3b4}
+.da-reading-card h2 a{color:inherit;text-decoration:none}
+.da-reading-card h2 a:hover,.da-reading-card h2 a:focus{text-decoration:underline}
+.da-reading-card p{margin:0 auto .9em;max-width:36em;line-height:1.7}
+.da-reading-card .da-reading-cta{margin:.4em 0 0}
+@media (max-width:600px){.da-reading-card{margin:1.8em 0 1.5em;padding:18px 16px 20px}.da-reading-card h2{font-size:1.28rem}}
+:root:root[data-theme="day"] body .da-reading-card{background:var(--dd-card);border-color:rgba(122,82,0,.45);box-shadow:none}
+:root:root[data-theme="day"] body .da-reading-card .da-reading-kicker{color:var(--dd-gold)}
+:root:root[data-theme="day"] body .da-reading-card h2{color:var(--dd-ink)}

@@ -269,7 +269,7 @@ def build_page(page, members, tpl, total):
             f'<h1>{E(page["h1"])}</h1>',
             f'<p>{E(fmt(page["tagline"]))}</p>',
             '<div class="jump">'] + hero_btns + ['</div>',
-            '<p class="also-on">Also on <a href="' + SPOTIFY + '" target="_blank" rel="noopener noreferrer">Spotify</a> · <a href="' + APPLE + '" target="_blank" rel="noopener noreferrer">Apple Podcasts</a></p>',
+            '<p class="also-on">Also on <a href="' + SPOTIFY + '" target="_blank" rel="noopener noreferrer">Spotify</a> · <a href="' + APPLE + '" target="_blank" rel="noopener noreferrer">Apple Podcasts</a> · <a href="' + AMAZON + '" target="_blank" rel="noopener noreferrer">Amazon Music</a></p>',
             '</header>', '',
             '<section aria-labelledby="about-h">',
             f'<div class="sec-title"><h2 id="about-h">{E(page["about_h"])}</h2></div>',
@@ -284,7 +284,7 @@ def build_page(page, members, tpl, total):
              f'<a class="btn" href="{SUB}" target="_blank" rel="noopener">Subscribe on YouTube</a>',
              '<a class="btn ghost" href="/companions/">Free Companion Guides</a>',
              '</div>',
-             '<p class="also-on">Also on <a href="' + SPOTIFY + '" target="_blank" rel="noopener noreferrer">Spotify</a> · <a href="' + APPLE + '" target="_blank" rel="noopener noreferrer">Apple Podcasts</a></p></div>',
+             '<p class="also-on">Also on <a href="' + SPOTIFY + '" target="_blank" rel="noopener noreferrer">Spotify</a> · <a href="' + APPLE + '" target="_blank" rel="noopener noreferrer">Apple Podcasts</a> · <a href="' + AMAZON + '" target="_blank" rel="noopener noreferrer">Amazon Music</a></p></div>',
              '</section>', '']
     if page.get("signup"): body.append(signup_section().rstrip("\n") + "\n")
     body += ['<section aria-labelledby="faq-h">',

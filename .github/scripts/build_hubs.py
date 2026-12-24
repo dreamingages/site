@@ -24,6 +24,7 @@ TEMPLATE = ROOT / "history-for-sleep" / "index.html"
 SUB = "https://www.youtube.com/@DreamingAgesHistory?sub_confirmation=1"
 SPOTIFY = B.SPOTIFY
 APPLE = B.APPLE
+AMAZON = B.AMAZON   # 24 Dec 2026: Amazon Music on the hub "Also on" lines
 E = html.escape
 
 def plural(n, word="episode"):
@@ -186,7 +187,7 @@ def build_page(hub, members, hubs, tpl, total):
             '<a class="btn ghost" href="#episodes-h">Browse the episodes</a>',
             '<a class="btn ghost" href="/episodes/">All episodes</a>',
             '</div>',
-            '<p class="also-on">Also on <a href="' + SPOTIFY + '" target="_blank" rel="noopener noreferrer">Spotify</a> · <a href="' + APPLE + '" target="_blank" rel="noopener noreferrer">Apple Podcasts</a></p>',
+            '<p class="also-on">Also on <a href="' + SPOTIFY + '" target="_blank" rel="noopener noreferrer">Spotify</a> · <a href="' + APPLE + '" target="_blank" rel="noopener noreferrer">Apple Podcasts</a> · <a href="' + AMAZON + '" target="_blank" rel="noopener noreferrer">Amazon Music</a></p>',
             '</header>', '',
             '<section aria-labelledby="about-h">',
             f'<div class="sec-title"><h2 id="about-h">{E(hub["about_h"])}</h2></div>',
@@ -200,7 +201,7 @@ def build_page(hub, members, hubs, tpl, total):
             f'<a class="btn" href="{SUB}" target="_blank" rel="noopener">Subscribe on YouTube</a>',
             '<a class="btn ghost" href="/companions/">Free Companion Guides</a>',
             '</div>',
-            '<p class="also-on">Also on <a href="' + SPOTIFY + '" target="_blank" rel="noopener noreferrer">Spotify</a> · <a href="' + APPLE + '" target="_blank" rel="noopener noreferrer">Apple Podcasts</a></p></div>',
+            '<p class="also-on">Also on <a href="' + SPOTIFY + '" target="_blank" rel="noopener noreferrer">Spotify</a> · <a href="' + APPLE + '" target="_blank" rel="noopener noreferrer">Apple Podcasts</a> · <a href="' + AMAZON + '" target="_blank" rel="noopener noreferrer">Amazon Music</a></p></div>',
             '</section>', '',
             '<section aria-labelledby="faq-h">',
             f'<div class="sec-title"><h2 id="faq-h">{E(hub["faq_h"])}</h2></div>',
