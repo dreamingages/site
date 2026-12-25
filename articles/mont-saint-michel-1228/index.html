@@ -68,6 +68,27 @@
 :root:root[data-theme="day"] body .art-cta .art-cta-links a:hover,:root:root[data-theme="day"] body .art-cta .art-cta-links a:focus-visible{color:#1b2342;text-decoration-color:#7a5200}
 :root:root[data-theme="day"] body .art-cta .art-cta-links .art-cta-sep{color:#7a5200}
 @media (max-width:640px){.art-card{grid-template-columns:1fr}.art-rel{grid-template-columns:1fr}}
+
+/* 25 Dec 2026 (Ian): above-the-fold on 14" laptops (1366x768 / 1280x720).
+   Article pages: the desktop title steps down from 3.1rem (55.8px) to about 2.35-2.55rem and the title column
+   widens from 720px to up to 1060px, so long titles sit on 2-3 lines instead of 4-6; hero top padding 64px -> 30px
+   and bottom padding 24px -> 10px, so the hero photograph is clearly visible without scrolling. Mobile unchanged. */
+@media (min-width: 900px) {
+  .wrap:has(> figure.art-hero) > header.hero { padding-top: 30px; padding-bottom: 10px; }
+  .wrap:has(> figure.art-hero) > header.hero h1 {
+    font-size: clamp(2.2rem, 3.1vw, 2.55rem);
+    width: min(1060px, calc(100vw - 64px));
+    max-width: none;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    text-wrap: balance;
+  }
+  .wrap:has(> figure.art-hero) > figure.art-hero { margin-top: 10px; }
+  /* Hub pages (/articles/ index and the topic hubs): same hero padding trim and a slightly smaller desktop title,
+     so the first section below the hero starts above the fold on a 1280x720 laptop. */
+  .wrap > header.hero:has(> .hub-crumb):not(:has(+ figure.art-hero)) { padding-top: 34px; padding-bottom: 14px; }
+  .wrap > header.hero:has(> .hub-crumb):not(:has(+ figure.art-hero)) h1 { font-size: clamp(2.2rem, 3.4vw, 2.7rem); text-wrap: balance; }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://dreamingages.com/articles/mont-saint-michel-1228/#article", "headline": "Cut Off by the Tide: Inside Mont-Saint-Michel Abbey in Winter (1228)", "description": "What was life like inside Mont-Saint-Michel in 1228, the year its Gothic masterpiece La Merveille was finished? Tidal sands, Benedictine hours, candlelit choir stalls, scriptorium ink and pilgrims at the gate.", "image": ["https://dreamingages.com/articles/mont-saint-michel-1228/img/fig-05.jpg", "https://dreamingages.com/articles/mont-saint-michel-1228/img/fig-03.jpg", "https://dreamingages.com/articles/mont-saint-michel-1228/img/fig-02.jpg", "https://dreamingages.com/articles/mont-saint-michel-1228/img/fig-01.jpg", "https://dreamingages.com/articles/mont-saint-michel-1228/img/fig-05.jpg", "https://dreamingages.com/articles/mont-saint-michel-1228/img/fig-04.jpg"], "datePublished": "2026-12-25", "dateModified": "2026-12-25", "inLanguage": "en", "author": {"@type": "Organization", "name": "Dreaming Ages", "url": "https://dreamingages.com/"}, "publisher": {"@type": "Organization", "name": "Dreaming Ages", "url": "https://dreamingages.com/", "logo": {"@type": "ImageObject", "url": "https://dreamingages.com/img/logo_dusk_circle_256.webp"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://dreamingages.com/articles/mont-saint-michel-1228/"}, "about": "Fall Asleep at Mont-Saint-Michel, Winter 1228"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What was La Merveille at Mont-Saint-Michel?", "acceptedAnswer": {"@type": "Answer", "text": "La Merveille ('The Marvel') is the three-storey Gothic monastic complex built against the steep northern cliff of Mont-Saint-Michel between 1204 and 1228, housing the cellar, almonry, guests' hall, knights' hall, refectory and rooftop cloister."}}, {"@type": "Question", "name": "Why was La Merveille built in the early 1200s?", "acceptedAnswer": {"@type": "Answer", "text": "After Breton allies of King Philip Augustus of France accidentally burned the village and part of the abbey in 1204 during the conquest of Normandy, the French king funded the magnificent 24-year rebuilding."}}, {"@type": "Question", "name": "How did medieval pilgrims reach Mont-Saint-Michel?", "acceptedAnswer": {"@type": "Answer", "text": "Before modern causeways and bridges, visitors walked across the exposed tidal flats of the bay at low water, often with local guides to avoid quicksand and the fast-incoming Channel tide."}}, {"@type": "Question", "name": "Why was Mont-Saint-Michel called the 'City of Books'?", "acceptedAnswer": {"@type": "Answer", "text": "Its Benedictine scriptorium and library were famous across medieval Europe for copying, illuminating and preserving hundreds of Latin manuscripts, including rare translations of Aristotle."}}, {"@type": "Question", "name": "What was the Great Silence?", "acceptedAnswer": {"@type": "Answer", "text": "Under the Rule of Saint Benedict, monks observed strict silence every night after the final evening service of Compline until after morning prayers the following day."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dreamingages.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://dreamingages.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "Mont-Saint-Michel, 1228", "item": "https://dreamingages.com/articles/mont-saint-michel-1228/"}]}]}</script>
 </head>

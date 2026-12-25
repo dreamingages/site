@@ -68,6 +68,27 @@
 :root:root[data-theme="day"] body .art-cta .art-cta-links a:hover,:root:root[data-theme="day"] body .art-cta .art-cta-links a:focus-visible{color:#1b2342;text-decoration-color:#7a5200}
 :root:root[data-theme="day"] body .art-cta .art-cta-links .art-cta-sep{color:#7a5200}
 @media (max-width:640px){.art-card{grid-template-columns:1fr}.art-rel{grid-template-columns:1fr}}
+
+/* 25 Dec 2026 (Ian): above-the-fold on 14" laptops (1366x768 / 1280x720).
+   Article pages: the desktop title steps down from 3.1rem (55.8px) to about 2.35-2.55rem and the title column
+   widens from 720px to up to 1060px, so long titles sit on 2-3 lines instead of 4-6; hero top padding 64px -> 30px
+   and bottom padding 24px -> 10px, so the hero photograph is clearly visible without scrolling. Mobile unchanged. */
+@media (min-width: 900px) {
+  .wrap:has(> figure.art-hero) > header.hero { padding-top: 30px; padding-bottom: 10px; }
+  .wrap:has(> figure.art-hero) > header.hero h1 {
+    font-size: clamp(2.2rem, 3.1vw, 2.55rem);
+    width: min(1060px, calc(100vw - 64px));
+    max-width: none;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    text-wrap: balance;
+  }
+  .wrap:has(> figure.art-hero) > figure.art-hero { margin-top: 10px; }
+  /* Hub pages (/articles/ index and the topic hubs): same hero padding trim and a slightly smaller desktop title,
+     so the first section below the hero starts above the fold on a 1280x720 laptop. */
+  .wrap > header.hero:has(> .hub-crumb):not(:has(+ figure.art-hero)) { padding-top: 34px; padding-bottom: 14px; }
+  .wrap > header.hero:has(> .hub-crumb):not(:has(+ figure.art-hero)) h1 { font-size: clamp(2.2rem, 3.4vw, 2.7rem); text-wrap: balance; }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://dreamingages.com/articles/life-aboard-a-1700s-pirate-ship/#article", "headline": "What It Was Really Like to Join a 1700s Pirate Ship", "description": "Forget buried treasure and walking the plank. Step aboard a 1716 Caribbean pirate sloop to discover written articles, elected captains, quartermaster checks, disability pay and quiet night watches.", "image": ["https://dreamingages.com/articles/life-aboard-a-1700s-pirate-ship/img/fig-03.jpg", "https://dreamingages.com/articles/life-aboard-a-1700s-pirate-ship/img/fig-01.jpg", "https://dreamingages.com/articles/life-aboard-a-1700s-pirate-ship/img/fig-04.jpg", "https://dreamingages.com/articles/life-aboard-a-1700s-pirate-ship/img/fig-03.jpg", "https://dreamingages.com/articles/life-aboard-a-1700s-pirate-ship/img/fig-02.jpg", "https://dreamingages.com/articles/life-aboard-a-1700s-pirate-ship/img/fig-05.jpg"], "datePublished": "2026-12-25", "dateModified": "2026-12-25", "inLanguage": "en", "author": {"@type": "Organization", "name": "Dreaming Ages", "url": "https://dreamingages.com/"}, "publisher": {"@type": "Organization", "name": "Dreaming Ages", "url": "https://dreamingages.com/", "logo": {"@type": "ImageObject", "url": "https://dreamingages.com/img/logo_dusk_circle_256.webp"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://dreamingages.com/articles/life-aboard-a-1700s-pirate-ship/"}, "about": "Fall Asleep to Quiet Nights Aboard a 1700s Pirate Ship"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Did 1700s pirates really have a written code?", "acceptedAnswer": {"@type": "Answer", "text": "There was no single universal 'Pirate Code', but individual crews drafted and signed written ship's articles before a cruise, spelling out plunder shares, discipline and injury payouts."}}, {"@type": "Question", "name": "How was a pirate captain's power limited?", "acceptedAnswer": {"@type": "Answer", "text": "Crews elected their captain by vote and could depose him at any time. Outside battle or chase, an elected quartermaster oversaw daily life, food rations, disputes and prize division."}}, {"@type": "Question", "name": "Did pirates actually offer disability pay?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Surviving pirate articles promised fixed compensation from the common plunder — often hundreds of Spanish pieces of eight — for losing an arm, leg or eye during a cruise."}}, {"@type": "Question", "name": "What kind of ship did most Caribbean pirates use?", "acceptedAnswer": {"@type": "Answer", "text": "Usually fast, shallow-draft single-masted sloops built in Bermuda or Jamaica, which could outsail heavy merchantmen and escape Royal Navy warships over shallow sandbars."}}, {"@type": "Question", "name": "Did pirates really bury treasure or make captives walk the plank?", "acceptedAnswer": {"@type": "Answer", "text": "Almost never. Plunder was mostly trade goods spent or sold quickly, and 'walking the plank' is virtually absent from Golden Age of Piracy records."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dreamingages.com/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://dreamingages.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "1700s Pirate Ship", "item": "https://dreamingages.com/articles/life-aboard-a-1700s-pirate-ship/"}]}]}</script>
 </head>

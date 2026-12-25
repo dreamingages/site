@@ -55,6 +55,27 @@ CSS = """<style id="da-articles-css">
 :root:root[data-theme="day"] body .art-cta .art-cta-links a:hover,:root:root[data-theme="day"] body .art-cta .art-cta-links a:focus-visible{color:#1b2342;text-decoration-color:#7a5200}
 :root:root[data-theme="day"] body .art-cta .art-cta-links .art-cta-sep{color:#7a5200}
 @media (max-width:640px){.art-card{grid-template-columns:1fr}.art-rel{grid-template-columns:1fr}}
+
+/* 25 Dec 2026 (Ian): above-the-fold on 14" laptops (1366x768 / 1280x720).
+   Article pages: the desktop title steps down from 3.1rem (55.8px) to about 2.35-2.55rem and the title column
+   widens from 720px to up to 1060px, so long titles sit on 2-3 lines instead of 4-6; hero top padding 64px -> 30px
+   and bottom padding 24px -> 10px, so the hero photograph is clearly visible without scrolling. Mobile unchanged. */
+@media (min-width: 900px) {
+  .wrap:has(> figure.art-hero) > header.hero { padding-top: 30px; padding-bottom: 10px; }
+  .wrap:has(> figure.art-hero) > header.hero h1 {
+    font-size: clamp(2.2rem, 3.1vw, 2.55rem);
+    width: min(1060px, calc(100vw - 64px));
+    max-width: none;
+    margin-left: 50%;
+    transform: translateX(-50%);
+    text-wrap: balance;
+  }
+  .wrap:has(> figure.art-hero) > figure.art-hero { margin-top: 10px; }
+  /* Hub pages (/articles/ index and the topic hubs): same hero padding trim and a slightly smaller desktop title,
+     so the first section below the hero starts above the fold on a 1280x720 laptop. */
+  .wrap > header.hero:has(> .hub-crumb):not(:has(+ figure.art-hero)) { padding-top: 34px; padding-bottom: 14px; }
+  .wrap > header.hero:has(> .hub-crumb):not(:has(+ figure.art-hero)) h1 { font-size: clamp(2.2rem, 3.4vw, 2.7rem); text-wrap: balance; }
+}
 </style>"""
 
 def ld(obj):
