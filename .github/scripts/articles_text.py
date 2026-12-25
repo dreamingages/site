@@ -571,3 +571,6 @@ ARTICLES = ARTICLES + BATCH3
 
 from articles_batch4 import BATCH4
 ARTICLES = ARTICLES + BATCH4
+
+from articles_batch5 import BATCH5
+ARTICLES = ARTICLES + BATCH5
