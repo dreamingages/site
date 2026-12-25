@@ -724,7 +724,12 @@ def ensure_compilations_shelf(hub_html, data=None):
         elif "</head>" in html:
             html = html.replace("</head>", COMPILATIONS_CSS + "</head>", 1)
         block = "\n" + shelf + "\n"
-        if "<!--THEMES:END-->" in html:
+        # 25 Dec 2026: the sitemap workflow (build_hubs.py + build_intent_hubs.py) lifts the HUBS and THEMES navs out and
+        # re-inserts them just above the catalog, which left the shelf above those navs on the live hub. Anchor the shelf
+        # before the era/region nav so hub rebuilds and the sitemap workflow agree and the shelf never jumps.
+        if "<!--HUBS:START-->" in html:
+            html = html.replace("<!--HUBS:START-->", block.lstrip("\n") + "<!--HUBS:START-->", 1)
+        elif "<!--THEMES:END-->" in html:
             html = html.replace("<!--THEMES:END-->", "<!--THEMES:END-->" + block, 1)
         elif '<div class="da-catalog">' in html:
             html = html.replace('<div class="da-catalog">', block + '<div class="da-catalog">', 1)

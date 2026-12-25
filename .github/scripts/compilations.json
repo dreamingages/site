@@ -4,6 +4,29 @@
   "intro": "Long overnight listens that join three of our stories back to back, with a quiet fireplace between them. Each story also has its own episode page.",
   "compilations": [
     {
+      "id": "quiet-night-journeys",
+      "title": "8 Hours of Quiet Night Journeys for Sleep",
+      "youtube_id": "SYDzQvZFC4g",
+      "duration": "8 hours 23 min",
+      "published": "25 Dec 2026",
+      "image": "/img/compilations/quiet-night-journeys.webp",
+      "image_alt": "",
+      "episodes": [
+        {
+          "slug": "victorian-signal-box-1895",
+          "label": "The Victorian Railway Signal Box, Winter 1895"
+        },
+        {
+          "slug": "orient-express-winter",
+          "label": "The Orient Express, Winter 1927"
+        },
+        {
+          "slug": "join-a-pirate-company",
+          "label": "Quiet Nights Aboard a 1700s Pirate Ship"
+        }
+      ]
+    },
+    {
       "id": "cozy-winter-history",
       "title": "8 Hours of Cozy Winter History for Sleep",
       "youtube_id": "Up0H2siGWzk",
