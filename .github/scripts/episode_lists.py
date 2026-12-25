@@ -499,6 +499,7 @@ def rebuild_episodes_hub(hub_html, site_root, episodes=None):
         raise ValueError("episodes hub has no grid or EPISODES markers")
     new = ensure_head_css(new, catalog_css())
     new = ensure_filter_js(new)
+    new = ensure_compilations_shelf(new)   # 25 Dec 2026: All-Night Compilations shelf
     return new
 
 
@@ -627,3 +628,108 @@ if __name__ == "__main__":
     site = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("SITE_REPO") or "."
     eps = collect_episodes(site)
     print("episodes", len(eps), "first", [e["slug"] for e in eps[:8]])
+
+
+# ---------------- All-Night Compilations shelf on /episodes/ (Ian, 25 Dec 2026) ----------------
+# Compilations never get their own episode page, Companion PDF or article; they live only in this
+# shelf, which links to YouTube and to each included standalone episode page. The list is
+# compilations.json beside this file. The shelf sits OUTSIDE the <!--EPISODES--> markers and is
+# re-rendered on every hub rebuild, so new episode launches and the hourly hub rebuild keep it.
+COMPILATIONS_START = "<!--COMPILATIONS:START-->"
+COMPILATIONS_END = "<!--COMPILATIONS:END-->"
+COMPILATIONS_RX = re.compile(r"\s*" + re.escape(COMPILATIONS_START) + r".*?" + re.escape(COMPILATIONS_END) + r"\n*", re.S)
+COMPILATIONS_CSS_ID = "da-allnight-css"
+COMPILATIONS_CSS = (
+    '<style id="da-allnight-css">'
+    ".da-allnight{margin:26px auto 6px;max-width:760px}"
+    ".da-allnight h2{margin:0 0 .2em;text-align:center;font-size:1.45rem}"
+    ".da-allnight .da-an-intro{margin:0 auto 14px;max-width:600px;text-align:center;font-size:.95rem;line-height:1.6;color:#b9bdd6}"
+    ".da-an-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}"
+    ".da-an-card{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:rgba(15,20,40,.62);border:1px solid rgba(169,179,214,.18)}"
+    ".da-an-pic{display:block;line-height:0}"
+    ".da-an-pic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0b1022}"
+    ".da-an-body{display:flex;flex-direction:column;flex:1 1 auto;padding:14px 16px 16px}"
+    ".da-an-meta{margin:0 0 4px;font-size:.82rem;letter-spacing:.04em;color:#d9c98f}"
+    ".da-an-card h3{margin:0 0 10px;font-weight:normal;font-size:1.15rem;line-height:1.35}"
+    ".da-an-card h3 a{color:#f4eedc;text-decoration:none}.da-an-card h3 a:hover,.da-an-card h3 a:focus{text-decoration:underline}"
+    ".da-an-watch{margin:0 0 12px}.da-an-watch .btn{margin:0;padding:9px 16px;font-size:.95rem}"
+    ".da-an-inc{margin:auto 0 4px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#a9b3d6}"
+    ".da-an-list{list-style:none;margin:0;padding:0}"
+    ".da-an-list li{padding:5px 0;border-top:1px solid rgba(169,179,214,.14);font-size:.94rem;line-height:1.45}"
+    ".da-an-list a{color:#f0e3b4}"
+    ':root:root[data-theme="day"] body .da-an-card{background:var(--dd-card,rgba(235,222,190,.52));border-color:rgba(122,82,0,.26)}'
+    ':root:root[data-theme="day"] body .da-allnight .da-an-intro,:root:root[data-theme="day"] body .da-an-inc{color:var(--dd-ink2,#39426a)}'
+    ':root:root[data-theme="day"] body .da-an-meta{color:var(--dd-gold,#7a5200)}'
+    ':root:root[data-theme="day"] body .da-an-card h3 a{color:var(--dd-ink,#1b2342)}'
+    ':root:root[data-theme="day"] body .da-an-list li{border-top-color:rgba(27,35,66,.16)}'
+    ':root:root[data-theme="day"] body .da-an-list a{color:var(--dd-gold,#7a5200)}'
+    "@media (max-width:620px){.da-an-grid{grid-template-columns:1fr;gap:14px}.da-allnight{margin-top:22px}.da-an-body{padding:12px 14px 14px}}"
+    "</style>"
+)
+
+
+def load_compilations(path=None):
+    p = Path(path) if path else HERE / "compilations.json"
+    if not p.is_file():
+        return None
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def compilations_shelf_html(data):
+    e = lambda s: _html.escape(str(s), quote=True)
+    cards = []
+    for c in data.get("compilations", []):
+        yt = f"https://www.youtube.com/watch?v={e(c['youtube_id'])}"
+        title = e(c["title"])
+        img = ""
+        if c.get("image"):
+            img = (f'<a class="da-an-pic" href="{yt}" tabindex="-1" aria-hidden="true">'
+                   f'<img src="{e(c["image"])}" alt="" loading="lazy" width="800" height="450"></a>')
+        meta = " · ".join(e(x) for x in (c.get("duration"), c.get("published")) if x)
+        lis = "".join(
+            f'<li><a href="/episodes/{e(ep["slug"])}/">{e(ep["label"])}</a></li>' for ep in c.get("episodes", [])
+        )
+        cards.append(
+            f'<article class="da-an-card" data-compilation="{e(c.get("id") or c["youtube_id"])}">{img}'
+            f'<div class="da-an-body"><p class="da-an-meta">{meta}</p>'
+            f'<h3><a href="{yt}">{title}</a></h3>'
+            f'<p class="da-an-watch"><a class="btn" href="{yt}" aria-label="Watch {title} on YouTube">Watch on YouTube</a></p>'
+            f'<p class="da-an-inc">Stories in this compilation</p><ul class="da-an-list">{lis}</ul>'
+            f"</div></article>"
+        )
+    if not cards:
+        return ""
+    return (
+        f"{COMPILATIONS_START}"
+        f'<section class="da-allnight" id="all-night-compilations" aria-labelledby="da-allnight-h">'
+        f'<h2 id="da-allnight-h">{e(data.get("heading") or "All-Night Compilations")}</h2>'
+        + (f'<p class="da-an-intro">{e(data["intro"])}</p>' if data.get("intro") else "")
+        + f'<div class="da-an-grid">{"".join(cards)}</div></section>'
+        f"{COMPILATIONS_END}"
+    )
+
+
+def ensure_compilations_shelf(hub_html, data=None):
+    """Insert or refresh the All-Night Compilations shelf on the /episodes/ hub (idempotent)."""
+    data = data if data is not None else load_compilations()
+    if data is None:
+        return hub_html
+    shelf = compilations_shelf_html(data)
+    html = hub_html
+    if COMPILATIONS_RX.search(html):
+        html = COMPILATIONS_RX.sub("", html, count=1)
+    if shelf:
+        if f'id="{COMPILATIONS_CSS_ID}"' in html:
+            html = re.sub(rf'<style id="{COMPILATIONS_CSS_ID}">.*?</style>', lambda _: COMPILATIONS_CSS, html, count=1, flags=re.S)
+        elif "</head>" in html:
+            html = html.replace("</head>", COMPILATIONS_CSS + "</head>", 1)
+        block = "\n" + shelf + "\n"
+        if "<!--THEMES:END-->" in html:
+            html = html.replace("<!--THEMES:END-->", "<!--THEMES:END-->" + block, 1)
+        elif '<div class="da-catalog">' in html:
+            html = html.replace('<div class="da-catalog">', block + '<div class="da-catalog">', 1)
+        elif "<!--EPISODES:START-->" in html:
+            html = html.replace("<!--EPISODES:START-->", block + "<!--EPISODES:START-->", 1)
+        else:
+            raise ValueError("episodes hub: no place to insert the compilations shelf")
+    return html

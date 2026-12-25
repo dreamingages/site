@@ -1,0 +1,53 @@
+{
+  "_doc": "All-Night Compilations shelf on /episodes/ (Ian, 25 Dec 2026). Compilations get NO standalone episode page, Companion PDF or Illustrated History Article; they are listed only in this shelf, which links straight to YouTube and to each included standalone episode page. To add a future compilation, append an entry here (newest first) and run the hub rebuild (episode_lists.rebuild_episodes_hub, also run hourly by the site's latest-episode workflow). 'image' must be a clean text-free still (never a YouTube thumbnail with overlaid text). Each copy of episode_lists.py reads the compilations.json beside it: keep ops release/companions/compilations.json and site .github/scripts/compilations.json identical.",
+  "heading": "All-Night Compilations",
+  "intro": "Long overnight listens that join three of our stories back to back, with a quiet fireplace between them. Each story also has its own episode page.",
+  "compilations": [
+    {
+      "id": "cozy-winter-history",
+      "title": "8 Hours of Cozy Winter History for Sleep",
+      "youtube_id": "Up0H2siGWzk",
+      "duration": "8 hours 21 min",
+      "published": "25 Dec 2026",
+      "image": "/img/compilations/cozy-winter-history.webp",
+      "image_alt": "",
+      "episodes": [
+        {
+          "slug": "mont-saint-michel-1228",
+          "label": "Mont-Saint-Michel Abbey, Winter 1228"
+        },
+        {
+          "slug": "great-smog-of-london",
+          "label": "The Great Smog of London, 1952"
+        },
+        {
+          "slug": "the-great-blizzard-of-1888",
+          "label": "The Great Blizzard of 1888"
+        }
+      ]
+    },
+    {
+      "id": "victorian-winter-history",
+      "title": "9 Hours of Victorian Winter History for Sleep",
+      "youtube_id": "JJcxVN_cdRc",
+      "duration": "8 hours 45 min",
+      "published": "11 Dec 2026",
+      "image": "/img/compilations/victorian-winter-history.webp",
+      "image_alt": "",
+      "episodes": [
+        {
+          "slug": "biltmore-christmas-eve-1895",
+          "label": "Christmas Eve 1895 at Biltmore"
+        },
+        {
+          "slug": "tower-of-london",
+          "label": "Tower of London, Winter 1828"
+        },
+        {
+          "slug": "windsor-christmas-1848",
+          "label": "A Royal Christmas 1848 at Windsor Castle"
+        }
+      ]
+    }
+  ]
+}
