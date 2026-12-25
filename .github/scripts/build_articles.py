@@ -76,6 +76,13 @@ CSS = """<style id="da-articles-css">
   .wrap > header.hero:has(> .hub-crumb):not(:has(+ figure.art-hero)) { padding-top: 34px; padding-bottom: 14px; }
   .wrap > header.hero:has(> .hub-crumb):not(:has(+ figure.art-hero)) h1 { font-size: clamp(2.2rem, 3.4vw, 2.7rem); text-wrap: balance; }
 }
+
+/* 25 Dec 2026 (Ian): desktop article body. The article column (prose, "In this article" TOC box, headings and
+   in-body figures) widens from 31em (558px) to 720px so it lines up with the 720px hero photograph; the prose
+   reads at about 75-80 characters per line and the TOC entries sit on single lines. Mobile unchanged. */
+@media (min-width: 900px) {
+  :root:root body article.art-body { max-width: 720px; }
+}
 </style>"""
 
 def ld(obj):
