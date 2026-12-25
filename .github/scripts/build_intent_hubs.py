@@ -25,6 +25,9 @@ APPLE = B.APPLE
 AMAZON = B.AMAZON
 YT = B.YT
 RSS = "https://anchor.fm/s/1182cd9b8/podcast/rss"
+# 25 Dec 2026 (Ian approved checking sameAs): the full profile list, same as the homepage Organization sameAs,
+# plus Pinterest, TuneIn (canonical live listing) and Buy Me a Coffee. Reddit is not included (not confirmed).
+SAMEAS_FULL = ["https://www.youtube.com/@DreamingAgesHistory", "https://www.youtube.com/channel/UCRoBQ_AuqMw7tudZanhbpEQ", "https://music.youtube.com/playlist?list=PLDM7cZSRUIeE", "https://open.spotify.com/show/1yXCmMATNP3JGeYehVtYCt", "https://podcasts.apple.com/us/podcast/dreaming-ages-history-sleep-stories-from-the-past/id6819722484", "https://music.amazon.com/podcasts/86d2f63c-44af-456c-adee-a1d5977c7610/dreaming-ages-history", "https://www.listennotes.com/podcasts/dreaming-ages-history-sleep-stories-from--VHDN8n3dYS/", "https://www.iheart.com/podcast/1333-dreaming-ages-history-sle-347582711/", "https://pocketcasts.com/podcast/dreaming-ages-history-sleep-stories-from-the-past/477afa40-a5f4-013f-a6b9-0afff49f3561", "https://castbox.fm/channel/Dreaming-Ages-History%3A-Sleep-Stories-from-the-Past-id7447970", "https://www.podchaser.com/podcasts/dreaming-ages-history-sleep-st-6641836", "https://www.audible.com/podcast/Dreaming-Ages-History-Sleep-Stories-from-the-Past/B0HM4DZ6YM", "https://podcastaddict.com/podcast/dreaming-ages-history-sleep-stories-from-the-past/7453213", "https://www.pinterest.com/dreamingageshistory/", "https://tunein.com/podcasts/History-Podcasts/Dreaming-Ages-History-for-Sleep---Bedtime-Stories-from-the-Past-p4887330/", "https://buymeacoffee.com/dreamingages"]
 E = html.escape
 
 # catalog gaps (24 Dec 2026): place/year for the two newest episodes, not yet in llms_catalog.json
@@ -123,7 +126,7 @@ PAGES = [
    ("How long are the sleep history podcast episodes?", "Episodes run between one and three hours, and newer releases are around three hours, so you can fall asleep without the audio ending early."),
    ("Can I listen with the screen off?", "Yes. On Spotify, Apple Podcasts and other podcast apps the episodes play as audio, so you can put the phone face down or set a sleep timer in your app."),
    ("Is the narration human or AI?", "Narration is AI-generated text-to-speech, chosen for an even, unhurried pace. We disclose this openly on every episode and page."),
-   ("Are there free guides to go with the podcast?", "Yes. Every episode has a free printable Companion Guide PDF with maps, timelines, key people and further reading, available from dreamingages.com/companions/.")],
+   ("Are there free guides to go with the podcast?", "Yes. Every episode has a free printable Companion Guide PDF with maps, timelines, key people and further reading, available from dreamingages.com/sleep/.")],
  },
  {
   "slug": "relaxing-history-documentaries", "kind": "documentaries", "nav": "Relaxing history documentaries",
@@ -149,7 +152,7 @@ PAGES = [
    ("Are these real documentary films with actors or archive footage?", "No. They are narrated history films with slow, photographic-style images that are AI-generated artistic impressions, not archive footage. The history itself is researched from published sources, listed on each episode page."),
    ("Can I listen to them like a podcast?", "Yes. Every episode is also on Spotify, Apple Podcasts and Amazon Music, so you can listen with the screen off."),
    ("Are there ads in the middle?", "No. Dreaming Ages episodes are built without mid-video ad breaks, loud music stings or sudden sound effects."),
-   ("Is there a printable guide for each documentary?", "Yes. Every episode has a free printable Companion Guide PDF with maps, timelines, key people and further reading, at dreamingages.com/companions/.")],
+   ("Is there a printable guide for each documentary?", "Yes. Every episode has a free printable Companion Guide PDF with maps, timelines, key people and further reading, at dreamingages.com/sleep/.")],
  },
  {
   "slug": "cozy-winter-history-stories", "kind": "winter", "nav": "Cozy winter history stories",
@@ -176,7 +179,7 @@ PAGES = [
    ("Are there Christmas history stories for sleep?", "Yes. There are Christmas Eve episodes set in Hampton Court's kitchens (1540), Victorian London (1843), Windsor Castle (1848), Biltmore (1895), an Edwardian bookshop (1906) and a German toy-makers' village (1886), plus the Twelve Nights of Yule in 890."),
    ("How long are the winter episodes?", "Most of the winter episodes run between about two hours 45 minutes and three hours 15 minutes, so you can fall asleep without the audio ending early."),
    ("Are there ads, and is the narration AI?", "No. Dreaming Ages episodes are built without mid-video ad breaks, loud music stings or sudden sound effects. Narration is AI-generated text-to-speech, chosen for an even, unhurried pace, and the images are AI-generated artistic impressions. This is disclosed openly on every video and page."),
-   ("Can I get printable guides for the winter episodes?", "Yes. Every episode has a free printable Companion Guide PDF with maps, timelines, key people and further reading. Enter your email at dreamingages.com/companions/ and the library link is sent to you.")],
+   ("Can I get printable guides for the winter episodes?", "Yes. Every episode has a free printable Companion Guide PDF with maps, timelines, key people and further reading. Enter your email at dreamingages.com/sleep/ and the library link is sent to you.")],
  },
 ]
 INTENT_SLUGS = [p["slug"] for p in PAGES]
@@ -201,7 +204,7 @@ def signup_section():
     return ('<section aria-labelledby="guides-h">\n<div class="cta">\n<h3 id="guides-h">Free printable Companion Guides</h3>'
             '<p>Each winter episode has a free printable Companion Guide PDF with maps, timelines, key people and further reading, '
             'to keep by the lamp or read in the morning.</p>\n<div class="jump">'
-            '<a class="btn" href="/companions/?ref=cozy-winter-history-stories#signup">Get the free Companion Guides by email</a>'
+            '<a class="btn" href="/sleep/?ref=cozy-winter-history-stories#signup">Get the free Companion Guides by email</a>'
             '</div>\n</div>\n</section>\n\n')
 
 SUPPORT = ('<aside class="da-support compact" aria-labelledby="h-support">\n<h2 id="h-support">Keep the lamp lit</h2>\n'
@@ -241,7 +244,7 @@ def build_page(page, members, tpl, total):
     ]
     if page["kind"] == "podcasts":
         graph.insert(1, {"@type": "PodcastSeries", "@id": SITE + "/#podcast", "name": "Dreaming Ages History", "url": SITE + "/",
-                         "webFeed": RSS, "sameAs": [YT, SPOTIFY, APPLE, AMAZON]})
+                         "webFeed": RSS, "sameAs": list(SAMEAS_FULL)})
         graph[0]["about"] = {"@id": SITE + "/#podcast"}
     top = head_top
     top = re.sub(r"<title>.*?</title>", f"<title>{E(title)}</title>", top, count=1, flags=re.S)
@@ -281,10 +284,10 @@ def build_page(page, members, tpl, total):
     body += ['<section aria-labelledby="episodes-h">',
              f'<div class="sec-title"><h2 id="episodes-h">{E(page["list_h"])}</h2><p>{E(fmt(page["list_sub"]))}</p></div>',
              '<ol class="hub-list ih-list">' + "\n".join(card(x) for x in members) + '</ol>',
-             f'<div class="note">{plural(n)} in this collection, {page["order_note"]}. <a href="/episodes/">See all {total} live episodes</a> or <a href="/companions/">download the free printable Companion Guides</a>.</div>',
+             f'<div class="note">{plural(n)} in this collection, {page["order_note"]}. <a href="/episodes/">See all {total} live episodes</a> or <a href="/sleep/">download the free printable Companion Guides</a>.</div>',
              '<div class="hub-cta"><div class="jump">',
              f'<a class="btn" href="{SUB}" target="_blank" rel="noopener">Subscribe on YouTube</a>',
-             '<a class="btn ghost" href="/companions/">Free Companion Guides</a>',
+             '<a class="btn ghost" href="/sleep/">Free Companion Guides</a>',
              '</div>',
              '<p class="also-on">Also on <a href="' + SPOTIFY + '" target="_blank" rel="noopener noreferrer">Spotify</a> · <a href="' + APPLE + '" target="_blank" rel="noopener noreferrer">Apple Podcasts</a> · <a href="' + AMAZON + '" target="_blank" rel="noopener noreferrer">Amazon Music</a></p></div>',
              '</section>', '']

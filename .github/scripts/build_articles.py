@@ -2,7 +2,7 @@
 """Build the /articles/ hub and the illustrated history articles on dreamingages.com (24 Dec 2026, Google organic SEO, phase 3).
 Deterministic and idempotent: same inputs -> same bytes. Look, head assets, top nav and footer are copied from the live
 /history-for-sleep/ page through build_hubs.template_parts(), so the articles always match the rest of the site.
-/guides/ (the redirect to /companions/) is never touched.
+/guides/ (the redirect to /sleep/) is never touched.
 Run from the site root: python3 .github/scripts/build_articles.py"""
 import html, json, re, sys
 from pathlib import Path
@@ -149,7 +149,7 @@ def article_page(a):
          '<div class="jump art-cta">', f'<a class="btn" href="/episodes/{a["ep"]}/">Listen to the episode</a>',
          '<div class="art-cta-links">' + f'<a href="https://www.youtube.com/watch?v={a["vid"]}" target="_blank" rel="noopener">Watch on YouTube</a>'
          + '<span class="art-cta-sep" aria-hidden="true">&middot;</span>'
-         + f'<a href="/companions/?ref={a["ref"]}#signup">Free Companion Guide</a>' + '</div>', '</div>', '</header>', '',
+         + f'<a href="/sleep/?ref={a["ref"]}#signup">Free Companion Guide</a>' + '</div>', '</div>', '</header>', '',
          f'<figure class="art-hero"><a href="/episodes/{a["ep"]}/"><img src="{hero or img}" alt="{E(hero_alt)}" width="{1600 if hero else 1280}" height="{900 if hero else 720}"></a></figure>', '',
          '<article class="prose art-body">', f'<p class="art-lead">{a["lead"]}</p>',
          '<nav class="art-toc" aria-label="In this article"><strong>In this article</strong><ol>' + "".join(f'<li><a href="#{anchor(i)}">{E(h)}</a></li>' for i, (h, _) in enumerate(a["sections"])) + '<li><a href="#faq-h">Common questions</a></li></ol></nav>']
@@ -169,7 +169,7 @@ def article_page(a):
           f'<a class="btn ghost" href="/reading/{a["ep"]}/">Reading list</a>', '</div>', '</div>', '</section>', '',
           '<section aria-labelledby="guides-h">', '<div class="cta">', '<h3 id="guides-h">Free printable Companion Guide</h3>',
           '<p>Every episode has a free printable Companion Guide PDF with maps, timelines, key people and further reading, to keep by the lamp or read in the morning.</p>',
-          f'<div class="jump"><a class="btn" href="/companions/?ref={a["ref"]}#signup">Get the free Companion Guides by email</a></div>',
+          f'<div class="jump"><a class="btn" href="/sleep/?ref={a["ref"]}#signup">Get the free Companion Guides by email</a></div>',
           '</div>', '</section>', '',
           '<section aria-labelledby="faq-h">', '<div class="sec-title"><h2 id="faq-h">Common questions</h2></div>',
           '<div class="help-grid">' + "".join(f'<div class="hcard"><h3>{E(q)}</h3><p>{E(ans)}</p></div>' for q, ans in a["faq"]) + '</div>', '</section>', '']
@@ -208,7 +208,7 @@ def hub_page():
          '<ul class="art-list">' + "\n".join(cards) + '</ul>', '</section>', '',
          '<section aria-labelledby="guides-h">', '<div class="cta">', '<h3 id="guides-h">Free printable Companion Guides</h3>',
          '<p>Every episode has a free printable Companion Guide PDF with maps, timelines, key people and further reading.</p>',
-         '<div class="jump"><a class="btn" href="/companions/?ref=articles#signup">Get the free Companion Guides by email</a></div>', '</div>', '</section>', '',
+         '<div class="jump"><a class="btn" href="/sleep/?ref=articles#signup">Get the free Companion Guides by email</a></div>', '</div>', '</section>', '',
          '<section aria-labelledby="more-h">', '<div class="sec-title"><h2 id="more-h">More ways to browse</h2></div>',
          '<div class="note"><a href="/history-for-sleep/">History for sleep</a> · <a href="/bedtime-history-stories/">Bedtime history stories</a> · <a href="/ancient-history-for-sleep/">Ancient &amp; classical</a> · <a href="/medieval-history-for-sleep/">Medieval &amp; early modern</a> · <a href="/cozy-winter-history-stories/">Cozy winter history stories</a> · <a href="/relaxing-history-documentaries/">Relaxing history documentaries</a> · <a href="/history-podcasts-for-sleep/">History podcasts for sleep</a> · <a href="/episodes/">All episodes</a> · <a href="/reading/">Reading lists</a></div>',
          '</section>', '', SUPPORT, '']

@@ -172,7 +172,7 @@ class CompanionsList(unittest.TestCase):
         self.assertNotIn('data-pdf', html)   # 13 Dec 2026: gated PDF URLs are not in the page source
         self.assertNotIn('/companions/vikings.pdf', html)
         self.assertEqual(html.count("ref=comp-vikings"), 1)
-        self.assertIn('href="/companions/?ref=comp-vikings#signup">Get it free by email</a>', html)
+        self.assertIn('href="/sleep/?ref=comp-vikings#signup">Get it free by email</a>', html)
         self.assertIn("Get it free by email", html)
         self.assertIn("The Vikings", html)
         self.assertIn("December 2026", html)

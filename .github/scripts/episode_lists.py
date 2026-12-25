@@ -546,7 +546,7 @@ def companion_li(c, month, samples, place="", *, open_download=False, pinned=Fal
         )
     return (
         f'<li class="era-item{pin}" data-search="{search}"><span class="comp-main">{title}</span>'
-        f'<a class="getit" href="/companions/?ref=comp-{slug}#signup">Get it free by email</a></li>'
+        f'<a class="getit" href="/sleep/?ref=comp-{slug}#signup">Get it free by email</a></li>'
     )
 
 
@@ -598,30 +598,34 @@ def companions_sections_html(companions, by_slug, eras, samples, featured=False)
 
 def apply_nav(html, is_home=False):
     """Merge footer 'Free companions' + 'Companion samples' into one Companion Guides link.
-    On the homepage top nav, drop 'Free companion' and point Companion Guides at /companions/."""
+    On the homepage top nav, drop 'Free companion' and point Companion Guides at /sleep/ (25 Dec 2026: canonical library page)."""
     html = re.sub(
         r'<a href="/sleep/"[^>]*>Free companions</a>\s*<a href="/companions/"[^>]*>Companion samples</a>',
-        '<a href="/companions/">Companion Guides</a>',
+        '<a href="/sleep/">Companion Guides</a>',
         html,
     )
     html = re.sub(r'(<a href="/companions/"[^>]*>)Companion samples(</a>)', r'\1Companion Guides\2', html)
     html = re.sub(r'(<a href="/companions/"[^>]*>)Companions(</a>)', r'\1Companion Guides\2', html)
     html = re.sub(r'(<a href="/companions/"[^>]*>)Episode Guides(</a>)', r'\1Companion Guides\2', html)
+    for _lbl in ("Companion samples", "Companions", "Episode Guides"):
+        html = re.sub(r'(<a href="/sleep/"[^>]*>)' + _lbl + r'(</a>)', r'\1Companion Guides\2', html)
     html = re.sub(r'<a href="/sleep/"[^>]*>Free companions</a>', '', html)
+    # 25 Dec 2026: /sleep/ is the canonical Companion Guide library page; old exact-page /companions/ links (never PDFs or dl-* paths) move there
+    html = re.sub(r'href="/companions/(\?[^"]*)?"', lambda m: 'href="/sleep/' + (m.group(1) or "") + '"', html)
     if is_home:
         html = re.sub(
             r'<a href="/sleep/\?ref=home-nav">Free companion</a>\s*'
             r'(<a href="/sleep-quiz/\?ref=home-nav">Sleep quiz</a>)\s*'
-            r'<a href="/companions/">Companion Guides</a>',
-            r'\1<a href="/companions/?ref=home-nav">Companion Guides</a>',
+            r'<a href="/sleep/">Companion Guides</a>',
+            r'\1<a href="/sleep/?ref=home-nav">Companion Guides</a>',
             html,
         )
-        html = html.replace('href="/sleep/?ref=home"', 'href="/companions/?ref=home#signup"')
+        html = html.replace('href="/sleep/?ref=home"', 'href="/sleep/?ref=home#signup"')
     return html
 
 
 def signup_href(ref):
-    return f"/companions/?ref={ref}#signup"
+    return f"/sleep/?ref={ref}#signup"
 
 
 if __name__ == "__main__":

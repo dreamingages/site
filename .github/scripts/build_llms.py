@@ -80,11 +80,11 @@ def build_short(eps):
          f"- {SITE}/sleep/ — free Companion Guide library",
          f"- {SITE}/episodes/ — all {len(eps)} public episode pages, with summaries, chapters, sources and transcripts",
          ] + hub_lines(eps, short=True) + intent_lines(eps, short=True) + article_lines(short=True) + [
-         f"- {SITE}/companions/ — free printable Companion Guide PDFs",
          f"- {SITE}/guides/ — Companion Guides",
          f"- {SITE}/reading/ — companion reading lists for every episode",
          f"- {SITE}/our-approach/ — how episodes are researched, written and narrated (including how AI is used)",
-         f"- {SITE}/sleep-guide/ — practical evening wind-down guide", "",
+         f"- {SITE}/sleep-guide/ — practical evening wind-down guide",
+         f"- {SITE}/sleep-quiz/ — 2-minute sleep quiz: eight quick taps to find your sleep style, with three calm steps to try and a story for tonight", "",
          "Where to listen:", f"- YouTube: {YT}", f"- Spotify (show): {SPOTIFY}", f"- Apple Podcasts (show): {APPLE}", f"- Amazon Music (show): {AMAZON}", "",
          f"All {len(eps)} live public episodes (as of {asof(eps)}):"]
     L += [f"- {x['title']}: {x['url']}" for x in eps]
@@ -106,6 +106,12 @@ def build_full(cat, eras, eps):
          "- Honest about AI: the narrator is an AI voice (Kokoro, an open-source text-to-speech model, softened for sleep); the images are AI-generated artistic impressions, not historical records; AI tools help research and draft; a person chooses each topic, approves every script and listens to every episode in full before it goes public.", "",
          "## Where to listen", "",
          f"- Website: {SITE}/episodes/", f"- YouTube: {YT}", f"- Spotify (show link): {SPOTIFY}", f"- Apple Podcasts (show link): {APPLE}", f"- Amazon Music (show link): {AMAZON}",
+         "",
+         "## More pages", "",
+         f"- [Companion Guide library]({SITE}/sleep/) — free printable Companion Guide PDFs for every episode, with maps, timelines and the people and places behind each story (sent by email after a free signup)",
+         f"- [Sleep quiz]({SITE}/sleep-quiz/) — 2-minute sleep quiz: eight quick taps to find your sleep style, with three calm steps to try and a story for tonight",
+         f"- [Sleep guide]({SITE}/sleep-guide/) — practical evening wind-down guide",
+         f"- [Reading lists]({SITE}/reading/) — companion reading lists for every episode",
          "",
          "## Good first episodes", ""]
     for s in cat.get("starters", []):

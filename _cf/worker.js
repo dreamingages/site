@@ -1,5 +1,5 @@
 // Dreaming Ages site on Cloudflare (moved from GitHub Pages 5-6 Dec 2026).
-// Static files are served straight from Workers static assets. This Worker runs first for /companions/* (PDF download counts) and /sleep* plus /guides* (redirect to /companions/, query string kept)
+// Static files are served straight from Workers static assets. This Worker runs first for /companions/* (PDF download counts) and /companions (exact page) plus /guides* (301 to /sleep/, query string kept)
 // (wrangler.jsonc run_worker_first), to count real PDF downloads, and once a day (cron 03:00 UTC = 9 AM Bishkek)
 // to email one download summary. Counts live in a SQLite Durable Object (no KV writes).
 import { DurableObject } from "cloudflare:workers";
@@ -43,15 +43,17 @@ async function sha(s) {
 export default {
   async fetch(req, env, ctx) {
     const url0 = new URL(req.url);
-    if (url0.pathname === "/sleep" || url0.pathname === "/sleep/" || url0.pathname === "/sleep/index.html") {
-      return Response.redirect("https://dreamingages.com/companions/" + url0.search + "#signup", 301);
+    // 25 Dec 2026 (Ian approved /sleep/ in the sitemap): /sleep/ is the canonical Companion Guide library page (served as a file).
+    // The old library address /companions/ (exact page only, never /companions/dl-* or library pages) 301s to /sleep/, query string kept.
+    if (url0.pathname === "/companions" || url0.pathname === "/companions/" || url0.pathname === "/companions/index.html") {
+      return Response.redirect("https://dreamingages.com/sleep/" + url0.search, 301);
     }
     if (url0.pathname === "/guides" || url0.pathname === "/guides/" || url0.pathname === "/guides/index.html") {
-      return Response.redirect("https://dreamingages.com/companions/" + url0.search, 301);
+      return Response.redirect("https://dreamingages.com/sleep/" + url0.search, 301);
     }
     const old = OLD_PDF_RE.exec(url0.pathname);
     // 24 Dec 2026 (Google organic SEO): the retired PDF address also says noindex, so search engines drop it.
-    if (old) return new Response(null, { status: 301, headers: { "Location": "https://dreamingages.com/companions/?ref=pdf-" + old[1] + "#signup", "X-Robots-Tag": "noindex, nofollow" } });
+    if (old) return new Response(null, { status: 301, headers: { "Location": "https://dreamingages.com/sleep/?ref=pdf-" + old[1] + "#signup", "X-Robots-Tag": "noindex, nofollow" } });
     const rem = REMOVED_PATH_RE.exec(url0.pathname);
     if (rem && REMOVED_EPISODE_SLUGS.has(rem[1])) return Response.redirect("https://dreamingages.com/episodes/", 301);
     let res = await env.ASSETS.fetch(req);

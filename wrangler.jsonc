@@ -17,7 +17,7 @@
     "not_found_handling": "404-page",
     // Only PDF companions go through the Worker (download counting); every other file is served directly.
     "run_worker_first": [
-      "/companions/*", "/sleep", "/sleep/", "/guides", "/guides/",
+      "/companions", "/companions/*", "/sleep", "/sleep/", "/guides", "/guides/",
       "/episodes/ancient-troy*", "/reading/ancient-troy*", "/episodes/day-of-the-dead*", "/reading/day-of-the-dead*", "/episodes/dracula*", "/reading/dracula*", "/episodes/egypt*", "/reading/egypt*", "/episodes/feudal-japan*", "/reading/feudal-japan*", "/episodes/machu-picchu*", "/reading/machu-picchu*", "/episodes/pilgrims-on-the-camino*", "/reading/pilgrims-on-the-camino*", "/episodes/pompeii*", "/reading/pompeii*", "/episodes/the-house-of-wisdom-in-baghdad*", "/reading/the-house-of-wisdom-in-baghdad*", "/episodes/the-ottoman-sultans-palace*", "/reading/the-ottoman-sultans-palace*", "/episodes/vikings*", "/reading/vikings*"
     ]
   },
