@@ -9,9 +9,9 @@ Start here:
 - https://dreamingages.com/history-for-sleep/ — history for sleep: what Dreaming Ages is, starter episodes across eras, FAQ
 - https://dreamingages.com/bedtime-history-stories/ — bedtime history stories for adults (3-hour sleep stories), starter picks, FAQ
 - https://dreamingages.com/sleep/ — free Companion Guide library
-- https://dreamingages.com/episodes/ — all 37 public episode pages, with summaries, chapters, sources and transcripts
+- https://dreamingages.com/episodes/ — all 38 public episode pages, with summaries, chapters, sources and transcripts
 - https://dreamingages.com/ancient-history-for-sleep/ — ancient & classical history for sleep: Ice Age, Mesopotamia, Greece, the Silk Road, Rome (6 episodes)
-- https://dreamingages.com/medieval-history-for-sleep/ — medieval, Tudor and early-modern history for sleep (16 episodes)
+- https://dreamingages.com/medieval-history-for-sleep/ — medieval, Tudor and early-modern history for sleep (17 episodes)
 - https://dreamingages.com/victorian-history-for-sleep/ — Victorian and 19th-century history for sleep, plus the later Edwardian and 20th-century episodes (16 episodes)
 - https://dreamingages.com/world-history-for-sleep/ — world history for sleep: episodes set outside Europe (Asia, the Near East, the Americas, the prehistoric world) (8 episodes)
 - https://dreamingages.com/history-podcasts-for-sleep/ — history podcasts for sleep: calm starter episodes of the Dreaming Ages sleep history podcast (Spotify, Apple Podcasts, YouTube) (10 episodes)
@@ -67,7 +67,8 @@ Where to listen:
 - Apple Podcasts (show): https://podcasts.apple.com/podcast/id6819722484
 - Amazon Music (show): https://music.amazon.com/podcasts/86d2f63c-44af-456c-adee-a1d5977c7610/dreaming-ages-history
 
-All 37 live public episodes (as of 24 December 2026):
+All 38 live public episodes (as of 25 December 2026):
+- The Polar Night in a Viking Chieftain's Longhouse (Winter AD 900): https://dreamingages.com/episodes/viking-longhouse-950/
 - Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911): https://dreamingages.com/episodes/scott-hut-1911/
 - Christmas Eve in a German Toymakers' Mountain Village (Winter 1886): https://dreamingages.com/episodes/german-christmas-1886/
 - The Great Frost That Froze Versailles (Winter 1709): https://dreamingages.com/episodes/versailles-1709/

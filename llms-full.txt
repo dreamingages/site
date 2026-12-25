@@ -1,6 +1,6 @@
 # Dreaming Ages History — full episode catalog
 
-> Calm, researched history stories for sleep. 37 live episodes as of 24 December 2026. Short index: https://dreamingages.com/llms.txt
+> Calm, researched history stories for sleep. 38 live episodes as of 25 December 2026. Short index: https://dreamingages.com/llms.txt
 
 ## About
 
@@ -42,7 +42,7 @@ How episodes are made (from https://dreamingages.com/our-approach/):
 ## Collections by era & region
 
 - [Ancient History for Sleep](https://dreamingages.com/ancient-history-for-sleep/) — ancient & classical history for sleep: Ice Age, Mesopotamia, Greece, the Silk Road, Rome (6 episodes)
-- [Medieval & Early-Modern History for Sleep](https://dreamingages.com/medieval-history-for-sleep/) — medieval, Tudor and early-modern history for sleep (16 episodes)
+- [Medieval & Early-Modern History for Sleep](https://dreamingages.com/medieval-history-for-sleep/) — medieval, Tudor and early-modern history for sleep (17 episodes)
 - [Victorian & 19th-Century History for Sleep](https://dreamingages.com/victorian-history-for-sleep/) — Victorian and 19th-century history for sleep, plus the later Edwardian and 20th-century episodes (16 episodes)
 - [World History for Sleep](https://dreamingages.com/world-history-for-sleep/) — world history for sleep: episodes set outside Europe (Asia, the Near East, the Americas, the prehistoric world) (8 episodes)
 
@@ -99,7 +99,7 @@ How episodes are made (from https://dreamingages.com/our-approach/):
 - [Night Journeys](#night-journeys) (3)
 - [Rain & Coasts](#rain-coasts) (2)
 - [Night Shifts](#night-shifts) (3)
-- [Other episodes](#other-episodes) (13)
+- [Other episodes](#other-episodes) (14)
 
 ### Winter Hearth
 
@@ -156,6 +156,7 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 - [Christmas Eve in a German Toymakers' Mountain Village (Winter 1886)](https://dreamingages.com/episodes/german-christmas-1886/) — 
 - [Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)](https://dreamingages.com/episodes/scott-hut-1911/) — 
 - [The Great Frost That Froze Versailles (Winter 1709)](https://dreamingages.com/episodes/versailles-1709/) — 
+- [The Polar Night in a Viking Chieftain's Longhouse (Winter AD 900)](https://dreamingages.com/episodes/viking-longhouse-950/) — 
 - [What Ancient Rome Was Like After Dark](https://dreamingages.com/episodes/ancient-rome-at-night/) — Rome · AD 100
 - [Halloween History for Sleep 🌙 Samhain, the Celtic Origins](https://dreamingages.com/episodes/samhain/) — Ireland · AD 800
 - [A Quiet Night in Constantinople 🌙 Calming Byzantine History for Sleep](https://dreamingages.com/episodes/byzantium/) — Constantinople · 1000
@@ -185,6 +186,7 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 - [Fall Asleep on the Canals of Venice, 1600](https://dreamingages.com/episodes/a-night-in-venice/) — Venice · 1400
 - [Medieval Halloween History for Sleep 🌙 Soul Cakes and Bells](https://dreamingages.com/episodes/all-hallows/) — medieval Europe · 1400
 - [Could Medieval Alchemists Really Make Gold?](https://dreamingages.com/episodes/medieval-alchemists/) — medieval Europe · 1400
+- [The Polar Night in a Viking Chieftain's Longhouse (Winter AD 900)](https://dreamingages.com/episodes/viking-longhouse-950/) — 
 
 ### Renaissance and Tudor
 
@@ -278,10 +280,22 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 - [Christmas Eve in a German Toymakers' Mountain Village (Winter 1886)](https://dreamingages.com/episodes/german-christmas-1886/) — 
 - [Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)](https://dreamingages.com/episodes/scott-hut-1911/) — 
 - [The Great Frost That Froze Versailles (Winter 1709)](https://dreamingages.com/episodes/versailles-1709/) — 
+- [The Polar Night in a Viking Chieftain's Longhouse (Winter AD 900)](https://dreamingages.com/episodes/viking-longhouse-950/) — 
 
 ## Full episode reference
 
 Newest first.
+
+### The Polar Night in a Viking Chieftain's Longhouse (Winter AD 900)
+
+- Era: Medieval
+- Region: Other places
+- Length: 3 hr 20 min
+- Published: 2026-12-25
+- Summary: Viking history for sleep: one winter as a guest in the chieftain's longhouse at Borg in the Lofoten islands of Arctic Norway, around AD 900, through the…
+- Episode page: https://dreamingages.com/episodes/viking-longhouse-950/
+- Reading list: https://dreamingages.com/reading/viking-longhouse-950/
+- YouTube: https://www.youtube.com/watch?v=pn8htk6tf5A
 
 ### Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)
 
