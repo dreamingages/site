@@ -10,6 +10,8 @@ ARTICLES = [
  "ep": "two-sleep", "vid": "JYFrg-kbYhc", "ref": "article-two-sleep",
  "ep_name": "The Forgotten Hour Between First and Second Sleep (Winter 1699)",
  "img_alt": "A 1699 English farmhouse bedchamber with a curtained four-poster oak bed, flickering candle and warm hearth fire",
+ "hero": "/articles/why-did-people-have-two-sleeps/img/moonlit-winter-village-1699.jpg",
+ "hero_alt": "A snow-dusted 1699 English village with warm glowing farmhouse windows under a bright winter moon",
  "lead": "If you bolt awake at half past one in the morning today, you probably stare at the ceiling, check your phone and curse your insomnia. Three hundred years ago, in a timber-framed farmhouse in rural England, you would simply have swung your feet onto the floorboards, pulled a woollen shawl over your shoulders, and smiled. For centuries across Europe — and in many pre-industrial societies worldwide — people did not expect to sleep in one unbroken eight-hour block. They spoke casually of a <strong>first sleep</strong> and a <strong>second sleep</strong>, separated by a calm, unhurried hour in the dead of night.",
  "sections": [
   ("A winter night in Myddle, 1699", [
@@ -75,6 +77,8 @@ ARTICLES = [
  "ep": "hampton-court-kitchens", "vid": "kKru6_lNwl8", "ref": "article-hampton-court",
  "ep_name": "Fall Asleep in Hampton Court's Kitchens, 1540",
  "img_alt": "The red-brick gatehouse and tall chimneys of Hampton Court Palace rising into a frosty winter dawn sky in 1540",
+ "hero": "/articles/tudor-kitchen-hampton-court/img/great-kitchen-hearths.jpg",
+ "hero_alt": "The cavernous Tudor Great Kitchen at Hampton Court with arched brick fireplaces glowing along the stone walls",
  "lead": "In December 1540, King Henry VIII kept open house at <strong>Hampton Court Palace</strong>, twelve miles up the Thames from London, and feeding his court looked less like cooking dinner than running a small industrial town. Around <strong>two hundred cooks, clerks, bakers and kitchen boys</strong> worked round the clock in the largest kitchens in Tudor England, burning roughly 1.3 million logs a year to serve two hot meals a day to well over a thousand courtiers, guards and servants — every single mouth fed at the king's expense.",
  "sections": [
   ("How a cardinal's country house became a royal food factory", [
@@ -141,6 +145,8 @@ ARTICLES = [
  "ep": "ancient-rome-at-night", "vid": "i4boXLDp4v0", "ref": "article-ancient-rome",
  "ep_name": "What Ancient Rome Was Like After Dark",
  "img_alt": "Ancient Rome glowing with thousands of flickering oil lamps along the bend of the Tiber River at twilight",
+ "hero": "/articles/what-was-ancient-rome-like-at-night/img/insulae-apartments-night.jpg",
+ "hero_alt": "Multi-storey Roman brick and timber apartment blocks (insulae) with glowing upper windows under a full moon",
  "lead": "If you stood on a hillside overlooking <strong>ancient Rome</strong> around AD 113 — when the emperor Trajan ruled a sprawling metropolis of roughly one million people — you might expect the city to grow peaceful after sunset. Instead, the moment the shop shutters slammed shut, the loudest traffic jam in the ancient world rolled through the gates. Thanks to an old Roman law banning heavy freight carts from the narrow streets by day, night in Rome was a thunderous, lamplit shift of groaning ox-wagons, shouting teamsters, patrolling firemen and bakers pulling fresh loaves from brick ovens before dawn.",
  "sections": [
   ("A night with a name for every hour", [
@@ -209,6 +215,8 @@ BACKFILL = [
  "ep": "mesopotamia", "vid": "dQ1JFN4K7kk", "ref": "article-mesopotamia",
  "ep_name": "Ancient Mesopotamia: Lighting a Clay Lamp at Dusk",
  "img_alt": "A mudbrick ziggurat and river city rising beside the Euphrates under a warm golden dusk sky in ancient Mesopotamia",
+ "hero": "/articles/daily-life-in-ancient-mesopotamia/img/rooftop-night-moonlight.jpg",
+ "hero_alt": "A Mesopotamian family resting on a flat mudbrick rooftop under a full moon overlooking a distant ziggurat",
  "lead": "Nearly four thousand years ago, on a flat mudbrick roof in the city of Ur, a family unrolls its reed mats as the sun drops into the western desert haze. Down in the lane, a donkey shifts in its stall; on the clay hearth, a pot of garlicky lamb broth cools beside a jar of thick barley beer with two reed straws poking from the rim. For the people of <strong>ancient Mesopotamia</strong> — the fertile plain between the Tigris and Euphrates rivers in what is now Iraq and parts of Syria — sunset was not the end of the day at all. It was the moment the new day began.",
  "sections": [
   ("A world built from mud, reeds — and sixty-minute hours", [
@@ -278,6 +286,8 @@ BACKFILL = [
  "ep": "vindolanda", "vid": "0hIVleceMjY", "ref": "article-vindolanda",
  "ep_name": "One Night at Vindolanda, a Roman Fort on the Edge of the Empire (AD 100)",
  "img_alt": "The turf-and-timber ramparts and wooden gatehouse of Vindolanda Roman fort glowing at dusk on the northern British frontier",
+ "hero": "/articles/what-were-the-vindolanda-tablets/img/frontier-fort-moonlight.jpg",
+ "hero_alt": "The timber watchtowers and earthen ramparts of Vindolanda glowing under a cold full moon",
  "lead": "When we picture the Roman army, we think of carved marble statues and Caesar's laconic battle dispatches. Then, in 1973, archaeologists digging in the soggy, waterlogged soil of northern England pulled up what looked like muddy wood shavings — and discovered the Roman Empire's lost inbox. Written in soot ink around AD 100 at <strong>Vindolanda</strong>, a turf-and-timber fort near the northern edge of Roman Britain, the <strong>Vindolanda tablets</strong> preserve more than 1,700 everyday notes: a friend sending wool socks and underpants for the cold British weather, a commander's wife inviting her friend to a birthday party, and a desperate officer reporting that the fort has run clean out of beer.",
  "sections": [
   ("A windswept fort twenty years before Hadrian's Wall", [
@@ -340,6 +350,8 @@ BACKFILL = [
  "ep": "great-smog-of-london", "vid": "wr6HhTKnl0A", "ref": "article-great-smog",
  "ep_name": "The Great Smog of London, 1952: A Night You Couldn't See",
  "img_alt": "London commuters walking as silhouettes beneath glowing streetlamps in thick yellow coal smog in December 1952",
+ "hero": "/articles/great-smog-of-london-1952/img/london-streetlamps-smog.jpg",
+ "hero_alt": "Pedestrians walking as dim silhouettes under glowing streetlamps in thick yellow London smog",
  "lead": "On Friday evening, 5 December 1952, a twenty-four-year-old ballerina from the Sadler's Wells Theatre Ballet climbed into a car with her fiancé to drive from Hampstead in north London to Kingston upon Thames in the south-west. Within minutes, the windscreen might as well have been painted mustard yellow. Across the city, bus conductors were climbing down to walk ahead of their own double-deckers with hand torches, calling back <em>\"Left a bit — steady — kerb coming!\"</em> For five extraordinary days, the <strong>Great Smog of London</strong> swallowed one of the largest capitals on Earth.",
  "sections": [
   ("A 'London particular' three centuries in the making", [
@@ -405,6 +417,8 @@ BACKFILL = [
  "ep": "silk-road", "vid": "raJcWLf-178", "ref": "article-silk-road",
  "ep_name": "Silk Road History for Sleep: Drift Through Ancient Asia by Caravan",
  "img_alt": "A long caravan of two-humped Bactrian camels trekking beneath snow-capped Central Asian mountains at sunset",
+ "hero": "/articles/what-was-the-silk-road/img/camel-caravan-mountains.jpg",
+ "hero_alt": "A line of two-humped Bactrian camels marching past snow-capped Central Asian mountains in golden evening light",
  "lead": "Almost everything the name <strong>\"Silk Road\"</strong> makes you picture is a tidy modern myth. There was never a single paved highway stretching from China to Rome; the name itself was only popularised in 1877 by a German geographer, Ferdinand von Richthofen; and almost no merchant ever travelled its full length. Instead, for more than fifteen centuries, a shifting web of desert tracks, snowy mountain passes and sea lanes passed silk, spices, horses, paper, glass and ideas from hand to hand across Eurasia — all started by a small pale caterpillar munching mulberry leaves.",
  "sections": [
   ("A pale caterpillar and a five-thousand-year-old secret", [
@@ -476,6 +490,8 @@ SCOTT_HUT = [
  "ep": "scott-hut-1911", "vid": "rzYdzYFBs94", "ref": "article-scott-hut",
  "ep_name": "Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)",
  "img_alt": "Thumbnail of the Dreaming Ages sleep story about the polar winter of 1911 in Scott's hut at Cape Evans, Antarctica",
+ "hero": "/articles/scott-hut-1911/img/blizzard-night-at-cape-evans.jpg",
+ "hero_alt": "Two men with a lantern walking through blowing snow toward a lamplit wooden hut under a full moon and a snowy volcano",
  "published": "2026-12-25",
  "lead": "In the autumn of 1911, on a black beach of volcanic rock in Antarctica, the sun went down and did not come back for four months. Twenty-five men of Captain Robert Falcon Scott's British Antarctic Expedition spent that long polar night together in one wooden hut at Cape Evans. Outside, blizzards swept across the frozen sea. Inside, the stove glowed, the gramophone played, and the bread in the oven rang a little bell when it was ready.",
  "sections": [

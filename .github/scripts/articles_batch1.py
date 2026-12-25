@@ -19,6 +19,8 @@ BATCH1 = [
  "ep_name": "The Great Frost That Froze Versailles (Winter 1709)",
  "published": "2026-12-25",
  "img_alt": "The Palace of Versailles glowing warmly under a deep winter dusk sky during the Great Frost of 1709",
+ "hero": "/articles/great-frost-of-1709-versailles/img/fig-05.jpg",
+ "hero_alt": "Gardeners with a lantern inspecting snow-covered fruit trees and straw-wrapped beds in the King's Kitchen Garden at night",
  "card_desc": "How a palace built for sunlight survived Europe's fiercest winter in five centuries: bursting liqueur bottles, back-stairs water-carriers, heated orange groves and the kitchens of the Grand Commun.",
  "lead": "In January 1709, the coldest winter Europe had seen in five centuries locked France under a lid of iron frost. At Versailles — the gilded royal palace ten miles south-west of Paris, built by Louis XIV for sunlight, mirrors and summer promenades — strong liqueurs burst their glass bottles inside heated rooms, icicles dropped into supper glasses, and an invisible army of cooks, wood-porters and water-carriers worked through fifteen-hour winter nights just to keep the court alive.",
  "sections": [
@@ -86,6 +88,8 @@ BATCH1 = [
  "ep_name": "Overnight by Sleeper Train to the Snowy Highlands (Winter 1890)",
  "published": "2026-12-25",
  "img_alt": "A Victorian steam locomotive pulling illuminated wooden sleeping carriages through a snowy Scottish Highland pass at dusk",
+ "hero": "/articles/highland-sleeper-train-1890/img/fig-04.jpg",
+ "hero_alt": "A night steam train paused at a snow-blanketed Scottish Highland station under moonlit mountains",
  "card_desc": "From London's grand Euston Arch to snowy Inverness in Britain's coldest December on record: hot-water heated sleeping saloons, chemical foot warmers, non-stop water scoops and triple-engine snow ploughs.",
  "lead": "December 1890 remains the coldest December in the Central England Temperature record, with a monthly mean below freezing. Yet every evening except Saturday, a traveller could walk beneath the colossal stone arch of London's Euston Station, pay six shillings extra for a berth in a heated mahogany sleeping saloon, and wake up nearly six hundred miles north among the snowbound glens of the Scottish Highlands.",
  "sections": [
@@ -151,6 +155,8 @@ BATCH1 = [
  "ep_name": "Fall Asleep at Bell Rock Lighthouse, Winter 1843",
  "published": "2026-12-25",
  "img_alt": "Bell Rock Lighthouse standing alone on its sunken North Sea reef with its warm beam sweeping through winter dusk",
+ "hero": "/articles/bell-rock-lighthouse-1843/img/fig-04.jpg",
+ "hero_alt": "Bell Rock Lighthouse sweeping a bright beam through dark sea mist with its hanging fog bell silhouetted against the night sky",
  "card_desc": "Eleven miles off the Scottish coast on a reef buried under sixteen feet of North Sea tide: six circular rooms stacked inside 115 feet of dovetailed stone, sperm-oil lamps, fog bells and three-hour night watches.",
  "lead": "Eleven miles off the Scottish fishing port of Arbroath lies a sunken sandstone reef called the Bell Rock — dry only at low tide and buried under sixteen feet of North Sea water twice every day. On that vanished ledge stands a 115-foot stone tower built between 1807 and 1810 by Robert Stevenson, grandfather of the novelist Robert Louis Stevenson. In December 1843, with seventeen hours of winter darkness every night, three keepers lived inside its circular stone rooms keeping twenty revolving oil lamps burning until dawn.",
  "sections": [
@@ -212,6 +218,8 @@ BATCH1 = [
  "ep_name": "Fall Asleep at Mont-Saint-Michel, Winter 1228",
  "published": "2026-12-25",
  "img_alt": "Mont-Saint-Michel rising from the moonlit tidal bay of Normandy with warm lights glowing along its medieval abbey walls",
+ "hero": "/articles/mont-saint-michel-1228/img/fig-05.jpg",
+ "hero_alt": "A hooded monk standing on the stone ramparts at night looking out over the moonlit tidal bay and glowing abbey mount",
  "card_desc": "The year the abbey's three-storey Gothic 'Marvel' was finished: crossing the shifting tidal sands at low water, Benedictine winter prayers, vaulted dining halls, manuscript scribes and the Great Silence.",
  "lead": "Out where the coasts of Normandy and Brittany meet in north-western France, a cone of granite rises out of one of the widest, fastest-moving tidal bays in Europe. In December 1228, Benedictine monks at Mont-Saint-Michel were moving into a newly completed three-storey architectural miracle clinging to the rock's steep north face — a building so audacious that medieval visitors immediately named it La Merveille, 'The Marvel'.",
  "sections": [
@@ -270,6 +278,8 @@ BATCH1 = [
  "ep_name": "Fall Asleep to Quiet Nights Aboard a 1700s Pirate Ship",
  "published": "2026-12-25",
  "img_alt": "A 1700s wooden pirate sloop anchored in a calm moonlit Caribbean cove with warm lantern light glowing from its stern cabin",
+ "hero": "/articles/life-aboard-a-1700s-pirate-ship/img/fig-03.jpg",
+ "hero_alt": "A young sailor in a headscarf leaning on a wooden ship's rail scanning a misty sea horizon on watch",
  "card_desc": "Why ordinary merchant sailors signed onto Caribbean pirate sloops around 1716: written articles read aloud on deck, elected captains, the quartermaster's veto, injury compensation and the myths Hollywood invented.",
  "lead": "When the War of the Spanish Succession ended in 1713, thousands of Royal Navy sailors and licensed privateers were discharged overnight into Caribbean ports such as Port Royal in Jamaica. Merchant wages collapsed while shipboard flogging and rotten rations stayed brutal. Within three years, hundreds of ordinary seamen were stepping onto fast, shallow-draft wooden sloops and signing their names — or making their marks — on a handwritten sheet of rules that looked nothing like the pirate myths invented a century later.",
  "sections": [

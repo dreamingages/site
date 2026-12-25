@@ -99,7 +99,10 @@ def anchor(i): return f"s{i+1}"
 
 def article_page(a):
     url = f"{SITE}/articles/{a['slug']}/"
-    img = f"https://i.ytimg.com/vi/{a['vid']}/maxresdefault.jpg"
+    # Hero: clean text-free 1600x900 episode still when set (a["hero"]); otherwise the YouTube thumbnail.
+    hero = a.get("hero")
+    img = SITE + hero if hero else f"https://i.ytimg.com/vi/{a['vid']}/maxresdefault.jpg"
+    hero_alt = a.get("hero_alt", a["img_alt"])
     ep_url = f"{SITE}/episodes/{a['ep']}/"
     graph = [
         {"@type": "Article", "@id": url + "#article", "headline": a["h1"], "description": a["desc"], "image": [img] + [SITE + fg["src"] for fg in a.get("figures", [])] if a.get("figures") else img,
@@ -119,7 +122,7 @@ def article_page(a):
          '<div class="art-cta-links">' + f'<a href="https://www.youtube.com/watch?v={a["vid"]}" target="_blank" rel="noopener">Watch on YouTube</a>'
          + '<span class="art-cta-sep" aria-hidden="true">&middot;</span>'
          + f'<a href="/companions/?ref={a["ref"]}#signup">Free Companion Guide</a>' + '</div>', '</div>', '</header>', '',
-         f'<figure class="art-hero"><a href="/episodes/{a["ep"]}/"><img src="{img}" alt="{E(a["img_alt"])}" width="1280" height="720"></a></figure>', '',
+         f'<figure class="art-hero"><a href="/episodes/{a["ep"]}/"><img src="{hero or img}" alt="{E(hero_alt)}" width="{1600 if hero else 1280}" height="{900 if hero else 720}"></a></figure>', '',
          '<article class="prose art-body">', f'<p class="art-lead">{a["lead"]}</p>',
          '<nav class="art-toc" aria-label="In this article"><strong>In this article</strong><ol>' + "".join(f'<li><a href="#{anchor(i)}">{E(h)}</a></li>' for i, (h, _) in enumerate(a["sections"])) + '<li><a href="#faq-h">Common questions</a></li></ol></nav>']
     for i, (h, ps) in enumerate(a["sections"]):
@@ -167,7 +170,7 @@ def hub_page():
     out = [head(HUB_TITLE, HUB_DESC, url, img, "website", graph)]
     cards = []
     for a in ARTICLES:
-        cards.append(f'<li class="art-card"><a href="/articles/{a["slug"]}/"><img src="https://i.ytimg.com/vi/{a["vid"]}/mqdefault.jpg" alt="{E(a["img_alt"])}" loading="lazy" width="320" height="180"></a><div><p class="hub-meta">{E(a["kicker"])}</p><h3><a href="/articles/{a["slug"]}/">{E(a["h1"])}</a></h3><p>{E(a["desc"])}</p><p class="hub-links"><a href="/articles/{a["slug"]}/">Read the article</a> · <a href="/episodes/{a["ep"]}/">Episode page</a></p></div></li>')
+        cards.append(f'<li class="art-card"><a href="/articles/{a["slug"]}/"><img src="{a.get("hero") or f"https://i.ytimg.com/vi/{a['vid']}/mqdefault.jpg"}" alt="{E(a.get("hero_alt", a["img_alt"]))}" loading="lazy" width="320" height="180"></a><div><p class="hub-meta">{E(a["kicker"])}</p><h3><a href="/articles/{a["slug"]}/">{E(a["h1"])}</a></h3><p>{E(a["desc"])}</p><p class="hub-links"><a href="/articles/{a["slug"]}/">Read the article</a> · <a href="/episodes/{a["ep"]}/">Episode page</a></p></div></li>')
     b = ['<div class="wrap" id="da-main">', '<header class="hero">', '<div class="moon" aria-hidden="true"></div>',
          '<div class="brand">Dreaming Ages History</div>', '<p class="hub-crumb"><a href="/">Home</a> › Articles</p>',
          '<h1>Illustrated History Articles</h1>',

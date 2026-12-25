@@ -22,6 +22,8 @@ BATCH2 = [
  "ep_name": "Fall Asleep at the Tower of London, Winter 1828",
  "published": "2026-12-25",
  "img_alt": "The moonlit White Tower and outer walls of the Tower of London seen across a winter night sky in 1828",
+ "hero": "/articles/tower-of-london-1828/img/fig-05.jpg",
+ "hero_alt": "The Chief Warder with a lantern and his armed escort marching along the moonlit stone ramparts during the nightly Ceremony of the Keys",
  "card_desc": "A water-filled moat stocked with pike, a roaring Lion Tower menagerie, the Duke of Wellington's crackdown on 250-guinea bribes, and the nightly ten o'clock lock-up — with no Tower Bridge and no ravens in sight.",
  "lead": "If you stepped onto Tower Hill in London on a crisp December evening in 1828, almost everything you think you know about the Tower of London would vanish. There is no Tower Bridge spanning the River Thames — it will not be built for another sixty-six years. There are no famous ravens strutting on the grass. Instead, a fifty-metre-wide moat brims with dark river water, a roaring zoo sits right inside the western gate, and at seven minutes to ten, a red-coated guard with a lantern marches out to lock the fortress for the night.",
  "sections": [
@@ -89,6 +91,8 @@ BATCH2 = [
  "ep_name": "Christmas Eve in a German Toymakers' Mountain Village (Winter 1886)",
  "published": "2026-12-25",
  "img_alt": "A snowy German mountain village of steep-roofed wooden cottages glowing with candlelit windows at dusk in 1886",
+ "hero": "/articles/german-toymakers-village-1886/img/fig-04.jpg",
+ "hero_alt": "The white octagonal baroque Seiffen Bergkirche glowing with golden candlelight on a snowy hill surrounded by fir trees at twilight",
  "card_desc": "How a remote Saxon tin-mining village turned its water-powered ore mills into wood-turning workshops, invented the modern nutcracker, and lit up Christmas Eve 1886 with candle pyramids and a nine-dish feast.",
  "lead": "If you ever wondered why a traditional wooden Christmas nutcracker looks like a stern little king, or how a single mountain craftsman could carve forty matching wooden horses in an afternoon, the answer lies high in the snowy forests of eastern Germany. On Christmas Eve 1886, in the village of <strong>Seiffen</strong> — tucked into the <strong>Erzgebirge</strong> (the Ore Mountains along the border between Saxony and Bohemia, today's Czech Republic) — almost every cottage smelled of fresh spruce shavings, warm glue, and beeswax candles.",
  "sections": [
@@ -156,6 +160,8 @@ BATCH2 = [
  "ep_name": "Fall Asleep in a Snowy Japanese Inn, 1900",
  "published": "2026-12-25",
  "img_alt": "A snow-buried thatched wooden Japanese onsen inn glowing warmly at dusk beside a steaming outdoor hot spring",
+ "hero": "/articles/japanese-onsen-inn-1900/img/fig-04.jpg",
+ "hero_alt": "A lantern-lit misty outdoor hot-spring pool surrounded by snowdrifts and dark timber eaves at night",
  "card_desc": "Milky volcanic springs discovered by a wounded crane, sunken irori charcoal hearths, radishes smoked in the rafters, straw snow-capes and war graffiti carved into the wooden pillars — all without a single electric wire.",
  "lead": "In December 1900 — the thirty-third year of Japan's modernising <strong>Meiji era</strong> — steam trains were already pushing north toward the Sea of Japan coast, and Tokyo glowed with telegraph lines and western-style brick stations. Yet high in the old beech forests of <strong>Akita</strong> in northern Japan (the snowy region known as <strong>Tōhoku</strong>), a cluster of low, black-timbered thatched buildings called <strong>Tsurunoyu</strong> still ran on mineral steam, charcoal embers and kerosene lamps. It would not get electricity, running water or a telephone until after 1980.",
  "sections": [
@@ -222,6 +228,8 @@ BATCH2 = [
  "ep_name": "How New York Survived the Great Blizzard of 1888",
  "published": "2026-12-25",
  "img_alt": "A New York shopkeeper standing beside a huge stack of unused snow shovels on a mild March Saturday in 1888 while crocuses bloom",
+ "hero": "/articles/great-blizzard-of-1888-new-york/img/fig-02.jpg",
+ "hero_alt": "A maid standing on a snow-buried West Side brownstone stoop looking up at a steam elevated train stranded on its tracks in the 1888 blizzard",
  "card_desc": "A mocked carload of snow shovels, Walt Whitman's unlucky spring poem, elevated trains frozen in mid-air, cheeky snowbank signs, and the storm that forced New York to build its subway.",
  "lead": "On Friday, 9 March 1888, a New York department-store buyer named <strong>John J. Meisinger</strong> became the laughingstock of Manhattan. Winter had been the mildest in seventeen years; crocuses were blooming behind brownstone railings, robins were hopping across Central Park, and department stores were setting up spring sales for Monday. Yet Meisinger bought an entire unclaimed carload of wooden snow shovels for Ridley's on Grand Street. A <em>New York Herald</em> reporter dubbed the pile <strong>'Meisinger's Folly.'</strong> Seventy-two hours later, New York was buried under twenty-one inches of hurricane-driven snow — and Meisinger sold every last shovel at a fifty-percent profit.",
  "sections": [
@@ -288,6 +296,8 @@ BATCH2 = [
  "ep_name": "Could Medieval Alchemists Really Make Gold?",
  "published": "2026-12-25",
  "img_alt": "A candlelit medieval alchemist's workshop on a narrow Paris Left Bank lane at autumn dusk in 1400 with glass flasks and a glowing brick furnace",
+ "hero": "/articles/medieval-alchemists-making-gold/img/fig-02.jpg",
+ "hero_alt": "An apprentice tending a glowing brick furnace with an iron poker in a timber-beamed 1400 Paris workshop",
  "card_desc": "Why 'alchemy' was Europe's only word for chemistry in 1400, how a gentle pot of hot water invented in ancient Egypt survives in every modern kitchen, and what really happened inside a Paris workshop after dark.",
  "lead": "Mention a medieval alchemist and most people picture a wild-haired sorcerer waving a wand over bubbling green smoke in a dungeon. Step into a narrow timber house on the <strong>Left Bank of Paris</strong> on an autumn evening in <strong>1400</strong> — during the reign of King Charles VI, in the university neighbourhood known as the Latin Quarter — and you find something far more surprising: a spotless workbench, a careful household of craftsmen, a notebook full of marginal notes, and the birth of experimental chemistry.",
  "sections": [
