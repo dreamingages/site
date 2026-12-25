@@ -188,7 +188,7 @@ def intent_lines(eps, short=False):
 
 ARTICLES = [
     ("why-did-people-have-two-sleeps", "Why Did People Have Two Sleeps?", "first and second sleep in early modern England, the quiet hour between, and why the habit faded"),
-    ("tudor-kitchen-hampton-court", "How Henry VIII's Kitchens Fed 600 Courtiers Twice a Day", "how about 200 cooks, clerks and boys fed Henry VIII's court at Christmas 1540"),
+    ("tudor-kitchen-hampton-court", "How Henry VIII's Kitchens Fed a Court of Over a Thousand Twice a Day", "how about 200 cooks, clerks and boys fed Henry VIII's court at Christmas 1540"),
     ("what-was-ancient-rome-like-at-night", "What Was Ancient Rome Like at Night?", "lamps, insulae, night-time carts, the vigiles and the bakers in Trajan's Rome"),
     ("daily-life-in-ancient-mesopotamia", "What an Ordinary Evening in Ancient Mesopotamia Was Really Like", "evenings in Sumer, Babylon and Assyria: clay lamps, barley and beer, beds and lullabies, dreams and the night sky"),
     ("what-were-the-vindolanda-tablets", "What Were the Vindolanda Tablets?", "ink letters on thin wooden leaves from a Roman fort in northern Britain: socks, a birthday invitation and a request for beer"),

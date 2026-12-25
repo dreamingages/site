@@ -67,9 +67,9 @@ ARTICLES = [
 },
 {
  "slug": "tudor-kitchen-hampton-court",
- "title": "How Henry VIII's Kitchens Fed 600 Courtiers Twice a Day",
+ "title": "How Henry VIII's Kitchens Fed a Court of Over a Thousand Twice a Day",
  "desc": "Step behind the brick gates of Hampton Court in Christmas 1540: 200 cooks across 16 offices, 1.3 million logs a year, spit boys' extra ale, Fish Court's brick refrigerator and the 'all night' allowance.",
- "h1": "How Henry VIII's Kitchens Fed 600 Courtiers Twice a Day",
+ "h1": "How Henry VIII's Kitchens Fed a Court of Over a Thousand Twice a Day",
  "crumb": "Tudor kitchens at Hampton Court",
  "kicker": "Hampton Court Palace, Christmas 1540",
  "ep": "hampton-court-kitchens", "vid": "kKru6_lNwl8", "ref": "article-hampton-court",
