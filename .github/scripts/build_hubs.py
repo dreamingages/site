@@ -107,6 +107,16 @@ HUB_CSS = """<style id="da-hub-css">
 .da-hubs{margin:18px auto 6px;max-width:680px;text-align:center;font-size:.95rem;line-height:1.9}
 .da-hubs .lbl{display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
 .da-hubs a{margin:0 6px;white-space:nowrap}
+/* 25 Dec 2026 (Ian): hub hero = approved Option A single gold pill + quiet text links (same as Illustrated History Articles .art-cta) */
+.jump.art-cta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px}
+.art-cta-links{display:flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap;line-height:1.4}
+:root:root body .art-cta .art-cta-links a{font-family:Georgia,"Times New Roman",serif;font-size:1rem;font-weight:400;color:#c6cbe2;background:none;border:0;box-shadow:none;padding:6px 0;min-height:0;border-radius:0;text-decoration-line:underline;text-decoration-color:rgba(227,199,125,.6);text-decoration-thickness:1px;text-underline-offset:4px;white-space:nowrap}
+:root:root body .art-cta .art-cta-links a:hover,:root:root body .art-cta .art-cta-links a:focus-visible{color:#f0e3b4;text-decoration-color:#e3c77d}
+:root:root body .art-cta .art-cta-links .art-cta-sep{color:#e3c77d;font-size:1.25rem;line-height:1;padding:0 1px}
+:root:root[data-theme="day"] body .art-cta .art-cta-links a{color:#39426a;text-decoration-color:rgba(122,82,0,.55)}
+:root:root[data-theme="day"] body .art-cta .art-cta-links a:hover,:root:root[data-theme="day"] body .art-cta .art-cta-links a:focus-visible{color:#1b2342;text-decoration-color:#7a5200}
+:root:root[data-theme="day"] body .art-cta .art-cta-links .art-cta-sep{color:#7a5200}
+.hero .jump.art-cta+.also-on{margin-top:12px}
 </style>"""
 
 # 24 Dec 2026 (Ian): hub cards link the matching Illustrated History Article. The episode -> article map comes from
@@ -182,10 +192,9 @@ def build_page(hub, members, hubs, tpl, total):
             f'<p class="hub-crumb"><a href="/">Home</a> › <a href="/episodes/">Episodes</a> › {E(hub["nav"])}</p>',
             f'<h1>{E(hub["h1"])}</h1>',
             f'<p>{E(hub["tagline"].replace("{n}", str(n)))}</p>',
-            '<div class="jump">',
+            '<div class="jump art-cta">',
             f'<a class="btn" href="{SUB}" target="_blank" rel="noopener">Subscribe on YouTube</a>',
-            '<a class="btn ghost" href="#episodes-h">Browse the episodes</a>',
-            '<a class="btn ghost" href="/episodes/">All episodes</a>',
+            '<div class="art-cta-links"><a href="#episodes-h">Browse the episodes</a><span class="art-cta-sep" aria-hidden="true">&middot;</span><a href="/episodes/">All episodes</a></div>',
             '</div>',
             '<p class="also-on">Also on <a href="' + SPOTIFY + '" target="_blank" rel="noopener noreferrer">Spotify</a> · <a href="' + APPLE + '" target="_blank" rel="noopener noreferrer">Apple Podcasts</a> · <a href="' + AMAZON + '" target="_blank" rel="noopener noreferrer">Amazon Music</a></p>',
             '</header>', '',

@@ -255,12 +255,14 @@ def build_page(page, members, tpl, total):
     assets = re.sub(r'<style id="da-(hub|intent)-css">.*?</style>\n?', "", assets, flags=re.S)
     head = top + assets + H.HUB_CSS + "\n" + INTENT_CSS + "\n" + '<script type="application/ld+json">' + H.ld({"@context": "https://schema.org", "@graph": graph}) + "</script>\n</head>\n"
 
+    # 25 Dec 2026 (Ian): approved Option A hero = single gold pill + quiet single-line text links (as on Illustrated History Articles)
+    SEP = '<span class="art-cta-sep" aria-hidden="true">&middot;</span>'
     hero_btns = ([f'<a class="btn" href="{SPOTIFY}" target="_blank" rel="noopener noreferrer">Listen on Spotify</a>',
-                  f'<a class="btn ghost" href="{YT}?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a>',
-                  '<a class="btn ghost" href="#episodes-h">Starter episodes</a>'] if page["kind"] == "podcasts" else
+                  '<div class="art-cta-links">' + f'<a href="{YT}?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a>' + SEP
+                  + '<a href="#episodes-h">Starter episodes</a></div>'] if page["kind"] == "podcasts" else
                  [f'<a class="btn" href="{SUB}" target="_blank" rel="noopener">Subscribe on YouTube</a>',
-                  '<a class="btn ghost" href="#episodes-h">Browse the episodes</a>',
-                  '<a class="btn ghost" href="/episodes/">All episodes</a>'])
+                  '<div class="art-cta-links"><a href="#episodes-h">Browse the episodes</a>' + SEP
+                  + '<a href="/episodes/">All episodes</a></div>'])
     body = [body_top + '<div class="wrap" id="da-main">',
             '<header class="hero">',
             '<div class="moon" aria-hidden="true"></div>',
@@ -268,7 +270,7 @@ def build_page(page, members, tpl, total):
             f'<p class="hub-crumb"><a href="/">Home</a> › <a href="/episodes/">Episodes</a> › {E(page["crumb"])}</p>',
             f'<h1>{E(page["h1"])}</h1>',
             f'<p>{E(fmt(page["tagline"]))}</p>',
-            '<div class="jump">'] + hero_btns + ['</div>',
+            '<div class="jump art-cta">'] + hero_btns + ['</div>',
             '<p class="also-on">Also on <a href="' + SPOTIFY + '" target="_blank" rel="noopener noreferrer">Spotify</a> · <a href="' + APPLE + '" target="_blank" rel="noopener noreferrer">Apple Podcasts</a> · <a href="' + AMAZON + '" target="_blank" rel="noopener noreferrer">Amazon Music</a></p>',
             '</header>', '',
             '<section aria-labelledby="about-h">',
