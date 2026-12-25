@@ -205,6 +205,11 @@ ARTICLES = [
     ('japanese-onsen-inn-1900', "How a Snowy Japanese Onsen Inn Ran Without Electricity in 1900", "a snowbound December 1900 stay at Tsurunoyu in Akita, northern Japan: milky volcanic springs, tōji winter cures, sunken irori hearths, smoked radishes, straw snow-capes and zero electricity"),
     ('great-blizzard-of-1888-new-york', 'How New York Survived the Great Blizzard of 1888', "March 1888 in New York City: 'Meisinger's Folly' snow shovels, Walt Whitman's spring poem, frozen elevated trains, 52-foot drifts and the birth of the New York City Subway"),
     ('medieval-alchemists-making-gold', 'Could Medieval Alchemists Really Make Gold?', "inside a 1400 Paris Left Bank alchemist's workshop: why alchemy was Latin Europe's word for chemistry, Mary's bath (bain-marie), alembics, mineral acids and real vs mythical Nicolas Flamel"),
+    ('orient-express-winter-1927', 'What Was It Really Like to Ride the Orient Express in 1927?', "three days and three nights on the daily Simplon-Orient-Express from Paris Gare de Lyon to Constantinople across five frontiers, before Agatha Christie ever rode it"),
+    ('medieval-castle-in-winter-1296', 'How Did a Medieval Castle Stay Warm and Fed Through Winter?', "Countess Joan de Valence's surviving 1296–97 household accounts at Goodrich Castle on the River Wye: 120 people, hooded fireplaces, tapestries, bread ovens and 114 pounds of Monmouth wax"),
+    ('britains-big-freeze-1963', "Britain's Big Freeze of 1963: How Families Survived Ten Weeks of Ice", "England and Wales's coldest winter since 1740: Boxing Day snow, frozen milk bottles, open coal fires, power cuts, a frozen sea at Herne Bay and the sudden 17 °C March thaw"),
+    ('great-st-bernard-hospice-1810', 'The Great St Bernard Hospice: Inside the Alpine Refuge Whose Door Was Never Locked', "2,469 metres up in the Pennine Alps in 1810: Augustinian canons, daily winter marronier patrols, Barry the rescue dog and the myth of the brandy barrel"),
+    ('venice-canals-at-night-1600', 'Venice at Night in 1600: Gondolas, Carried Lamps and the Silent Lagoon', "a century before Venice's 1730 oil streetlamps: green-slicked water-steps, carried flames, regulated traghetto ferries, the walled Arsenale shipyard and the Signori di Notte"),
 ]
 
 def article_lines(short=False):
