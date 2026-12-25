@@ -432,3 +432,6 @@ SCOTT_HUT = [
 ]
 
 ARTICLES = ARTICLES + SCOTT_HUT
+
+from articles_batch1 import BATCH1
+ARTICLES = ARTICLES + BATCH1
