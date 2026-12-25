@@ -261,7 +261,7 @@ def build_page(page, members, tpl, total):
                   '<div class="art-cta-links">' + f'<a href="{YT}?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a>' + SEP
                   + '<a href="#episodes-h">Starter episodes</a></div>'] if page["kind"] == "podcasts" else
                  [f'<a class="btn" href="{SUB}" target="_blank" rel="noopener">Subscribe on YouTube</a>',
-                  '<div class="art-cta-links"><a href="#episodes-h">Browse the episodes</a>' + SEP
+                  '<div class="art-cta-links"><a href="#episodes-h">Browse this collection</a>' + SEP
                   + '<a href="/episodes/">All episodes</a></div>'])
     body = [body_top + '<div class="wrap" id="da-main">',
             '<header class="hero">',

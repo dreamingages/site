@@ -194,7 +194,7 @@ def build_page(hub, members, hubs, tpl, total):
             f'<p>{E(hub["tagline"].replace("{n}", str(n)))}</p>',
             '<div class="jump art-cta">',
             f'<a class="btn" href="{SUB}" target="_blank" rel="noopener">Subscribe on YouTube</a>',
-            '<div class="art-cta-links"><a href="#episodes-h">Browse the episodes</a><span class="art-cta-sep" aria-hidden="true">&middot;</span><a href="/episodes/">All episodes</a></div>',
+            '<div class="art-cta-links"><a href="#episodes-h">Browse this collection</a><span class="art-cta-sep" aria-hidden="true">&middot;</span><a href="/episodes/">All episodes</a></div>',
             '</div>',
             '<p class="also-on">Also on <a href="' + SPOTIFY + '" target="_blank" rel="noopener noreferrer">Spotify</a> · <a href="' + APPLE + '" target="_blank" rel="noopener noreferrer">Apple Podcasts</a> · <a href="' + AMAZON + '" target="_blank" rel="noopener noreferrer">Amazon Music</a></p>',
             '</header>', '',
