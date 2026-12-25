@@ -46,6 +46,14 @@ CSS = """<style id="da-articles-css">
 .art-fig figcaption{line-height:1.55;padding:10px 14px 12px;font-size:.92rem;color:var(--soft)}
 :root:root[data-theme="day"] body .art-fig{background:rgba(235,222,190,.52);border-color:rgba(122,82,0,.26)}
 :root:root[data-theme="day"] body .art-fig figcaption{color:#39426a}
+.art-cta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px}
+.art-cta-links{display:flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap;line-height:1.4}
+:root:root body .art-cta .art-cta-links a{font-family:Georgia,"Times New Roman",serif;font-size:1rem;font-weight:400;color:#c6cbe2;background:none;border:0;box-shadow:none;padding:6px 0;min-height:0;border-radius:0;text-decoration-line:underline;text-decoration-color:rgba(227,199,125,.6);text-decoration-thickness:1px;text-underline-offset:4px;white-space:nowrap}
+:root:root body .art-cta .art-cta-links a:hover,:root:root body .art-cta .art-cta-links a:focus-visible{color:#f0e3b4;text-decoration-color:#e3c77d}
+:root:root body .art-cta .art-cta-links .art-cta-sep{color:#e3c77d;font-size:1.25rem;line-height:1;padding:0 1px}
+:root:root[data-theme="day"] body .art-cta .art-cta-links a{color:#39426a;text-decoration-color:rgba(122,82,0,.55)}
+:root:root[data-theme="day"] body .art-cta .art-cta-links a:hover,:root:root[data-theme="day"] body .art-cta .art-cta-links a:focus-visible{color:#1b2342;text-decoration-color:#7a5200}
+:root:root[data-theme="day"] body .art-cta .art-cta-links .art-cta-sep{color:#7a5200}
 @media (max-width:640px){.art-card{grid-template-columns:1fr}.art-rel{grid-template-columns:1fr}}
 </style>"""
 
@@ -107,9 +115,10 @@ def article_page(a):
          '<div class="brand">Dreaming Ages History</div>',
          f'<p class="hub-crumb"><a href="/">Home</a> › <a href="/articles/">Articles</a> › {E(a["crumb"])}</p>',
          f'<p class="art-kicker">{E(a["kicker"])}</p>', f'<h1>{E(a["h1"])}</h1>',
-         '<div class="jump">', f'<a class="btn" href="/episodes/{a["ep"]}/">Listen to the episode</a>',
-         f'<a class="btn ghost" href="https://www.youtube.com/watch?v={a["vid"]}" target="_blank" rel="noopener">Watch on YouTube</a>',
-         f'<a class="btn ghost" href="/companions/?ref={a["ref"]}#signup">Free Companion Guide</a>', '</div>', '</header>', '',
+         '<div class="jump art-cta">', f'<a class="btn" href="/episodes/{a["ep"]}/">Listen to the episode</a>',
+         '<div class="art-cta-links">' + f'<a href="https://www.youtube.com/watch?v={a["vid"]}" target="_blank" rel="noopener">Watch on YouTube</a>'
+         + '<span class="art-cta-sep" aria-hidden="true">&middot;</span>'
+         + f'<a href="/companions/?ref={a["ref"]}#signup">Free Companion Guide</a>' + '</div>', '</div>', '</header>', '',
          f'<figure class="art-hero"><a href="/episodes/{a["ep"]}/"><img src="{img}" alt="{E(a["img_alt"])}" width="1280" height="720"></a></figure>', '',
          '<article class="prose art-body">', f'<p class="art-lead">{a["lead"]}</p>',
          '<nav class="art-toc" aria-label="In this article"><strong>In this article</strong><ol>' + "".join(f'<li><a href="#{anchor(i)}">{E(h)}</a></li>' for i, (h, _) in enumerate(a["sections"])) + '<li><a href="#faq-h">Common questions</a></li></ol></nav>']
