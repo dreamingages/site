@@ -568,3 +568,6 @@ ARTICLES = ARTICLES + BATCH2
 
 from articles_batch3 import BATCH3
 ARTICLES = ARTICLES + BATCH3
+
+from articles_batch4 import BATCH4
+ARTICLES = ARTICLES + BATCH4
