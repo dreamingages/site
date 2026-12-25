@@ -435,3 +435,6 @@ ARTICLES = ARTICLES + SCOTT_HUT
 
 from articles_batch1 import BATCH1
 ARTICLES = ARTICLES + BATCH1
+
+from articles_batch2 import BATCH2
+ARTICLES = ARTICLES + BATCH2
