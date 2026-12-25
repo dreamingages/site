@@ -13,9 +13,9 @@ BATCH2 = [
 # ==============================================================================
 {
  "slug": "tower-of-london-1828",
- "title": "The Tower of London in Winter, 1828: Lions, Pike and the Ten O'Clock Keys",
+ "title": "Why Were There Lions Inside the Tower of London in 1828?",
  "desc": "What was the Tower of London really like on a winter night in 1828? A water-filled moat stocked with pike, lions roaring beside the gate, Isaac Newton's old Mint, no Tower Bridge — and the Ceremony of the Keys.",
- "h1": "The Tower of London in Winter, 1828",
+ "h1": "Why Were There Lions Inside the Tower of London in 1828?",
  "crumb": "Tower of London, 1828",
  "kicker": "London, England, December 1828",
  "ep": "tower-of-london", "vid": "i59rCTjSGeQ", "ref": "article-tower-of-london-1828",
@@ -80,9 +80,9 @@ BATCH2 = [
 # ==============================================================================
 {
  "slug": "german-toymakers-village-1886",
- "title": "Inside a German Toymakers' Mountain Village, 1886: Seiffen on Christmas Eve",
+ "title": "How a German Mountain Village Hand-Carved Christmas Toys by Oil Lamp (1886)",
  "desc": "How a bankrupt Saxon tin-mining village in the Ore Mountains invented ring-turned wooden toys, the modern king nutcracker, incense smokers and candlelit Christmas pyramids by 1886.",
- "h1": "Inside a German Toymakers' Mountain Village, 1886",
+ "h1": "How a German Mountain Village Hand-Carved Christmas Toys by Oil Lamp (1886)",
  "crumb": "Seiffen Toy Village, 1886",
  "kicker": "Seiffen, Saxony, December 1886",
  "ep": "german-christmas-1886", "vid": "qNUFqHRQ_Cc", "ref": "article-german-toymakers-village-1886",
@@ -147,9 +147,9 @@ BATCH2 = [
 # ==============================================================================
 {
  "slug": "japanese-onsen-inn-1900",
- "title": "A Snowy Japanese Onsen Inn in 1900: Tsurunoyu Without Electricity",
+ "title": "How a Snowy Japanese Onsen Inn Ran Without Electricity in 1900",
  "desc": "Step inside Tsurunoyu, a thatched hot-spring inn in the snowy mountains of Akita, northern Japan, in December 1900: milky sulfur springs, sunken irori hearths, smoked radishes, straw snow-capes and zero electricity.",
- "h1": "A Snowy Japanese Onsen Inn in 1900",
+ "h1": "How a Snowy Japanese Onsen Inn Ran Without Electricity in 1900",
  "crumb": "Japanese Onsen Inn, 1900",
  "kicker": "Akita, Northern Japan, December 1900",
  "ep": "the-onsen-inn-with-no-electricity", "vid": "HTdaO6V5JH0", "ref": "article-japanese-onsen-inn-1900",

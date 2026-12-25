@@ -77,9 +77,9 @@ BATCH1 = [
 
 {
  "slug": "highland-sleeper-train-1890",
- "title": "Overnight on the Highland Sleeper Train, 1890: Victorian Night Travel",
+ "title": "What It Was Like to Ride the Victorian Highland Sleeper Train in 1890",
  "desc": "What was a Victorian sleeper train really like? Step aboard the 1890 Highland night express from London Euston to Inverness: hot-water pipes, acetate foot warmers, water troughs and snow ploughs.",
- "h1": "Overnight on the Highland Sleeper Train, 1890",
+ "h1": "What It Was Like to Ride the Victorian Highland Sleeper Train in 1890",
  "crumb": "Highland Sleeper, 1890",
  "kicker": "London to Inverness, December 1890",
  "ep": "highland-sleeper-1890", "vid": "3n0MaBCzgqY", "ref": "article-highland-sleeper-1890",
@@ -142,9 +142,9 @@ BATCH1 = [
 
 {
  "slug": "bell-rock-lighthouse-1843",
- "title": "Bell Rock Lighthouse in Winter, 1843: Life Eleven Miles Out at Sea",
+ "title": "Eleven Miles Out at Sea: Surviving Winter Inside Bell Rock Lighthouse (1843)",
  "desc": "What was it like to live inside the world's oldest surviving sea-washed lighthouse? Explore Bell Rock in December 1843: 115 feet of dovetailed stone, sperm-oil lamps, three-hour watches and six-week shifts.",
- "h1": "Bell Rock Lighthouse in Winter, 1843",
+ "h1": "Eleven Miles Out at Sea: Surviving Winter Inside Bell Rock Lighthouse (1843)",
  "crumb": "Bell Rock Lighthouse, 1843",
  "kicker": "North Sea, off Scotland, December 1843",
  "ep": "lighthouse-1843", "vid": "0XSm9U8_UMY", "ref": "article-bell-rock-1843",
@@ -203,9 +203,9 @@ BATCH1 = [
 
 {
  "slug": "mont-saint-michel-1228",
- "title": "Winter Life at Mont-Saint-Michel in 1228: Inside the Medieval Tidal Abbey",
+ "title": "Cut Off by the Tide: Inside Mont-Saint-Michel Abbey in Winter (1228)",
  "desc": "What was life like inside Mont-Saint-Michel in 1228, the year its Gothic masterpiece La Merveille was finished? Tidal sands, Benedictine hours, candlelit choir stalls, scriptorium ink and pilgrims at the gate.",
- "h1": "Winter Life at Mont-Saint-Michel in 1228",
+ "h1": "Cut Off by the Tide: Inside Mont-Saint-Michel Abbey in Winter (1228)",
  "crumb": "Mont-Saint-Michel, 1228",
  "kicker": "Normandy, France, December 1228",
  "ep": "mont-saint-michel-1228", "vid": "Ob7dag46zTc", "ref": "article-mont-saint-michel-1228",
