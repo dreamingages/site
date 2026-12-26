@@ -1,6 +1,6 @@
 # Dreaming Ages History — full episode catalog
 
-> Calm, researched history stories for sleep. 38 live episodes as of 25 December 2026. Short index: https://dreamingages.com/llms.txt
+> Calm, researched history stories for sleep. 39 live episodes as of 26 December 2026. Short index: https://dreamingages.com/llms.txt
 
 ## About
 
@@ -43,7 +43,7 @@ How episodes are made (from https://dreamingages.com/our-approach/):
 
 - [Ancient History for Sleep](https://dreamingages.com/ancient-history-for-sleep/) — ancient & classical history for sleep: Ice Age, Mesopotamia, Greece, the Silk Road, Rome (6 episodes)
 - [Medieval & Early-Modern History for Sleep](https://dreamingages.com/medieval-history-for-sleep/) — medieval, Tudor and early-modern history for sleep (17 episodes)
-- [Victorian & 19th-Century History for Sleep](https://dreamingages.com/victorian-history-for-sleep/) — Victorian and 19th-century history for sleep, plus the later Edwardian and 20th-century episodes (16 episodes)
+- [Victorian & 19th-Century History for Sleep](https://dreamingages.com/victorian-history-for-sleep/) — Victorian and 19th-century history for sleep, plus the later Edwardian and 20th-century episodes (17 episodes)
 - [World History for Sleep](https://dreamingages.com/world-history-for-sleep/) — world history for sleep: episodes set outside Europe (Asia, the Near East, the Americas, the prehistoric world) (8 episodes)
 
 ## Collections by mood & format
@@ -99,7 +99,7 @@ How episodes are made (from https://dreamingages.com/our-approach/):
 - [Night Journeys](#night-journeys) (3)
 - [Rain & Coasts](#rain-coasts) (2)
 - [Night Shifts](#night-shifts) (3)
-- [Other episodes](#other-episodes) (14)
+- [Other episodes](#other-episodes) (15)
 
 ### Winter Hearth
 
@@ -154,6 +154,7 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 - [Ancient Greece History for Sleep 🌙 From Crete to Alexander](https://dreamingages.com/episodes/ancient-greece/) — Greece · c. 400 BC
 - [Silk Road History for Sleep 🌙 Drift Through Ancient Asia by Caravan](https://dreamingages.com/episodes/silk-road/) — the Silk Road · c. 100 BC
 - [Christmas Eve in a German Toymakers' Mountain Village (Winter 1886)](https://dreamingages.com/episodes/german-christmas-1886/) — 
+- [Why Did Russian Families Sleep on Top of Their Stove in Winter? (1880)](https://dreamingages.com/episodes/russian-village-1880/) — 
 - [Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)](https://dreamingages.com/episodes/scott-hut-1911/) — 
 - [The Great Frost That Froze Versailles (Winter 1709)](https://dreamingages.com/episodes/versailles-1709/) — 
 - [The Polar Night in a Viking Chieftain's Longhouse (Winter AD 900)](https://dreamingages.com/episodes/viking-longhouse-950/) — 
@@ -214,6 +215,7 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 - [The Loneliest Night Shift on the Victorian Railway (Winter 1895)](https://dreamingages.com/episodes/victorian-signal-box-1895/) — Blea Moor, Settle–Carlisle line, England · 1895
 - [Fall Asleep in a Snowy Japanese Inn, 1900](https://dreamingages.com/episodes/the-onsen-inn-with-no-electricity/) — Japan · 1900
 - [Christmas Eve in a German Toymakers' Mountain Village (Winter 1886)](https://dreamingages.com/episodes/german-christmas-1886/) — 
+- [Why Did Russian Families Sleep on Top of Their Stove in Winter? (1880)](https://dreamingages.com/episodes/russian-village-1880/) — 
 
 ### 20th century
 
@@ -278,6 +280,7 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 ### Other places
 
 - [Christmas Eve in a German Toymakers' Mountain Village (Winter 1886)](https://dreamingages.com/episodes/german-christmas-1886/) — 
+- [Why Did Russian Families Sleep on Top of Their Stove in Winter? (1880)](https://dreamingages.com/episodes/russian-village-1880/) — 
 - [Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)](https://dreamingages.com/episodes/scott-hut-1911/) — 
 - [The Great Frost That Froze Versailles (Winter 1709)](https://dreamingages.com/episodes/versailles-1709/) — 
 - [The Polar Night in a Viking Chieftain's Longhouse (Winter AD 900)](https://dreamingages.com/episodes/viking-longhouse-950/) — 
@@ -285,6 +288,17 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 ## Full episode reference
 
 Newest first.
+
+### Why Did Russian Families Sleep on Top of Their Stove in Winter? (1880)
+
+- Era: Victorian and the 19th century
+- Region: Other places
+- Length: 3 hr 05 min
+- Published: 2026-12-26
+- Summary: Russian village history for sleep: a winter night in a log house in the middle of Russia in 1880, with a great clay stove, a samovar and falling snow.
+- Episode page: https://dreamingages.com/episodes/russian-village-1880/
+- Reading list: https://dreamingages.com/reading/russian-village-1880/
+- YouTube: https://www.youtube.com/watch?v=yjh2Gpqkja4
 
 ### The Polar Night in a Viking Chieftain's Longhouse (Winter AD 900)
 
