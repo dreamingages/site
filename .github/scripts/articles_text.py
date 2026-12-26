@@ -577,3 +577,6 @@ ARTICLES = ARTICLES + BATCH5
 
 from articles_batch6 import BATCH6
 ARTICLES = ARTICLES + BATCH6
+
+from russian_village_article import RUSSIAN_VILLAGE
+ARTICLES = ARTICLES + RUSSIAN_VILLAGE
