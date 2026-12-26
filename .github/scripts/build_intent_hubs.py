@@ -190,7 +190,7 @@ ERA_HUBS = [("ancient-history-for-sleep", "Ancient & classical"), ("medieval-his
 def listen_section():
     rows = [
         (f'<a href="{SPOTIFY}" target="_blank" rel="noopener noreferrer">Spotify</a>', "Follow the show and listen with the screen off, on your phone, speaker or computer."),
-        (f'<a href="{YT}" target="_blank" rel="noopener">YouTube</a>', "Watch with dim, slow-moving visuals, or play it as audio in the background."),
+        (f'<a href="{SUB}" target="_blank" rel="noopener">YouTube</a>', "Watch with dim, slow-moving visuals, or play it as audio in the background."),
         (f'<a href="{APPLE}" target="_blank" rel="noopener noreferrer">Apple Podcasts</a>', "Listen in Apple Podcasts on iPhone, iPad or Mac."),
         (f'<a href="{AMAZON}" target="_blank" rel="noopener noreferrer">Amazon Music</a>', "Listen in the Amazon Music app."),
         (f'<a href="{RSS}" target="_blank" rel="noopener noreferrer">RSS feed</a>', "Add the feed to any other podcast app, such as Pocket Casts, Overcast or Podcast Addict."),
