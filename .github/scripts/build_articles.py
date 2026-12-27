@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Build the /articles/ hub and the illustrated history articles on dreamingages.com (24 Dec 2026, Google organic SEO, phase 3).
-Deterministic and idempotent: same inputs -> same bytes. Look, head assets, top nav and footer are copied from the live
+Deterministic and idempotent: same inputs -> same bytes.
+28 Dec 2026 (Ian, after the Russian Village article review: "Make it the standard"): every article shows its publish date under the
+title; "More to explore" is a curated list of up to 7 related articles plus one "Browse all articles" link (no 40-link wall);
+related-story thumbnails use hqdefault.jpg (480x360) instead of the 320px mqdefault.jpg; optional "hero_caption" and "sources"
+(Sources & further reading) are rendered when an article supplies them. After writing, article_qa.py checks the article pages and
+the build fails if a standard is broken (--no-qa skips that check). Look, head assets, top nav and footer are copied from the live
 /history-for-sleep/ page through build_hubs.template_parts(), so the articles always match the rest of the site.
 /guides/ (the redirect to /sleep/) is never touched.
 Run from the site root: python3 .github/scripts/build_articles.py"""
@@ -25,6 +30,15 @@ SUPPORT = """<aside class="da-support compact" aria-labelledby="h-support">
 CSS = """<style id="da-articles-css">
 .art-hero{margin:18px 0 22px;border-radius:16px;overflow:hidden;line-height:0;border:1px solid rgba(198,203,226,.14)}
 .art-hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0b1022}
+.art-hero figcaption{line-height:1.55;padding:10px 14px 12px;font-size:.92rem;color:var(--soft);background:var(--card)}
+:root:root[data-theme="day"] body .art-hero figcaption{color:#39426a;background:rgba(235,222,190,.52)}
+.art-date{margin:10px 0 0;text-align:center;font-size:.88rem;color:var(--soft)}
+.art-sources{margin:18px 0 4px}.art-sources ul{padding-left:1.2em}.art-sources li{margin:6px 0;line-height:1.6}
+.art-more{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.art-more li{background:var(--card);border:1px solid rgba(198,203,226,.14);border-radius:10px;padding:9px 13px;line-height:1.45}
+.art-more li a{text-decoration:none}.art-more li a:hover,.art-more li a:focus{text-decoration:underline}
+.art-more-all{margin:14px 0 0;text-align:center}
+@media (max-width:640px){.art-more{grid-template-columns:1fr}}
 .art-kicker{margin:0 0 6px;text-align:center;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .art-lead{font-size:1.12rem;line-height:1.7}
 .art-body h2{margin-top:1.4em}
@@ -125,6 +139,24 @@ def crumb_ld(items):
 
 def anchor(i): return f"s{i+1}"
 
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+def nice_date(iso):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} {MONTHS[m-1]} {y}"
+
+def curated_more(a, n=7):
+    """Up to n related articles for "More to explore": the article's own "more" list when given, otherwise articles that share
+    its topic hubs first, then the rest in hub order. Never the article itself."""
+    by_slug = {x["slug"]: x for x in ARTICLES}
+    if a.get("more"):
+        return [by_slug[s] for s in a["more"] if s in by_slug and s != a["slug"]][:n]
+    hubs = {u for u, _ in a.get("hubs", [])}
+    others = [x for x in ARTICLES if x["slug"] != a["slug"]]
+    shared = [x for x in others if hubs & {u for u, _ in x.get("hubs", [])}]
+    rest = [x for x in others if x not in shared]
+    return (shared + rest)[:n]
+
 def article_page(a):
     url = f"{SITE}/articles/{a['slug']}/"
     # Hero: clean text-free 1600x900 episode still when set (a["hero"]); otherwise the YouTube thumbnail.
@@ -134,7 +166,7 @@ def article_page(a):
     ep_url = f"{SITE}/episodes/{a['ep']}/"
     graph = [
         {"@type": "Article", "@id": url + "#article", "headline": a["h1"], "description": a["desc"], "image": [img] + [SITE + fg["src"] for fg in a.get("figures", [])] if a.get("figures") else img,
-         "datePublished": a.get("published", PUBLISHED), "dateModified": a.get("published", PUBLISHED), "inLanguage": "en",
+         "datePublished": a.get("published", PUBLISHED), "dateModified": a.get("modified", a.get("published", PUBLISHED)), "inLanguage": "en",
          "author": {"@type": "Organization", "name": "Dreaming Ages", "url": SITE + "/"},
          "publisher": {"@type": "Organization", "name": "Dreaming Ages", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/img/logo_dusk_circle_256.webp"}},
          "mainEntityOfPage": {"@type": "WebPage", "@id": url}, "about": a["ep_name"]},
@@ -146,13 +178,16 @@ def article_page(a):
          '<div class="brand">Dreaming Ages History</div>',
          f'<p class="hub-crumb"><a href="/">Home</a> › <a href="/articles/">Articles</a> › {E(a["crumb"])}</p>',
          f'<p class="art-kicker">{E(a["kicker"])}</p>', f'<h1>{E(a["h1"])}</h1>',
+         f'<p class="art-date"><time datetime="{a.get("published", PUBLISHED)}">Published {nice_date(a.get("published", PUBLISHED))}</time>' +
+         (f' · Updated <time datetime="{a["modified"]}">{nice_date(a["modified"])}</time>' if a.get("modified") and a["modified"] != a.get("published", PUBLISHED) else "") + '</p>',
          '<div class="jump art-cta">', f'<a class="btn" href="/episodes/{a["ep"]}/">Listen to the episode</a>',
          '<div class="art-cta-links">' + f'<a href="https://www.youtube.com/watch?v={a["vid"]}" target="_blank" rel="noopener">Watch on YouTube</a>'
          + '<span class="art-cta-sep" aria-hidden="true">&middot;</span>'
          + f'<a href="/sleep/?ref={a["ref"]}#signup">Free Companion Guide</a>' + '</div>', '</div>', '</header>', '',
-         f'<figure class="art-hero"><a href="/episodes/{a["ep"]}/"><img src="{hero or img}" alt="{E(hero_alt)}" width="{1600 if hero else 1280}" height="{900 if hero else 720}"></a></figure>', '',
+         f'<figure class="art-hero"><a href="/episodes/{a["ep"]}/"><img src="{hero or img}" alt="{E(hero_alt)}" width="{1600 if hero else 1280}" height="{900 if hero else 720}"></a>'
+         + (f'<figcaption>{E(a["hero_caption"])}</figcaption>' if a.get("hero_caption") else "") + '</figure>', '',
          '<article class="prose art-body">', f'<p class="art-lead">{a["lead"]}</p>',
-         '<nav class="art-toc" aria-label="In this article"><strong>In this article</strong><ol>' + "".join(f'<li><a href="#{anchor(i)}">{E(h)}</a></li>' for i, (h, _) in enumerate(a["sections"])) + '<li><a href="#faq-h">Common questions</a></li></ol></nav>']
+         '<nav class="art-toc" aria-label="In this article"><strong>In this article</strong><ol>' + "".join(f'<li><a href="#{anchor(i)}">{E(h)}</a></li>' for i, (h, _) in enumerate(a["sections"])) + '<li><a href="#faq-h">Common questions</a></li>' + ('<li><a href="#sources-h">Sources &amp; further reading</a></li>' if a.get("sources") else "") + '</ol></nav>']
     for i, (h, ps) in enumerate(a["sections"]):
         b.append(f'<h2 id="{anchor(i)}">{E(h)}</h2>')
         b += [f"<p>{p}</p>" for p in ps if p]
@@ -173,14 +208,21 @@ def article_page(a):
           '</div>', '</section>', '',
           '<section aria-labelledby="faq-h">', '<div class="sec-title"><h2 id="faq-h">Common questions</h2></div>',
           '<div class="help-grid">' + "".join(f'<div class="hcard"><h3>{E(q)}</h3><p>{E(ans)}</p></div>' for q, ans in a["faq"]) + '</div>', '</section>', '']
+    if a.get("sources"):
+        b.append('<section class="art-sources" aria-labelledby="sources-h">')
+        b.append('<div class="sec-title"><h2 id="sources-h">Sources &amp; further reading</h2></div>')
+        b.append('<ul>' + "".join(
+            f'<li><a href="{E(src["url"])}"' + (' target="_blank" rel="noopener"' if src["url"].startswith("http") else "") + f'>{E(src["title"])}</a>'
+            + (f'. {E(src["detail"])}' if src.get("detail") else "") + '</li>' for src in a["sources"]) + '</ul>')
+        b += ['</section>', '']
     rel = []
     for slug, _ in a["related"]:
         if not (ROOT / "episodes" / slug / "index.html").is_file(): continue
-        rel.append(f'<li><a href="/episodes/{slug}/"><img src="https://i.ytimg.com/vi/{vid_of(slug)}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"></a><a class="t" href="/episodes/{slug}/">{E(h1_of(slug))}</a></li>')
-    others = [x for x in ARTICLES if x["slug"] != a["slug"]]
+        rel.append(f'<li><a href="/episodes/{slug}/"><img src="https://i.ytimg.com/vi/{vid_of(slug)}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></a><a class="t" href="/episodes/{slug}/">{E(h1_of(slug))}</a></li>')
     b += ['<section aria-labelledby="rel-h">', '<div class="sec-title"><h2 id="rel-h">Related sleep stories</h2></div>', '<ul class="art-rel">' + "".join(rel) + '</ul>', '</section>', '',
           '<section aria-labelledby="more-h">', '<div class="sec-title"><h2 id="more-h">More to explore</h2></div>',
-          '<div class="note">' + " · ".join(f'<a href="/articles/{x["slug"]}/">{E(x["h1"])}</a>' for x in others) + " · " + " · ".join(f'<a href="{u}">{t}</a>' for u, t in a["hubs"]) + ' · <a href="/articles/">All articles</a> · <a href="/episodes/">All episodes</a></div>',
+          '<ul class="art-more">' + "".join(f'<li><a href="/articles/{x["slug"]}/">{E(x["h1"])}</a></li>' for x in curated_more(a)) + '</ul>',
+          '<p class="art-more-all"><a href="/articles/">Browse all articles →</a></p>',
           '</section>', '', SUPPORT, '']
     return "\n".join(out) + "\n" + "\n".join(b) + "\n" + foot()
 
@@ -228,6 +270,13 @@ def main():
     for a in ARTICLES:
         if write(f"articles/{a['slug']}/index.html", article_page(a)): changed.append(f"articles/{a['slug']}/index.html")
     print("articles:", "changed " + ", ".join(changed) if changed else "unchanged")
+    # 28 Dec 2026: article QA gate. Fails the build when a published article breaks the article standard.
+    import subprocess
+    qa = HERE / "article_qa.py"
+    if qa.is_file() and "--no-qa" not in sys.argv:
+        rc = subprocess.run([sys.executable, str(qa), str(ROOT)]).returncode
+        if rc:
+            sys.exit("article QA failed; fix the problems above before publishing")
 
 if __name__ == "__main__":
     main()
