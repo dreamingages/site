@@ -1,6 +1,6 @@
 # Dreaming Ages History — full episode catalog
 
-> Calm, researched history stories for sleep. 39 live episodes as of 26 December 2026. Short index: https://dreamingages.com/llms.txt
+> Calm, researched history stories for sleep. 40 live episodes as of 27 December 2026. Short index: https://dreamingages.com/llms.txt
 
 ## About
 
@@ -43,7 +43,7 @@ How episodes are made (from https://dreamingages.com/our-approach/):
 
 - [Ancient History for Sleep](https://dreamingages.com/ancient-history-for-sleep/) — ancient & classical history for sleep: Ice Age, Mesopotamia, Greece, the Silk Road, Rome (6 episodes)
 - [Medieval & Early-Modern History for Sleep](https://dreamingages.com/medieval-history-for-sleep/) — medieval, Tudor and early-modern history for sleep (17 episodes)
-- [Victorian & 19th-Century History for Sleep](https://dreamingages.com/victorian-history-for-sleep/) — Victorian and 19th-century history for sleep, plus the later Edwardian and 20th-century episodes (17 episodes)
+- [Victorian & 19th-Century History for Sleep](https://dreamingages.com/victorian-history-for-sleep/) — Victorian and 19th-century history for sleep, plus the later Edwardian and 20th-century episodes (18 episodes)
 - [World History for Sleep](https://dreamingages.com/world-history-for-sleep/) — world history for sleep: episodes set outside Europe (Asia, the Near East, the Americas, the prehistoric world) (8 episodes)
 
 ## Collections by mood & format
@@ -99,7 +99,7 @@ How episodes are made (from https://dreamingages.com/our-approach/):
 - [Night Journeys](#night-journeys) (3)
 - [Rain & Coasts](#rain-coasts) (2)
 - [Night Shifts](#night-shifts) (3)
-- [Other episodes](#other-episodes) (15)
+- [Other episodes](#other-episodes) (16)
 
 ### Winter Hearth
 
@@ -153,6 +153,7 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 - [Ancient Mesopotamia: Lighting a Clay Lamp at Dusk](https://dreamingages.com/episodes/mesopotamia/) — Mesopotamia · c. 1800 BC
 - [Ancient Greece History for Sleep 🌙 From Crete to Alexander](https://dreamingages.com/episodes/ancient-greece/) — Greece · c. 400 BC
 - [Silk Road History for Sleep 🌙 Drift Through Ancient Asia by Caravan](https://dreamingages.com/episodes/silk-road/) — the Silk Road · c. 100 BC
+- [Why Did Scots Welcome the New Year With a Lump of Coal? Hogmanay in Edinburgh (1905)](https://dreamingages.com/episodes/edinburgh-hogmanay-1905/) — 
 - [Christmas Eve in a German Toymakers' Mountain Village (Winter 1886)](https://dreamingages.com/episodes/german-christmas-1886/) — 
 - [Why Did Russian Families Sleep on Top of Their Stove in Winter? (1880)](https://dreamingages.com/episodes/russian-village-1880/) — 
 - [Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)](https://dreamingages.com/episodes/scott-hut-1911/) — 
@@ -223,6 +224,7 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 - [Fall Asleep on the Orient Express, Winter 1927](https://dreamingages.com/episodes/orient-express-winter/) — Paris to Constantinople on the Simplon-Orient-Express · 1927
 - [The Great Smog of London, 1952: A Night You Couldn't See](https://dreamingages.com/episodes/great-smog-of-london/) — London · 1952
 - [Snowed In by the Coal Fire in Britain's Big Freeze (Winter 1963)](https://dreamingages.com/episodes/big-freeze-1963/) — England · 1963
+- [Why Did Scots Welcome the New Year With a Lump of Coal? Hogmanay in Edinburgh (1905)](https://dreamingages.com/episodes/edinburgh-hogmanay-1905/) — 
 - [Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)](https://dreamingages.com/episodes/scott-hut-1911/) — 
 
 ## Browse by region
@@ -279,6 +281,7 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 
 ### Other places
 
+- [Why Did Scots Welcome the New Year With a Lump of Coal? Hogmanay in Edinburgh (1905)](https://dreamingages.com/episodes/edinburgh-hogmanay-1905/) — 
 - [Christmas Eve in a German Toymakers' Mountain Village (Winter 1886)](https://dreamingages.com/episodes/german-christmas-1886/) — 
 - [Why Did Russian Families Sleep on Top of Their Stove in Winter? (1880)](https://dreamingages.com/episodes/russian-village-1880/) — 
 - [Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)](https://dreamingages.com/episodes/scott-hut-1911/) — 
@@ -288,6 +291,16 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 ## Full episode reference
 
 Newest first.
+
+### Why Did Scots Welcome the New Year With a Lump of Coal? Hogmanay in Edinburgh (1905)
+
+- Era: 20th century
+- Region: Other places
+- Length: 3 hr 06 min
+- Published: 2026-12-27
+- Summary: Edinburgh history for sleep: a snowy Hogmanay night in 1905, spent by a coal fire in a tall Old Town tenement off the High Street, from blue winter dusk…
+- Episode page: https://dreamingages.com/episodes/edinburgh-hogmanay-1905/
+- YouTube: https://www.youtube.com/watch?v=jVB_X6IFTnI
 
 ### Why Did Russian Families Sleep on Top of Their Stove in Winter? (1880)
 

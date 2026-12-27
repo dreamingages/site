@@ -580,3 +580,6 @@ ARTICLES = ARTICLES + BATCH6
 
 from russian_village_article import RUSSIAN_VILLAGE
 ARTICLES = ARTICLES + RUSSIAN_VILLAGE
+
+from hogmanay_article import HOGMANAY
+ARTICLES = ARTICLES + HOGMANAY
