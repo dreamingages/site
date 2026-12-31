@@ -1,6 +1,6 @@
 # Dreaming Ages History — full episode catalog
 
-> Calm, researched history stories for sleep. 40 live episodes as of 27 December 2026. Short index: https://dreamingages.com/llms.txt
+> Calm, researched history stories for sleep. 43 live episodes as of 30 December 2026. Short index: https://dreamingages.com/llms.txt
 
 ## About
 
@@ -42,14 +42,14 @@ How episodes are made (from https://dreamingages.com/our-approach/):
 ## Collections by era & region
 
 - [Ancient History for Sleep](https://dreamingages.com/ancient-history-for-sleep/) — ancient & classical history for sleep: Ice Age, Mesopotamia, Greece, the Silk Road, Rome (6 episodes)
-- [Medieval & Early-Modern History for Sleep](https://dreamingages.com/medieval-history-for-sleep/) — medieval, Tudor and early-modern history for sleep (17 episodes)
-- [Victorian & 19th-Century History for Sleep](https://dreamingages.com/victorian-history-for-sleep/) — Victorian and 19th-century history for sleep, plus the later Edwardian and 20th-century episodes (18 episodes)
+- [Medieval & Early-Modern History for Sleep](https://dreamingages.com/medieval-history-for-sleep/) — medieval, Tudor and early-modern history for sleep (18 episodes)
+- [Victorian & 19th-Century History for Sleep](https://dreamingages.com/victorian-history-for-sleep/) — Victorian and 19th-century history for sleep, plus the later Edwardian and 20th-century episodes (19 episodes)
 - [World History for Sleep](https://dreamingages.com/world-history-for-sleep/) — world history for sleep: episodes set outside Europe (Asia, the Near East, the Americas, the prehistoric world) (8 episodes)
 
 ## Collections by mood & format
 
 - [History Podcasts for Sleep](https://dreamingages.com/history-podcasts-for-sleep/) — history podcasts for sleep: calm starter episodes of the Dreaming Ages sleep history podcast (Spotify, Apple Podcasts, YouTube) (10 episodes)
-- [Relaxing History Documentaries for Sleep](https://dreamingages.com/relaxing-history-documentaries/) — relaxing history documentaries for sleep: the one-to-two-hour episodes (10 episodes)
+- [Relaxing History Documentaries for Sleep](https://dreamingages.com/relaxing-history-documentaries/) — relaxing history documentaries for sleep: the one-to-two-hour episodes (11 episodes)
 - [Cozy Winter History Stories for Sleep](https://dreamingages.com/cozy-winter-history-stories/) — cozy winter history stories for sleep: snow, hearths, inns and Christmas nights (23 episodes)
 
 ## Illustrated history articles
@@ -99,7 +99,7 @@ How episodes are made (from https://dreamingages.com/our-approach/):
 - [Night Journeys](#night-journeys) (3)
 - [Rain & Coasts](#rain-coasts) (2)
 - [Night Shifts](#night-shifts) (3)
-- [Other episodes](#other-episodes) (16)
+- [Other episodes](#other-episodes) (19)
 
 ### Winter Hearth
 
@@ -154,7 +154,10 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 - [Ancient Greece History for Sleep 🌙 From Crete to Alexander](https://dreamingages.com/episodes/ancient-greece/) — Greece · c. 400 BC
 - [Silk Road History for Sleep 🌙 Drift Through Ancient Asia by Caravan](https://dreamingages.com/episodes/silk-road/) — the Silk Road · c. 100 BC
 - [Why Did Scots Welcome the New Year With a Lump of Coal? Hogmanay in Edinburgh (1905)](https://dreamingages.com/episodes/edinburgh-hogmanay-1905/) — 
+- [How Did People Stay Warm in Paper-Walled Old Tokyo? (Winter 1831)](https://dreamingages.com/episodes/edo-winter-1831/) — 
 - [Christmas Eve in a German Toymakers' Mountain Village (Winter 1886)](https://dreamingages.com/episodes/german-christmas-1886/) — 
+- [How Did Old Korean Houses Stay Warm Under Their Floors in Winter? (1590)](https://dreamingages.com/episodes/joseon-hanok-snowfall-1590/) — 
+- [How Did Romans Heat a Massive Bathhouse in Freezing Britain? (AD 140)](https://dreamingages.com/episodes/roman-bathhouse-aquae-sulis-140/) — 
 - [Why Did Russian Families Sleep on Top of Their Stove in Winter? (1880)](https://dreamingages.com/episodes/russian-village-1880/) — 
 - [Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)](https://dreamingages.com/episodes/scott-hut-1911/) — 
 - [The Great Frost That Froze Versailles (Winter 1709)](https://dreamingages.com/episodes/versailles-1709/) — 
@@ -193,6 +196,7 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 ### Renaissance and Tudor
 
 - [Fall Asleep in Hampton Court's Kitchens, 1540](https://dreamingages.com/episodes/hampton-court-kitchens/) — Hampton Court · 1540
+- [How Did Old Korean Houses Stay Warm Under Their Floors in Winter? (1590)](https://dreamingages.com/episodes/joseon-hanok-snowfall-1590/) — 
 
 ### 17th–18th century
 
@@ -215,6 +219,7 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 - [What Christmas Eve Was Really Like Inside the Biltmore Estate (1895)](https://dreamingages.com/episodes/biltmore-christmas-eve-1895/) — Biltmore · 1895
 - [The Loneliest Night Shift on the Victorian Railway (Winter 1895)](https://dreamingages.com/episodes/victorian-signal-box-1895/) — Blea Moor, Settle–Carlisle line, England · 1895
 - [Fall Asleep in a Snowy Japanese Inn, 1900](https://dreamingages.com/episodes/the-onsen-inn-with-no-electricity/) — Japan · 1900
+- [How Did People Stay Warm in Paper-Walled Old Tokyo? (Winter 1831)](https://dreamingages.com/episodes/edo-winter-1831/) — 
 - [Christmas Eve in a German Toymakers' Mountain Village (Winter 1886)](https://dreamingages.com/episodes/german-christmas-1886/) — 
 - [Why Did Russian Families Sleep on Top of Their Stove in Winter? (1880)](https://dreamingages.com/episodes/russian-village-1880/) — 
 
@@ -226,6 +231,10 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 - [Snowed In by the Coal Fire in Britain's Big Freeze (Winter 1963)](https://dreamingages.com/episodes/big-freeze-1963/) — England · 1963
 - [Why Did Scots Welcome the New Year With a Lump of Coal? Hogmanay in Edinburgh (1905)](https://dreamingages.com/episodes/edinburgh-hogmanay-1905/) — 
 - [Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)](https://dreamingages.com/episodes/scott-hut-1911/) — 
+
+### More episodes
+
+- [How Did Romans Heat a Massive Bathhouse in Freezing Britain? (AD 140)](https://dreamingages.com/episodes/roman-bathhouse-aquae-sulis-140/) — 
 
 ## Browse by region
 
@@ -282,7 +291,10 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 ### Other places
 
 - [Why Did Scots Welcome the New Year With a Lump of Coal? Hogmanay in Edinburgh (1905)](https://dreamingages.com/episodes/edinburgh-hogmanay-1905/) — 
+- [How Did People Stay Warm in Paper-Walled Old Tokyo? (Winter 1831)](https://dreamingages.com/episodes/edo-winter-1831/) — 
 - [Christmas Eve in a German Toymakers' Mountain Village (Winter 1886)](https://dreamingages.com/episodes/german-christmas-1886/) — 
+- [How Did Old Korean Houses Stay Warm Under Their Floors in Winter? (1590)](https://dreamingages.com/episodes/joseon-hanok-snowfall-1590/) — 
+- [How Did Romans Heat a Massive Bathhouse in Freezing Britain? (AD 140)](https://dreamingages.com/episodes/roman-bathhouse-aquae-sulis-140/) — 
 - [Why Did Russian Families Sleep on Top of Their Stove in Winter? (1880)](https://dreamingages.com/episodes/russian-village-1880/) — 
 - [Four Months Without the Sun in Scott's Antarctic Hut (Winter 1911)](https://dreamingages.com/episodes/scott-hut-1911/) — 
 - [The Great Frost That Froze Versailles (Winter 1709)](https://dreamingages.com/episodes/versailles-1709/) — 
@@ -291,6 +303,39 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 ## Full episode reference
 
 Newest first.
+
+### How Did Old Korean Houses Stay Warm Under Their Floors in Winter? (1590)
+
+- Era: Renaissance and Tudor
+- Region: Other places
+- Length: 3 hr 02 min
+- Published: 2026-12-30
+- Summary: Joseon Korea history for sleep: a snowy winter night in 1590 inside a traditional Korean hanok in Hanyang, warmed from beneath by ondol stone-flue floors.
+- Episode page: https://dreamingages.com/episodes/joseon-hanok-snowfall-1590/
+- Reading list: https://dreamingages.com/reading/joseon-hanok-snowfall-1590/
+- YouTube: https://www.youtube.com/watch?v=dWYy5lzVE6E
+
+### How Did People Stay Warm in Paper-Walled Old Tokyo? (Winter 1831)
+
+- Era: Victorian and the 19th century
+- Region: Other places
+- Length: 3 hr 15 min
+- Published: 2026-12-29
+- Summary: Old Tokyo history for sleep: a winter night in a paper shop in Edo in 1831, with falling snow, a kotatsu, the fire-watchers' wooden clappers and noodles…
+- Episode page: https://dreamingages.com/episodes/edo-winter-1831/
+- Reading list: https://dreamingages.com/reading/edo-winter-1831/
+- YouTube: https://www.youtube.com/watch?v=P5RhYFHzuw0
+
+### How Did Romans Heat a Massive Bathhouse in Freezing Britain? (AD 140)
+
+- Era: More episodes
+- Region: Other places
+- Length: 2 hr 01 min
+- Published: 2026-12-28
+- Summary: Roman bathhouse history for sleep: a rainy October evening in AD 140 inside the steaming baths of Aquae Sulis, the Roman spa town that is now Bath in…
+- Episode page: https://dreamingages.com/episodes/roman-bathhouse-aquae-sulis-140/
+- Reading list: https://dreamingages.com/reading/roman-bathhouse-aquae-sulis-140/
+- YouTube: https://www.youtube.com/watch?v=pMHzJuWH7KM
 
 ### Why Did Scots Welcome the New Year With a Lump of Coal? Hogmanay in Edinburgh (1905)
 

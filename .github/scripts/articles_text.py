@@ -583,3 +583,12 @@ ARTICLES = ARTICLES + RUSSIAN_VILLAGE
 
 from hogmanay_article import HOGMANAY
 ARTICLES = ARTICLES + HOGMANAY
+
+from aquae_sulis_article import AQUAE_SULIS
+ARTICLES = ARTICLES + AQUAE_SULIS
+
+from edo_winter_article import EDO_WINTER
+ARTICLES = ARTICLES + EDO_WINTER
+
+from joseon_hanok_article import JOSEON_HANOK
+ARTICLES = ARTICLES + JOSEON_HANOK
