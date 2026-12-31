@@ -1,6 +1,6 @@
 # Dreaming Ages History — full episode catalog
 
-> Calm, researched history stories for sleep. 43 live episodes as of 30 December 2026. Short index: https://dreamingages.com/llms.txt
+> Calm, researched history stories for sleep. 44 live episodes as of 31 December 2026. Short index: https://dreamingages.com/llms.txt
 
 ## About
 
@@ -42,7 +42,7 @@ How episodes are made (from https://dreamingages.com/our-approach/):
 ## Collections by era & region
 
 - [Ancient History for Sleep](https://dreamingages.com/ancient-history-for-sleep/) — ancient & classical history for sleep: Ice Age, Mesopotamia, Greece, the Silk Road, Rome (6 episodes)
-- [Medieval & Early-Modern History for Sleep](https://dreamingages.com/medieval-history-for-sleep/) — medieval, Tudor and early-modern history for sleep (18 episodes)
+- [Medieval & Early-Modern History for Sleep](https://dreamingages.com/medieval-history-for-sleep/) — medieval, Tudor and early-modern history for sleep (19 episodes)
 - [Victorian & 19th-Century History for Sleep](https://dreamingages.com/victorian-history-for-sleep/) — Victorian and 19th-century history for sleep, plus the later Edwardian and 20th-century episodes (19 episodes)
 - [World History for Sleep](https://dreamingages.com/world-history-for-sleep/) — world history for sleep: episodes set outside Europe (Asia, the Near East, the Americas, the prehistoric world) (8 episodes)
 
@@ -99,7 +99,7 @@ How episodes are made (from https://dreamingages.com/our-approach/):
 - [Night Journeys](#night-journeys) (3)
 - [Rain & Coasts](#rain-coasts) (2)
 - [Night Shifts](#night-shifts) (3)
-- [Other episodes](#other-episodes) (19)
+- [Other episodes](#other-episodes) (20)
 
 ### Winter Hearth
 
@@ -156,6 +156,7 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 - [Why Did Scots Welcome the New Year With a Lump of Coal? Hogmanay in Edinburgh (1905)](https://dreamingages.com/episodes/edinburgh-hogmanay-1905/) — 
 - [How Did People Stay Warm in Paper-Walled Old Tokyo? (Winter 1831)](https://dreamingages.com/episodes/edo-winter-1831/) — 
 - [Christmas Eve in a German Toymakers' Mountain Village (Winter 1886)](https://dreamingages.com/episodes/german-christmas-1886/) — 
+- [How Did Riverboats Travel 1,000 Miles Across Medieval China at Night? (1120)](https://dreamingages.com/episodes/grand-canal-riverboat-1120/) — 
 - [How Did Old Korean Houses Stay Warm Under Their Floors in Winter? (1590)](https://dreamingages.com/episodes/joseon-hanok-snowfall-1590/) — 
 - [How Did Romans Heat a Massive Bathhouse in Freezing Britain? (AD 140)](https://dreamingages.com/episodes/roman-bathhouse-aquae-sulis-140/) — 
 - [Why Did Russian Families Sleep on Top of Their Stove in Winter? (1880)](https://dreamingages.com/episodes/russian-village-1880/) — 
@@ -191,6 +192,7 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 - [Fall Asleep on the Canals of Venice, 1600](https://dreamingages.com/episodes/a-night-in-venice/) — Venice · 1400
 - [Medieval Halloween History for Sleep 🌙 Soul Cakes and Bells](https://dreamingages.com/episodes/all-hallows/) — medieval Europe · 1400
 - [Could Medieval Alchemists Really Make Gold?](https://dreamingages.com/episodes/medieval-alchemists/) — medieval Europe · 1400
+- [How Did Riverboats Travel 1,000 Miles Across Medieval China at Night? (1120)](https://dreamingages.com/episodes/grand-canal-riverboat-1120/) — 
 - [The Polar Night in a Viking Chieftain's Longhouse (Winter AD 900)](https://dreamingages.com/episodes/viking-longhouse-950/) — 
 
 ### Renaissance and Tudor
@@ -293,6 +295,7 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 - [Why Did Scots Welcome the New Year With a Lump of Coal? Hogmanay in Edinburgh (1905)](https://dreamingages.com/episodes/edinburgh-hogmanay-1905/) — 
 - [How Did People Stay Warm in Paper-Walled Old Tokyo? (Winter 1831)](https://dreamingages.com/episodes/edo-winter-1831/) — 
 - [Christmas Eve in a German Toymakers' Mountain Village (Winter 1886)](https://dreamingages.com/episodes/german-christmas-1886/) — 
+- [How Did Riverboats Travel 1,000 Miles Across Medieval China at Night? (1120)](https://dreamingages.com/episodes/grand-canal-riverboat-1120/) — 
 - [How Did Old Korean Houses Stay Warm Under Their Floors in Winter? (1590)](https://dreamingages.com/episodes/joseon-hanok-snowfall-1590/) — 
 - [How Did Romans Heat a Massive Bathhouse in Freezing Britain? (AD 140)](https://dreamingages.com/episodes/roman-bathhouse-aquae-sulis-140/) — 
 - [Why Did Russian Families Sleep on Top of Their Stove in Winter? (1880)](https://dreamingages.com/episodes/russian-village-1880/) — 
@@ -303,6 +306,17 @@ Episodes without a mood label (mostly the earlier one-to-two-hour ancient and me
 ## Full episode reference
 
 Newest first.
+
+### How Did Riverboats Travel 1,000 Miles Across Medieval China at Night? (1120)
+
+- Era: Medieval
+- Region: Other places
+- Length: 3 hr 02 min
+- Published: 2026-12-31
+- Summary: Grand Canal history for sleep: an early autumn night in 1120 aboard a hired riverboat, from Xiuzhou (today's Jiaxing) south to Hangzhou.
+- Episode page: https://dreamingages.com/episodes/grand-canal-riverboat-1120/
+- Reading list: https://dreamingages.com/reading/grand-canal-riverboat-1120/
+- YouTube: https://www.youtube.com/watch?v=zyMSQHh3SR8
 
 ### How Did Old Korean Houses Stay Warm Under Their Floors in Winter? (1590)
 
