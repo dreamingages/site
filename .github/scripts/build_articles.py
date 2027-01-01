@@ -284,22 +284,20 @@ def hub_page():
         crumb_ld([("Home", SITE + "/"), ("Articles", url)]),
     ]
     out = [head(HUB_TITLE, HUB_DESC, url, img, "website", graph)]
-    cards = []
-    for a in ARTICLES:
-        cards.append(f'<li class="art-card"><a href="/articles/{a["slug"]}/"><img src="{a.get("hero") or f"https://i.ytimg.com/vi/{a['vid']}/mqdefault.jpg"}" alt="{E(a.get("hero_alt", a["img_alt"]))}" loading="lazy" width="320" height="180"></a><div><p class="hub-meta">{E(a["kicker"])}</p><h3><a href="/articles/{a["slug"]}/">{E(a["h1"])}</a></h3><p>{E(a["desc"])}</p><p class="hub-links"><a href="/articles/{a["slug"]}/">Read the article</a> · <a href="/episodes/{a["ep"]}/">Episode page</a></p></div></li>')
-    b = ['<div class="wrap" id="da-main">', '<header class="hero">', '<div class="moon" aria-hidden="true"></div>',
-         '<div class="brand">Dreaming Ages History</div>', '<p class="hub-crumb"><a href="/">Home</a> › Articles</p>',
+    from build_compact_indexes import articles_catalog, CSS as INDEX_CSS, JS as INDEX_JS
+    out[-1] = out[-1].replace("</head>", INDEX_CSS + INDEX_JS + "</head>", 1)
+    b = ['<div class="wrap ix-page ix-articles" id="da-main">', '<header class="hero ix-intro">',
+         '<p class="hub-crumb"><a href="/">Home</a> › Articles</p>',
          '<h1>Illustrated History Articles</h1>',
          '<p>Short, calm, illustrated answers to curious questions about everyday life in the past, each one paired with a Dreaming Ages sleep story.</p>',
-         '<div class="jump"><a class="btn ghost" href="#articles-h">Browse the articles</a><a class="btn ghost" href="/episodes/">All episodes</a></div>', '</header>', '',
-         '<section aria-labelledby="articles-h">', '<div class="sec-title"><h2 id="articles-h">History questions, answered</h2></div>',
-         '<ul class="art-list">' + "\n".join(cards) + '</ul>', '</section>', '',
+         '</header>', '', articles_catalog(ARTICLES), '',
+         '<div class="ix-bottom">',
          '<section aria-labelledby="guides-h">', '<div class="cta">', '<h3 id="guides-h">Free printable Companion Guides</h3>',
          '<p>Every episode has a free printable Companion Guide PDF with maps, timelines, key people and further reading.</p>',
          '<div class="jump"><a class="btn" href="/sleep/?ref=articles#signup">Get the free Companion Guides by email</a></div>', '</div>', '</section>', '',
          '<section aria-labelledby="more-h">', '<div class="sec-title"><h2 id="more-h">More ways to browse</h2></div>',
-         '<div class="note"><a href="/history-for-sleep/">History for sleep</a> · <a href="/bedtime-history-stories/">Bedtime history stories</a> · <a href="/ancient-history-for-sleep/">Ancient &amp; classical</a> · <a href="/medieval-history-for-sleep/">Medieval &amp; early modern</a> · <a href="/cozy-winter-history-stories/">Cozy winter history stories</a> · <a href="/relaxing-history-documentaries/">Relaxing history documentaries</a> · <a href="/history-podcasts-for-sleep/">History podcasts for sleep</a> · <a href="/episodes/">All episodes</a> · <a href="/reading/">Reading lists</a></div>',
-         '</section>', '', SUPPORT, '']
+         '<div class="note ix-explore"><a href="/history-for-sleep/">History for sleep</a><a href="/bedtime-history-stories/">Bedtime stories</a><a href="/cozy-winter-history-stories/">Cozy winter stories</a><a href="/episodes/">All episodes</a><a href="/reading/">Reading lists</a></div>',
+         '</section>', '', SUPPORT, '</div>']
     return "\n".join(out) + "\n" + "\n".join(b) + "\n" + foot()
 
 def write(rel, text):
