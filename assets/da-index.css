@@ -193,3 +193,9 @@ body:has(> main.ix-companions) > .moon{display:none!important}
 :root:root body .ix-page .ix-card h3{grid-column:2!important;grid-row:2!important;align-self:start!important}
 :root:root body .ix-page .ix-card .ix-blurb{grid-column:1 / -1!important;grid-row:3!important;margin-top:3px!important}
 }
+/* Hidden search elements must override the layout rules above. */
+:root:root:root:root body .ix-page .ix-card[hidden],
+:root:root:root:root body .ix-page .ix-era[hidden],
+:root:root:root:root body .ix-page .ix-more[hidden],
+:root:root:root:root body .ix-page .ix-section[hidden]
+{display:none!important}
