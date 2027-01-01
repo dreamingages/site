@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 
 YT = "https://www.youtube.com/@DreamingAgesHistory"
+YT_MUSIC = "https://music.youtube.com/playlist?list=PLDM7cZSRUIeE"
 SPOT = "https://open.spotify.com/show/1yXCmMATNP3JGeYehVtYCt"
 APPLE = "https://podcasts.apple.com/us/podcast/id6819722484"
 RSS = "https://anchor.fm/s/1182cd9b8/podcast/rss"
@@ -41,7 +42,7 @@ def header(f, old):
         f'<a href="/articles/"{cur(arts)}>Articles</a>'
         f'<a href="/sleep/"{cur(comp)}>Companion Guides</a>'
         f'<details class="da-listen"><summary>Listen</summary><ul>'
-        f'<li><a href="{YT}">YouTube</a></li><li><a href="{SPOT}">Spotify</a></li>'
+        f'<li><a href="{YT_MUSIC}">YouTube Music</a></li><li><a href="{SPOT}">Spotify</a></li>'
         f'<li><a href="{APPLE}">Apple Podcasts</a></li><li><a href="{RSS}">RSS feed</a></li>'
         f'</ul></details>'
         f'<a class="da-cta" href="{YT}">Watch on YouTube</a>'
@@ -56,7 +57,7 @@ def footer(f):
     cols = [
         ("Explore", [li("/episodes/", "Episodes", url), li("/articles/", "Articles", url), li("/sleep/", "Companion Guides", url), li("/reading/", "Reading lists", url), li("/sleep-quiz/", "Sleep quiz", url)]),
         ("Sleep", [li("/history-for-sleep/", "History for sleep", url), li("/bedtime-history-stories/", "Bedtime stories", url), li("/sleep-guide/", "Sleep guide", url)]),
-        ("Listen", [f'<li><a href="{YT}">YouTube</a></li>', f'<li><a href="{SPOT}">Spotify</a></li>', f'<li><a href="{APPLE}">Apple Podcasts</a></li>', f'<li><a href="{RSS}">RSS feed</a></li>']),
+        ("Listen", [f'<li><a href="{YT_MUSIC}">YouTube Music</a></li>', f'<li><a href="{SPOT}">Spotify</a></li>', f'<li><a href="{APPLE}">Apple Podcasts</a></li>', f'<li><a href="{RSS}">RSS feed</a></li>']),
         ("About", [li("/our-approach/", "Our approach", url), f'<li><a href="{BMC}" target="_blank" rel="noopener">Support the channel</a></li>', li("/accessibility/", "Accessibility", url), li("/privacy/", "Privacy", url), li("/terms/", "Terms", url)]),
     ]
     colhtml = "".join(f'<div class="da-foot-col"><h2>{h}</h2><ul>{"".join(items)}</ul></div>' for h, items in cols)
