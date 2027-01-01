@@ -257,6 +257,8 @@ def hub_page():
     return "\n".join(out) + "\n" + "\n".join(b) + "\n" + foot()
 
 def write(rel, text):
+    from build_nav import apply as apply_site_nav
+    text = apply_site_nav(rel, text)
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     old = p.read_text(encoding="utf-8") if p.is_file() else None

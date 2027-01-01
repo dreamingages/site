@@ -344,6 +344,8 @@ def main():
     for page in LINK_PAGES:
         t = (ROOT / page).read_text(encoding="utf-8")
         writes[page] = H.ensure_css_link(place_themes(page, t))
+    from build_nav import apply as apply_site_nav
+    writes = {rel: apply_site_nav(rel, text) for rel, text in writes.items()}
     changed = []
     for rel, text in writes.items():
         p = ROOT / rel

@@ -343,6 +343,8 @@ def main():
         writes[page] = ensure_css_link(place_block(page, t, hubs_nav(hubs, counts, label=page in ("index.html", "episodes/index.html"))))
         if page == "episodes/index.html":
             writes[page] = episodes_index_article_links(writes[page])
+    from build_nav import apply as apply_site_nav
+    writes = {rel: apply_site_nav(rel, text) for rel, text in writes.items()}
     changed = []
     for rel, text in writes.items():
         p = ROOT / rel
