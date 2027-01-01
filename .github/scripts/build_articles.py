@@ -129,7 +129,7 @@ def head(title, desc, url, image, ogtype, graph):
         f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{image}">',
     ])
     return "\n".join(['<!doctype html>', '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/img/icon_dusk_32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">',
-        metas, "", assets.rstrip("\n"), hub_css, CSS, f'<script type="application/ld+json">{ld({"@context": "https://schema.org", "@graph": graph})}</script>', "</head>", bt.rstrip("\n")])
+        metas, "", assets.rstrip("\n"), hub_css, CSS, f'<script type="application/ld+json">{ld({"@context": "https://schema.org", "@graph": graph})}</script>', H.entity_block().rstrip("\n"), "</head>", bt.rstrip("\n")])
 
 def foot():
     return H.template_parts()[3]
@@ -167,8 +167,8 @@ def article_page(a):
     graph = [
         {"@type": "Article", "@id": url + "#article", "headline": a["h1"], "description": a["desc"], "image": [img] + [SITE + fg["src"] for fg in a.get("figures", [])] if a.get("figures") else img,
          "datePublished": a.get("published", PUBLISHED), "dateModified": a.get("modified", a.get("published", PUBLISHED)), "inLanguage": "en",
-         "author": {"@type": "Organization", "name": "Dreaming Ages", "url": SITE + "/"},
-         "publisher": {"@type": "Organization", "name": "Dreaming Ages", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/img/logo_dusk_circle_256.webp"}},
+         "author": {"@id": SITE + "/#org"},
+         "publisher": {"@id": SITE + "/#org"},
          "mainEntityOfPage": {"@type": "WebPage", "@id": url}, "about": a["ep_name"]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in a["faq"]]},
         crumb_ld([("Home", SITE + "/"), ("Articles", SITE + "/articles/"), (a["crumb"], url)]),

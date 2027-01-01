@@ -21,6 +21,7 @@ SITE = B.SITE
 REMOVED_IDS = {"aDknujtkpDk", "xsIrmCFqg64", "GVuW1L1JBYw", "kTbvnrO-r1I", "r09bahHYVJw", "SSYKfzUvcLw",
                "XgBRHvoxty0", "jAIuxlQ0pj0", "XAQAb2puQ8Y", "8GVZ6SVsAnE", "R5GMinpeddA"}
 TEMPLATE = ROOT / "history-for-sleep" / "index.html"
+ENTITY_START, ENTITY_END = "<!--DA-ENTITY:START-->", "<!--DA-ENTITY:END-->"
 SUB = "https://www.youtube.com/@DreamingAgesHistory?sub_confirmation=1"
 SPOTIFY = B.SPOTIFY
 APPLE = B.APPLE
@@ -73,6 +74,24 @@ def hub_members(hub, eps, cfg):
         if member: out.append(x)
     out.sort(key=lambda x: (x["year"] if x["year"] is not None else 9999, x["slug"]))
     return out
+
+# 1 Jan 2027 (Gemini visibility): every page carries the site-wide Organization + PodcastSeries block
+# (<!--DA-ENTITY:START--> ... <!--DA-ENTITY:END-->, just before </head>). Generated pages copy it from the
+# /history-for-sleep/ template so a rebuild never drops it.
+def entity_block():
+    h = TEMPLATE.read_text(encoding="utf-8")
+    a, b = h.find(ENTITY_START), h.find(ENTITY_END)
+    if a < 0 or b < a:
+        sys.exit("entity block missing from /history-for-sleep/; restore it before rebuilding")
+    return h[a:b + len(ENTITY_END)] + "\n"
+
+def with_entity(page):
+    if ENTITY_START in page:
+        return page
+    i = page.find("</head>")
+    if i < 0:
+        sys.exit("generated page has no </head>")
+    return page[:i] + entity_block() + page[i:]
 
 def template_parts():
     h = TEMPLATE.read_text(encoding="utf-8")
@@ -159,7 +178,7 @@ def build_page(hub, members, hubs, tpl, total):
     graph = [
         {"@type": "CollectionPage", "@id": url + "#collection", "url": url, "name": hub["h1"], "description": desc,
          "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": SITE + "/#website", "name": "Dreaming Ages", "url": SITE + "/"},
-         "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "Dreaming Ages History", "url": SITE + "/"},
+         "publisher": {"@id": SITE + "/#org"},
          "breadcrumb": {"@id": url + "#breadcrumb"},
          "mainEntity": {"@type": "ItemList", "name": hub["list_name"], "numberOfItems": n,
                         "itemListOrder": "https://schema.org/ItemListOrderAscending",
@@ -183,6 +202,7 @@ def build_page(hub, members, hubs, tpl, total):
     if 'twitter:title' not in top:
         top = top.replace('<meta name="twitter:card"', f'<meta name="twitter:title" content="{E(hub["og_title"])}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:card"', 1)
     head = top + assets + HUB_CSS + "\n" + '<script type="application/ld+json">' + ld({"@context": "https://schema.org", "@graph": graph}) + "</script>\n</head>\n"
+    head = with_entity(head)
 
     lens = [x["seconds"] for x in members if x.get("seconds")]
     body = [body_top + '<div class="wrap" id="da-main">',

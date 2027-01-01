@@ -104,12 +104,12 @@ INTENT_CSS = """<style id="da-intent-css">
 PAGES = [
  {
   "slug": "history-podcasts-for-sleep", "kind": "podcasts", "nav": "History podcasts for sleep",
-  "title": "History Podcasts for Sleep · Calm Sleep History Podcast · Dreaming Ages",
-  "og_title": "History Podcasts for Sleep · Dreaming Ages",
+  "title": "Best History Podcasts to Fall Asleep To · Calm History Podcast for Sleep · Dreaming Ages",
+  "og_title": "Best History Podcasts to Fall Asleep To · Dreaming Ages",
   "h1": "History Podcasts for Sleep",
   "crumb": "History podcasts for sleep",
-  "description": "History podcasts for sleep: calm, researched sleep history podcast episodes with one steady narrator, one to three hours long, no mid-video ads. Listen free on Spotify, Apple Podcasts and YouTube.",
-  "tagline": "A calm history podcast to fall asleep to: {n} starter episodes below, {total} live episodes in all, each with a single steady narrator and no mid-video ads.",
+  "description": "The best history podcasts to fall asleep to are long, calm and free of sudden ads. Dreaming Ages is a history podcast for sleep with one steady narrator and episodes of one to three hours, free on Spotify, Apple Podcasts and YouTube.",
+  "tagline": "A good history podcast to fall asleep to is long, steady and quiet. Dreaming Ages is a calm history podcast for sleep: {n} starter episodes below, {total} live episodes in all, one steady narrator and no mid-video ads.",
   "about_h": "What is a good history podcast for sleep?",
   "intro": [
    "A good history podcast for sleep is long, steady and calm: one quiet voice, no sudden music, no ad breaks in the middle of the night, and a story that is interesting enough to follow but never tense. Dreaming Ages History is a sleep history podcast built exactly that way. Each episode spends one slow evening in a real historical place, from clay-lamp streets in ancient Mesopotamia to a snowbound coaching inn in 1795, told at an unhurried pace.",
@@ -121,6 +121,7 @@ PAGES = [
   "order_note": "starters first, then the newest episodes",
   "faq_h": "Questions about history podcasts for sleep",
   "faq": [
+   ("What makes a history podcast good to fall asleep to?", "Look for episodes that run for hours, keep one quiet narrator, and never break the night with ads or sudden music. Dreaming Ages is made that way, with researched episodes of one to three hours on Spotify, Apple Podcasts, Amazon Music and YouTube."),
    ("Where can I listen to the Dreaming Ages history podcast?", "Dreaming Ages History is free on Spotify, Apple Podcasts, Amazon Music and YouTube, and in any podcast app that accepts an RSS feed (anchor.fm/s/1182cd9b8/podcast/rss). It is also listed in directories such as Pocket Casts, Castbox, Podchaser and iHeartRadio."),
    ("Is there a calm history podcast to fall asleep to with no ads?", "Yes. Dreaming Ages episodes are built without mid-video ad breaks, loud music stings or sudden sound effects, and each one is read by a single steady narrator."),
    ("How long are the sleep history podcast episodes?", "Episodes run between one and three hours, and newer releases are around three hours, so you can fall asleep without the audio ending early."),
@@ -229,7 +230,7 @@ def build_page(page, members, tpl, total):
     graph = [
         {"@type": "CollectionPage", "@id": url + "#collection", "url": url, "name": page["h1"], "description": desc,
          "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": SITE + "/#website", "name": "Dreaming Ages", "url": SITE + "/"},
-         "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "Dreaming Ages History", "url": SITE + "/"},
+         "publisher": {"@id": SITE + "/#org"},
          "breadcrumb": {"@id": url + "#breadcrumb"},
          "mainEntity": {"@type": "ItemList", "name": page["list_name"], "numberOfItems": n,
                         "itemListOrder": "https://schema.org/ItemListOrderAscending",
@@ -257,6 +258,7 @@ def build_page(page, members, tpl, total):
         top = top.replace('<meta name="twitter:card"', f'<meta name="twitter:title" content="{E(page["og_title"])}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:card"', 1)
     assets = re.sub(r'<style id="da-(hub|intent)-css">.*?</style>\n?', "", assets, flags=re.S)
     head = top + assets + H.HUB_CSS + "\n" + INTENT_CSS + "\n" + '<script type="application/ld+json">' + H.ld({"@context": "https://schema.org", "@graph": graph}) + "</script>\n</head>\n"
+    head = H.with_entity(head)
 
     # 25 Dec 2026 (Ian): approved Option A hero = single gold pill + quiet single-line text links (as on Illustrated History Articles)
     SEP = '<span class="art-cta-sep" aria-hidden="true">&middot;</span>'
