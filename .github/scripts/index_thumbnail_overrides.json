@@ -23,9 +23,9 @@
   {
     "article": "what-was-ancient-rome-like-at-night",
     "episode": "ancient-rome-at-night",
-    "method": "alternate",
-    "source": "articles/what-was-ancient-rome-like-at-night/img/rome-dusk-tiber-lamps.jpg",
-    "grade": null
+    "method": "generated",
+    "source": ".github/scripts/index-thumbnail-sources/what-was-ancient-rome-like-at-night-generated.webp",
+    "grade": "glow"
   },
   {
     "article": "tudor-kitchen-hampton-court",
@@ -37,9 +37,9 @@
   {
     "article": "medieval-alchemists-making-gold",
     "episode": "medieval-alchemists",
-    "method": "grade",
-    "source": "articles/medieval-alchemists-making-gold/img/fig-02.jpg",
-    "grade": "night"
+    "method": "generated",
+    "source": ".github/scripts/index-thumbnail-sources/medieval-alchemists-making-gold-generated.webp",
+    "grade": "glow"
   },
   {
     "article": "biltmore-christmas-eve-1895",
@@ -58,16 +58,16 @@
   {
     "article": "why-did-people-have-two-sleeps",
     "episode": "two-sleep",
-    "method": "alternate",
-    "source": ".github/scripts/index-thumbnail-sources/why-did-people-have-two-sleeps.webp",
-    "grade": null
+    "method": "generated",
+    "source": ".github/scripts/index-thumbnail-sources/why-did-people-have-two-sleeps-generated.webp",
+    "grade": "glow"
   },
   {
     "article": "edwardian-bookshop-christmas-eve-1906",
     "episode": "edwardian-bookshop-1906",
-    "method": "grade",
-    "source": "articles/edwardian-bookshop-christmas-eve-1906/img/hero.jpg",
-    "grade": "night"
+    "method": "generated",
+    "source": ".github/scripts/index-thumbnail-sources/edwardian-bookshop-christmas-eve-1906-generated.webp",
+    "grade": "glow"
   },
   {
     "article": "tower-of-london-1828",
@@ -93,23 +93,23 @@
   {
     "article": "orient-express-winter-1927",
     "episode": "orient-express-winter",
-    "method": "alternate",
-    "source": "articles/orient-express-winter-1927/img/fig-01.jpg",
-    "grade": null
+    "method": "generated",
+    "source": ".github/scripts/index-thumbnail-sources/orient-express-winter-1927-generated.webp",
+    "grade": "glow"
   },
   {
     "article": "victorian-london-christmas-eve-1843",
     "episode": "victorian-london-christmas-1843",
-    "method": "grade",
-    "source": "articles/victorian-london-christmas-eve-1843/img/hero.jpg",
-    "grade": "night"
+    "method": "generated",
+    "source": ".github/scripts/index-thumbnail-sources/victorian-london-christmas-eve-1843-generated.webp",
+    "grade": "glow"
   },
   {
     "article": "mont-saint-michel-1228",
     "episode": "mont-saint-michel-1228",
-    "method": "alternate",
-    "source": ".github/scripts/index-thumbnail-sources/mont-saint-michel-1228.webp",
-    "grade": null
+    "method": "generated",
+    "source": ".github/scripts/index-thumbnail-sources/mont-saint-michel-1228-generated.webp",
+    "grade": "glow"
   },
   {
     "article": "great-frost-of-1709-versailles",
@@ -149,9 +149,9 @@
   {
     "article": "windsor-castle-christmas-1848",
     "episode": "windsor-christmas-1848",
-    "method": "grade",
-    "source": "articles/windsor-castle-christmas-1848/img/hero.jpg",
-    "grade": "night"
+    "method": "generated",
+    "source": ".github/scripts/index-thumbnail-sources/windsor-castle-christmas-1848-generated.webp",
+    "grade": "glow"
   },
   {
     "article": "highland-sleeper-train-1890",

@@ -135,7 +135,22 @@ def thumb(src):
 
 THUMBNAIL_OVERRIDES=load("index_thumbnail_overrides.json")
 
+def glowed_thumbnail(im):
+    # Brighten generated scenes while preserving their warm colors and contrast.
+    from PIL import ImageEnhance
+    im=im.convert("RGB")
+    small=im.resize((64,36))
+    data=list(small.getdata()) if not hasattr(small,"get_flattened_data") else list(small.get_flattened_data())
+    gamma=1.0
+    for step in range(0,71):
+        gamma=1-step*.01
+        ys=[.2126*(r/255)**gamma+.7152*(g/255)**gamma+.0722*(b/255)**gamma for r,g,b in data]
+        if sum(ys)/len(ys)*255>=108:break
+    lut=[round(255*(v/255)**gamma) for v in range(256)]
+    return ImageEnhance.Color(im.point(lut*3)).enhance(1.08)
+
 def graded_thumbnail(im, grade):
+    if grade=="glow":return glowed_thumbnail(im)
     # Lift shadows and midtones while retaining black and white points.
     if not grade:return im
     if grade=="night":
