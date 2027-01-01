@@ -38,7 +38,7 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "Dreaming Ages", 
        "sameAs": SAMEAS}
 PODCAST = {"@type": "PodcastSeries", "@id": SITE + "/#podcast", "name": "Dreaming Ages History",
            "alternateName": "Dreaming Ages: History for Sleep",
-           "description": "Calm, researched history stories made for sleep: one to three hours long, single gentle narrator, no mid-video ads, and free printable companion guides.",
+           "description": "Calm, researched history stories made for sleep: one to three hours long, single gentle narrator and free printable companion guides.",
            "url": SITE + "/", "webFeed": RSS, "inLanguage": "en",
            "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"},
            "sameAs": SAMEAS + [RSS]}

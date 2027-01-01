@@ -217,7 +217,7 @@ def article_page(a):
         if fold:
             b.append('</details>')
         if i == 2:
-            b.append(f'<p class="art-listen">Hear the whole story slowly told: <a href="/episodes/{a["ep"]}/">{E(a["ep_name"])}</a>, a calm Dreaming Ages sleep story with no mid-video ads.</p>')
+            b.append(f'<p class="art-listen">Hear the whole story slowly told: <a href="/episodes/{a["ep"]}/">{E(a["ep_name"])}</a>, a calm Dreaming Ages sleep story.</p>')
     b.append('</article>')
     b += ['', '<section aria-labelledby="listen-h">', '<div class="cta">', '<h3 id="listen-h">Listen to the episode</h3>',
           f'<p>This article draws on the research behind <a href="/episodes/{a["ep"]}/">{E(a["ep_name"])}</a>. Settle in and let the story carry you to sleep.</p>',

@@ -68,7 +68,7 @@ def label(x):
     bits = [b for b in (x["place"], year_label(x["year"])) if b]
     return " · ".join(bits)
 
-OVERVIEW = """Dreaming Ages History is a YouTube channel and sleep podcast of calm, researched history stories made for falling asleep. Each episode spends one slow night somewhere in the past, with a single steady narrator, no mid-video ad breaks and no cliff-hangers. Episodes usually run between one and three hours (newer episodes are around three hours). Every episode also has a free printable Companion Guide PDF and a companion reading list."""
+OVERVIEW = """Dreaming Ages History is a YouTube channel and sleep podcast of calm, researched history stories made for falling asleep. Each episode spends one slow night somewhere in the past, with a single steady narrator and no cliff-hangers. Episodes usually run between one and three hours (newer episodes are around three hours). Every episode also has a free printable Companion Guide PDF and a companion reading list."""
 
 def build_short(eps):
     L = ["# Dreaming Ages History", "", OVERVIEW + " Narration is an AI voice and the images are AI-generated; this is disclosed on the site and on every video.", "",
@@ -99,7 +99,7 @@ def build_full(cat, eras, eps):
          "- Interesting, never exciting: lamplit streets, markets at dusk and the rhythms of ordinary life, calm enough to let go of.",
          "- A slow, steady voice at about 115 words a minute; quiet music beneath it that eases down; nothing sudden, no loud outro.",
          "- No cliff-hangers: chapters don't end on teasers, and harder moments in history are told plainly, without graphic detail.",
-         "- No mid-video ad breaks.",
+         "- Slow narration and quiet music.",
          "- Slow photographic, cinematic images like film stills; the screen can be dimmed or the episode played as a podcast.",
          "- Each episode opens with a short calm welcome, follows a few clear chapters (timestamps in the description) and closes with a quiet goodnight.",
          "- Researched from named histories, translations of ancient and medieval sources and archaeological studies; key facts are checked; disagreements between historians are stated; imagined scenes are signposted (\"Picture…\", \"Imagine…\").",
