@@ -206,6 +206,8 @@ def main():
         p = Path(f)
         original = p.read_text(encoding="utf-8")
         new = ensure_episode(original, p.parent.name)
+        from build_nav import apply as apply_site_nav
+        new = apply_site_nav(p.relative_to(ROOT).as_posix(), new)
         if new != original:
             pending.append((p, new))
     for p, new in pending:

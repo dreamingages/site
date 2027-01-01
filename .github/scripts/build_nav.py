@@ -97,8 +97,16 @@ def apply(f, s):
         raise ValueError(f"{f}: no closing body")
     s = s[:idx] + block + s[idx:]
 
-    if "/assets/da-nav.css" not in s:
-        s = s.replace("</head>", HEAD_LINKS + "\n</head>", 1)
+    # Keep assets beside the readability stylesheet, away from the generated entity block at the end of <head>.
+    s = s.replace(HEAD_LINKS + "\n", "").replace(HEAD_LINKS, "")
+    readable = '<link rel="stylesheet" href="/assets/da-readable.css">'
+    if readable in s:
+        s = s.replace(readable, readable + HEAD_LINKS, 1)
+    else:
+        idx = s.find("<!--DA-ENTITY:START-->")
+        if idx < 0:
+            idx = s.find("</head>")
+        s = s[:idx] + HEAD_LINKS + s[idx:]
     s = s.replace('<html lang="en" class="da-nojs"', '<html lang="en"', 1)
     if f == "sleep-quiz/index.html" and 'class="da-quiz-page"' not in s:
         s = s.replace("<body>", '<body class="da-quiz-page">', 1)
