@@ -193,7 +193,7 @@ def intent_lines(eps, short=False):
         return []
 
 ARTICLES = [
-    ("why-did-people-have-two-sleeps", "Why Did People Have Two Sleeps?", "first and second sleep in early modern England, the quiet hour between, and why the habit faded"),
+    ("why-did-people-have-two-sleeps", "Why Did People Have Two Sleeps?", "first and second sleep in early modern England, and the historical debate over how common segmented sleep was"),
     ("tudor-kitchen-hampton-court", "How Henry VIII's Kitchens Fed a Court of Over a Thousand Twice a Day", "how about 200 cooks, clerks and boys fed Henry VIII's court at Christmas 1540"),
     ("what-was-ancient-rome-like-at-night", "What Was Ancient Rome Like at Night?", "lamps, insulae, night-time carts, the vigiles and the bakers in Trajan's Rome"),
     ("daily-life-in-ancient-mesopotamia", "What an Ordinary Evening in Ancient Mesopotamia Was Really Like", "evenings in Sumer, Babylon and Assyria: clay lamps, barley and beer, beds and lullabies, dreams and the night sky"),
@@ -230,6 +230,7 @@ ARTICLES = [
     ('great-snow-of-1717-new-england', 'The Great Snow of 1717: Inside a New England Farmhouse During America\'s Deepest Colonial Blizzard', "late February 1717 in Newbury, Massachusetts: four back-to-back coastal storms burying saltbox farmhouses in 10- to 20-foot drifts, tunnels dug to barns, hearth-baked rye-and-Indian bread and post-riders on snowshoes"),
     ('snowbound-coaching-inn-1795', 'Snowbound at an Old English Coaching Inn: Inside the George of Stamford in January 1795', "January 1795—the coldest month in England's Central England Temperature record (−3.1 °C): Royal Mail coaches on the Great North Road, the George Inn's gallows sign and London/York waiting rooms, Stilton cheese, warming pans and spiced negus"),
     ('windsor-castle-christmas-1848', 'A Royal Christmas at Windsor Castle in 1848: Life Below Stairs Around Queen Victoria\'s Tree', "Christmas Eve 1848 below stairs at Windsor Castle: lighting coal grates at five in the dark, the fourteenth-century Great Kitchen's Baron of Beef, Wyatville's 520-foot Grand Corridor, Prince Albert's spruce trees and the 1848 Illustrated London News engraving"),
+    ('history-of-sleep-timeline-900-1900', 'How Did People Sleep in the Past? A Timeline of Nights Around the World, 900–1900', 'a timeline of documented nights around the world from 900 to 1900, and the debate over segmented sleep'),
 ]
 
 def article_lines(short=False):

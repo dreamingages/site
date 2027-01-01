@@ -157,6 +157,19 @@ def curated_more(a, n=7):
     rest = [x for x in others if x not in shared]
     return (shared + rest)[:n]
 
+def more_links(a, n=7):
+    """Support optional episode slugs in "More to explore" without changing existing articles."""
+    if not a.get("more_episodes"):
+        return [f'<li><a href="/articles/{x["slug"]}/">{E(x["h1"])}</a></li>' for x in curated_more(a, n)]
+    by_slug = {x["slug"]: x for x in ARTICLES}
+    links = [f'<li><a href="/articles/{x}/">{E(by_slug[x]["h1"])}</a></li>'
+             for x in a.get("more", []) if x in by_slug and x != a["slug"]]
+    for x in a["more_episodes"]:
+        if (ROOT / "episodes" / x / "index.html").is_file():
+            title = h1_of(x).removesuffix(" | History for Sleep")
+            links.append(f'<li><a href="/episodes/{x}/">{E(title)}</a></li>')
+    return links[:n]
+
 def article_page(a):
     url = f"{SITE}/articles/{a['slug']}/"
     # Hero: clean text-free 1600x900 episode still when set (a["hero"]); otherwise the YouTube thumbnail.
@@ -174,26 +187,35 @@ def article_page(a):
         crumb_ld([("Home", SITE + "/"), ("Articles", SITE + "/articles/"), (a["crumb"], url)]),
     ]
     out = [head(a["title"], a["desc"], url, img, "article", graph)]
+    if a.get("uncropped_images"):
+        out.append('<style id="da-article-full-images">.art-hero img,.art-fig img{display:block;width:auto;max-width:100%;height:auto;max-height:70vh;aspect-ratio:auto;object-fit:contain;margin:0 auto;background:var(--card)}@media(max-width:640px){.art-hero img,.art-fig img{max-height:min(45vh,340px)}}.art-fold{margin:1.4em 0}.art-fold>summary{cursor:pointer;list-style-position:inside;padding:12px 14px;border:1px solid rgba(198,203,226,.22);border-radius:10px;background:var(--card)}.art-fold>summary h2{display:inline;margin:0}.art-fold[open]>summary{margin-bottom:20px}.art-fold-panel>summary{cursor:pointer;color:var(--gold);padding:10px 0}@media(max-width:640px){.art-timeline table,.art-timeline tbody,.art-timeline tr,.art-timeline td{display:block;width:100%!important;box-sizing:border-box}.art-timeline thead{display:none}.art-timeline tr{padding:10px 0;border-bottom:1px solid rgba(128,128,128,.4)}.art-timeline td{padding:2px 0!important;border:0!important}.art-timeline td:first-child{font-weight:700;color:var(--gold)}}</style>')
     b = ['<div class="wrap" id="da-main">', '<header class="hero">', '<div class="moon" aria-hidden="true"></div>',
          '<div class="brand">Dreaming Ages History</div>',
          f'<p class="hub-crumb"><a href="/">Home</a> › <a href="/articles/">Articles</a> › {E(a["crumb"])}</p>',
          f'<p class="art-kicker">{E(a["kicker"])}</p>', f'<h1>{E(a["h1"])}</h1>',
          f'<p class="art-date"><time datetime="{a.get("published", PUBLISHED)}">Published {nice_date(a.get("published", PUBLISHED))}</time>' +
          (f' · Updated <time datetime="{a["modified"]}">{nice_date(a["modified"])}</time>' if a.get("modified") and a["modified"] != a.get("published", PUBLISHED) else "") + '</p>',
-         '<div class="jump art-cta">', f'<a class="btn" href="/episodes/{a["ep"]}/">Listen to the episode</a>',
+         '<div class="jump art-cta">', f'<a class="btn" href="/episodes/{a["ep"]}/">{E(a.get("listen_label", "Listen to the episode"))}</a>',
          '<div class="art-cta-links">' + f'<a href="https://www.youtube.com/watch?v={a["vid"]}" target="_blank" rel="noopener">Watch on YouTube</a>'
          + '<span class="art-cta-sep" aria-hidden="true">&middot;</span>'
          + f'<a href="/sleep/?ref={a["ref"]}#signup">Free Companion Guide</a>' + '</div>', '</div>', '</header>', '',
          f'<figure class="art-hero"><a href="/episodes/{a["ep"]}/"><img src="{hero or img}" alt="{E(hero_alt)}" width="{1600 if hero else 1280}" height="{900 if hero else 720}"></a>'
          + (f'<figcaption>{E(a["hero_caption"])}</figcaption>' if a.get("hero_caption") else "") + '</figure>', '',
-         '<article class="prose art-body">', f'<p class="art-lead">{a["lead"]}</p>',
+         '<article class="prose art-body">', f'<p class="art-lead">{a["lead"]}</p>' + "".join(f'<p class="art-lead">{p}</p>' for p in a.get("lead_more", [])),
          '<nav class="art-toc" aria-label="In this article"><strong>In this article</strong><ol>' + "".join(f'<li><a href="#{anchor(i)}">{E(h)}</a></li>' for i, (h, _) in enumerate(a["sections"])) + '<li><a href="#faq-h">Common questions</a></li>' + ('<li><a href="#sources-h">Sources &amp; further reading</a></li>' if a.get("sources") else "") + '</ol></nav>']
     for i, (h, ps) in enumerate(a["sections"]):
-        b.append(f'<h2 id="{anchor(i)}">{E(h)}</h2>')
+        fold = bool(a.get("collapsed_sections"))
+        if fold:
+            opened = " open" if i == 0 else ""
+            b.append(f'<details class="art-fold"{opened}><summary><h2 id="{anchor(i)}">{E(h)}</h2></summary>')
+        else:
+            b.append(f'<h2 id="{anchor(i)}">{E(h)}</h2>')
         b += [f"<p>{p}</p>" for p in ps if p]
         for fg in a.get("figures", []):
             if fg["after"] == i:
                 b.append(f'<figure class="art-fig"><img src="{fg["src"]}" alt="{E(fg["alt"])}" width="1600" height="900" loading="lazy" decoding="async"><figcaption>{E(fg["caption"])}</figcaption></figure>')
+        if fold:
+            b.append('</details>')
         if i == 2:
             b.append(f'<p class="art-listen">Hear the whole story slowly told: <a href="/episodes/{a["ep"]}/">{E(a["ep_name"])}</a>, a calm Dreaming Ages sleep story with no mid-video ads.</p>')
     b.append('</article>')
@@ -219,11 +241,35 @@ def article_page(a):
     for slug, _ in a["related"]:
         if not (ROOT / "episodes" / slug / "index.html").is_file(): continue
         rel.append(f'<li><a href="/episodes/{slug}/"><img src="https://i.ytimg.com/vi/{vid_of(slug)}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></a><a class="t" href="/episodes/{slug}/">{E(h1_of(slug))}</a></li>')
-    b += ['<section aria-labelledby="rel-h">', '<div class="sec-title"><h2 id="rel-h">Related sleep stories</h2></div>', '<ul class="art-rel">' + "".join(rel) + '</ul>', '</section>', '',
+    b += [*([''] if not rel and a.get('more_episodes') else ['<section aria-labelledby="rel-h">', '<div class="sec-title"><h2 id="rel-h">Related sleep stories</h2></div>', '<ul class="art-rel">' + "".join(rel) + '</ul>', '</section>', '']),
           '<section aria-labelledby="more-h">', '<div class="sec-title"><h2 id="more-h">More to explore</h2></div>',
-          '<ul class="art-more">' + "".join(f'<li><a href="/articles/{x["slug"]}/">{E(x["h1"])}</a></li>' for x in curated_more(a)) + '</ul>',
+          '<ul class="art-more">' + "".join(more_links(a)) + '</ul>',
           '<p class="art-more-all"><a href="/articles/">Browse all articles →</a></p>',
           '</section>', '', SUPPORT, '']
+    if a.get("collapsed_sections"):
+        # Keep every word and source in the HTML while shortening the initial page.
+        joined = "\n".join(b)
+        panels = [
+            ("faq-h", "Show common questions"),
+            ("sources-h", "Show sources and further reading"),
+        ]
+        for ident, label in panels:
+            m = re.search(r'(<section\b[^>]*>\s*<div class="sec-title"><h2 id="' + ident + r'">.*?</h2></div>)(.*?)(</section>)', joined, re.S)
+            if m:
+                joined = joined[:m.start()] + m[1] + f'<details class="art-fold-panel"><summary>{label}</summary>' + m[2] + '</details>' + m[3] + joined[m.end():]
+        joined += """<script>
+document.addEventListener('DOMContentLoaded',function(){
+ function openTarget(){var id=location.hash.slice(1),el=document.getElementById(id);if(!el)return;
+ var d=el.closest('details');if(d){d.open=true;}else{var sec=el.closest('section');if(sec){sec.querySelectorAll('details.art-fold-panel').forEach(function(x){x.open=true;});}}
+ if(d||el.closest('section'))el.scrollIntoView();}
+ window.addEventListener('hashchange',openTarget);
+ document.querySelectorAll('.art-toc a,.art-hero').forEach(function(link){
+  link.addEventListener('click',function(){var href=link.getAttribute('href');if(href&&href[0]==='#'){var el=document.getElementById(href.slice(1));if(el){var d=el.closest('details');if(d)d.open=true;}}});
+ });
+ openTarget();
+});
+</script>"""
+        b = [joined]
     return "\n".join(out) + "\n" + "\n".join(b) + "\n" + foot()
 
 HUB_TITLE = "Illustrated History Articles: Everyday Life Explained"

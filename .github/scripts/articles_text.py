@@ -1,72 +1,195 @@
 # Article texts for /articles/ (Dreaming Ages). Facts drawn only from /workspace/seo-yy300/p3 transcripts + reading lists.
 ARTICLES = [
-{
- "slug": "why-did-people-have-two-sleeps",
- "title": "Why Did People Have Two Sleeps? The Forgotten Midnight Hour",
- "desc": "Before electric lights, waking up at 1 a.m. wasn't insomnia — it was normal. Step into a 1699 Shropshire farmhouse to discover first sleep, second sleep, rushlights, banking the fire and how bright nights erased an ancient rhythm.",
- "h1": "Why Did People Have Two Sleeps?",
- "crumb": "Why did people have two sleeps?",
- "kicker": "Early modern England, Winter 1699",
- "ep": "two-sleep", "vid": "JYFrg-kbYhc", "ref": "article-two-sleep",
- "ep_name": "The Forgotten Hour Between First and Second Sleep (Winter 1699)",
- "img_alt": "A 1699 English farmhouse bedchamber with a curtained four-poster oak bed, flickering candle and warm hearth fire",
- "hero": "/articles/why-did-people-have-two-sleeps/img/moonlit-winter-village-1699.jpg",
- "hero_alt": "A snow-dusted 1699 English village with warm glowing farmhouse windows under a bright winter moon",
- "lead": "If you bolt awake at half past one in the morning today, you probably stare at the ceiling, check your phone and curse your insomnia. Three hundred years ago, in a timber-framed farmhouse in rural England, you would simply have swung your feet onto the floorboards, pulled a woollen shawl over your shoulders, and smiled. For centuries across Europe — and in many pre-industrial societies worldwide — people did not expect to sleep in one unbroken eight-hour block. They spoke casually of a <strong>first sleep</strong> and a <strong>second sleep</strong>, separated by a calm, unhurried hour in the dead of night.",
- "sections": [
-  ("A winter night in Myddle, 1699", [
-   "Picture a frosty December evening at the turn of 1699 and 1700 in the parish of <strong>Myddle</strong>, a quiet farming hollow in north Shropshire about ten miles north of Shrewsbury, close to England's border with Wales. (Just up the rise at Newton on the Hill, a local farmer named Richard Gough was about to begin writing his famously gossipy parish chronicle, <em>The Antiquities and Memoirs of the Parish of Myddle</em>, recording his neighbours' lives pew by pew.)",
-   "At this latitude in midwinter, darkness drops by four in the afternoon and does not lift until past eight the next morning — sixteen solid hours of night. Without electric bulbs, indoor lighting was expensive and dim: a hearth fire, a tallow candle, or a humble <em>rushlight</em> made by peeling marsh rushes and dipping the pith in melted kitchen fat. Once the cows were chained in their stalls, supper was cleared, and somebody leafed through a cheap printed <em>almanac</em> (after the Bible, the most popular print in England, selling roughly 400,000 copies a year), there was little reason to stay up burning costly light. Most rural households climbed into bed between nine and ten o'clock.",
-  ]),
-  ("First sleep, second sleep and the quiet hour between", [
-   "In early modern English, nobody needed to explain the phrases <em>first sleep</em> and <em>second sleep</em> (also called the morning sleep or last sleep). Historian Roger Ekirch uncovered hundreds of matter-of-fact references to them scattered through diaries, court depositions, plays, medical manuals and ballads from Chaucer's century through the 1700s. It was not a quirky habit of insomniacs; it was simply how a long, dark night worked.",
-   "After turning in around nine or ten, a sleeper sank into a heavy, restorative first sleep lasting roughly three to four hours. Around midnight or one o'clock, they stirred naturally — not jolted awake by a barking dog or a passing cart, which people regarded as an annoying disturbance, but drifting gently up to the surface on their own. For an hour or so, the house was hushed and dark, and then they slid back under the woollen coverlet for their lighter, dream-rich second sleep until dawn.",
-  ]),
-  ("What people actually did at one in the morning", [
-   "That midnight watch was not wasted time; it was the one quiet hour of the twenty-four that belonged to nobody's boss or chore list. Some people never left the featherbed at all, lying awake behind heavy woollen bed-curtains to reflect on dreams, whisper quietly with a spouse, or conceive children — sixteenth-century French physicians even advised couples that the peaceful interval after first sleep was the finest hour for intimacy.",
-   "Others stepped downstairs to check on a restless child, relieve themselves, tend a sick cow in the byre, or stir the banked kitchen hearth. Literate households kept prayer books close at hand: printed devotional manuals from the late fifteenth century onward included special prayers specifically titled for waking in the middle of the night. By 1699, some of those midnight prayers had already been spoken in English bedrooms for two hundred years.",
-  ]),
-  ("Banking the fire and the choreography of a dark house", [
-   "Living with two sleeps shaped the whole rhythm of the farmhouse. The last ritual before first sleep was <strong>banking the fire</strong> — raking glowing wood embers together beneath a blanket of grey ash so they smouldered safely without flaming up, preserving a live coal to blow back into life at midnight or dawn. Before climbing into the tall four-poster oak bedstead (layered with a straw mattress, a prized featherbed, linen sheets and a dark wool coverlet), someone might slide a brass warming pan filled with hot coals between the icy sheets.",
-   "Sleeping arrangements themselves were changing around 1700. Chimneys had grown common enough that upstairs bedchambers were becoming normal, though an elderly parent's bed tucked warmly into the ground-floor parlour raised no eyebrows. When the oak beams creaked as the house cooled and the fire sighed into its ash, the whole household settled into a rhythm tuned to the seasons rather than the clock.",
-  ]),
-  ("How streetlamps, coffeehouses and factory whistles erased a habit", [
-   "If segmented sleep was so ordinary for centuries, why does it sound so alien today? It did not disappear overnight, and it was not outlawed; it was quietly squeezed out by brighter evenings and tighter clocks. Starting in the late seventeenth century in cities like Paris, Amsterdam and London, oil streetlamps began pushing back the dark. Later came gaslight, cheap candles, evening coffeehouses, theatres and eventually Thomas Edison's electric bulb.",
-   "When evening entertainment and artificial light pushed bedtimes from nine o'clock back to eleven or midnight, the long sixteen-hour winter night shrank to a seven- or eight-hour window. At the same time, industrial factories and railway timetables demanded that everyone wake at the exact same morning hour and treat uninterrupted sleep as a badge of efficiency. By the late nineteenth century, waking at two in the morning was no longer called the watch between sleeps — doctors began diagnosing it as \"maintenance insomnia.\"",
-  ]),
-  ("What modern sleep science discovered in the dark", [
-   "Remarkably, our bodies may still remember the old rhythm. In the early 1990s, psychiatrist Thomas Wehr ran a landmark experiment at the U.S. National Institute of Mental Health in which volunteers lived without artificial light for fourteen hours of darkness every night for a month. Within weeks, their sleep spontaneously split into two distinct four-hour bouts separated by one to two hours of calm, waking rest — accompanied by elevated levels of <em>prolactin</em>, a hormone linked to quiet relaxation.",
-   "That does not mean modern sleepers need to abandon eight continuous hours if they feel rested. Yet knowing the history of first and second sleep lifts a surprising weight off anyone who occasionally wakes in the small hours. You are not broken; for a brief, quiet moment in the dark, your brain is simply remembering how winter nights worked for most of human history.",
-  ]),
- ],
- "figures": [
-  {"after": 0, "src": "/articles/why-did-people-have-two-sleeps/img/curtained-bedchamber-hearth.jpg",
-   "alt": "An early modern English bedchamber with a curtained four-poster oak bed, warm hearth fire and flickering candle",
-   "caption": "A timber-framed bedchamber around 1700: curtained oak four-poster, featherbed and hearth fire ready for a sixteen-hour winter night. (Artistic impression from the episode.)"},
-  {"after": 0, "src": "/articles/why-did-people-have-two-sleeps/img/making-rushlights-by-fire.jpg",
-   "alt": "A woman peeling marsh rushes by the hearth fire to make inexpensive rushlights in an English farmhouse",
-   "caption": "Before cheap candles and electric light, peeled rushes dipped in kitchen fat gave a modest flame — encouraging households to turn in early. (Artistic impression from the episode.)"},
-  {"after": 2, "src": "/articles/why-did-people-have-two-sleeps/img/quiet-hour-between-sleeps.jpg",
-   "alt": "A husband and wife sitting quietly together by a glowing hearth fire and candle during the midnight hour between sleeps",
-   "caption": "The calm waking hour between first and second sleep was used for quiet conversation, prayer, tending the hearth or unhurried reflection. (Artistic impression from the episode.)"},
-  {"after": 3, "src": "/articles/why-did-people-have-two-sleeps/img/banking-the-hearth-embers.jpg",
-   "alt": "A woman scooping glowing hearth coals into a brass bed-warming pan beside an open fireplace",
-   "caption": "Warming cold linen sheets with live coals and banking the fire under ash were the closing rituals of every winter evening. (Artistic impression from the episode.)"},
-  {"after": 4, "src": "/articles/why-did-people-have-two-sleeps/img/moonlit-winter-village-1699.jpg",
-   "alt": "A snow-dusted 1699 English village with warm glowing farmhouse windows under a bright winter moon",
-   "caption": "A moonlit winter night over an English parish in 1699 — before streetlamps, gaslight and factory clocks compressed sleep into a single block. (Artistic impression from the episode.)"},
- ],
- "faq": [
-  ("Did people really sleep in two shifts before modern times?", "Yes. Historian Roger Ekirch documented hundreds of casual references to 'first sleep' and 'second sleep' in pre-industrial European diaries, court records, plays, medical books and prayer manuals from the Middle Ages through the eighteenth century."),
-  ("How long did first sleep and second sleep last?", "Most people who went to bed around 9 or 10 p.m. slept deeply for about three to four hours, woke peacefully around midnight or 1 a.m. for roughly an hour (sometimes longer), and then slept a second stretch until dawn."),
-  ("What did people do during the waking hour between sleeps?", "They used it in quiet, unhurried ways: praying (many prayer books printed special midnight prayers), talking softly with a spouse, tending the fire, checking on children or livestock, reading by candlelight, or simply resting calmly in bed."),
-  ("Why did two sleeps disappear?", "Street lighting, brighter indoor lamps, evening social life and industrial work schedules gradually pushed bedtimes later and compressed the time spent in darkness. By the late 1800s, sleeping in one consolidated seven- to eight-hour block had become the modern norm."),
-  ("Does modern sleep science support biphasic sleep?", "In a famous 1990s study by psychiatrist Thomas Wehr, volunteers exposed to 14 hours of darkness per night without artificial light spontaneously shifted into two four-hour sleep periods separated by a calm, relaxed waking interval."),
-  ("Should I try to sleep in two shifts today?", "Not necessarily — if you sleep comfortably straight through and feel rested, there is no need to force a midnight wake-up. Knowing the history simply reassures people that waking briefly at 2 a.m. is a normal human pattern rather than a failure."),
- ],
- "related": [("new-england-farmhouse-1717", "_l6vc76LH7I"), ("ancient-humans", None), ("highland-croft-winter-night", None)],
- "hubs": [("/medieval-history-for-sleep/", "Medieval &amp; early modern history for sleep"), ("/cozy-winter-history-stories/", "Cozy winter history stories"), ("/history-for-sleep/", "History for sleep")],
-},
+{'slug': 'why-did-people-have-two-sleeps',
+ 'title': 'Why Did People Have Two Sleeps? The Debate over First and Second Sleep',
+ 'desc': 'Step into a winter night in Myddle in 1699 and explore the debate over first and second sleep, from Roger '
+         'Ekirch’s history to Niall Boyce’s 2023 challenge and Ekirch’s 2024 reply.',
+ 'h1': 'Why Did People Have Two Sleeps?',
+ 'crumb': 'Why did people have two sleeps?',
+ 'kicker': 'Early modern England, Winter 1699',
+ 'ep': 'two-sleep',
+ 'vid': 'JYFrg-kbYhc',
+ 'ref': 'article-two-sleep',
+ 'ep_name': 'The Forgotten Hour Between First and Second Sleep (Winter 1699)',
+ 'img_alt': 'A 1699 English farmhouse bedchamber with a curtained four-poster oak bed, flickering candle and warm '
+            'hearth fire',
+ 'hero': '/articles/why-did-people-have-two-sleeps/img/moonlit-winter-village-1699.jpg',
+ 'hero_alt': 'A snow-dusted 1699 English village with warm glowing farmhouse windows under a bright winter moon',
+ 'lead': 'If you wake at half past one in the morning today, you may find yourself staring at the ceiling. The minutes '
+         'pass slowly, and you wonder why sleep has left you. Imagine the same hour in a timber-framed farmhouse in '
+         'rural England around 1699, with frost outside and embers cooling in the hearth. Early modern writers '
+         'sometimes spoke of a <strong>first sleep</strong> and a <strong>second sleep</strong>, but historians still '
+         'disagree about how many people regularly divided their nights in this way.',
+ 'sections': [['A winter night in Myddle, 1699',
+               ['Picture a frosty December evening at the turn of 1699 and 1700 in the parish of '
+                '<strong>Myddle</strong>. This quiet farming community lies in north Shropshire, about ten miles north '
+                'of Shrewsbury. Nearby, at Newton on the Hill, the farmer Richard Gough was about to begin writing his '
+                'famously gossipy parish chronicle, <em>The Antiquities and Memoirs of the Parish of Myddle</em>.',
+                'In midwinter the darkness lasts for many hours, and indoor light is precious. A hearth fire, a tallow '
+                'candle or a humble rushlight could brighten a room, the last made by dipping the pith of peeled '
+                'rushes in melted fat. After the cows were settled and supper was cleared, someone might read a few '
+                'pages of an inexpensive printed almanac before the household retired. The scenes in this article '
+                'imagine such a household; there is no record that everyone in Myddle slept to the same rhythm.']],
+              ['Ekirch and the case for two sleeps',
+               ['Early modern English readers would have recognised the phrases <em>first sleep</em> and <em>second '
+                'sleep</em>. Chaucer had used these expressions centuries earlier. In <a '
+                'href="https://doi.org/10.2307/2651611">a study published in 2001</a>, the historian A. Roger Ekirch '
+                'gathered references from diaries, court records, medical writing and literature. Ekirch argued that '
+                'before industrialisation, most people in western Europe usually slept in two main stretches.',
+                'According to Ekirch, people generally went to bed between nine and ten and woke from their first '
+                'sleep around midnight or later. After staying awake for up to about an hour, in a house lit only by '
+                'fading embers if it was lit at all, the sleeper would take a second sleep until dawn. In this '
+                'interpretation, waking during the night was an ordinary part of a long winter evening turned into '
+                'morning.']],
+              ['What the records say about waking in the night',
+               ['Ekirch describes several ways people spent the interval between their first and second sleeps. Some '
+                'prayed, talked quietly with a companion, made love or simply lay in bed. Imagine drawing the bed '
+                'curtains closer against the cold while two people whisper together, or stepping carefully across '
+                'wooden boards to tend the fire.',
+                'Some waking hours, however, were filled with work, and not every account of a sleepless moment '
+                'describes the same experience. A prayer printed in Thomas Bentley’s <em>The Monument of Matrons</em> '
+                'in 1582 was titled for someone who happened to wake at midnight. That small word, “if”, would later '
+                'become part of the dispute over what such records reveal.']],
+              ['Banking the fire at the end of the evening',
+               ['Whatever pattern of sleep followed, preparing for a cold winter night took care and attention. A '
+                'household might bank the fire by raking glowing wood embers together beneath a blanket of ash, '
+                'preserving heat that could be coaxed back into flame later.',
+                'Bedding offered another barrier against the cold of a winter night. A poorer household might sleep on '
+                'straw, while wealthier homes could afford softer featherbeds. Someone might pass a brass pan filled '
+                'with hot coals between cold sheets before climbing in. As the wooden beams cooled and creaked, the '
+                'household could listen to the fire settle while frost gathered beyond the walls.']],
+              ['Brighter evenings and changing nights',
+               ['Readers may wonder why sleeping in two stretches sounds unfamiliar today, if it was once so '
+                'widespread. Starting in the late seventeenth century, cities began installing more public street '
+                'lighting. Later developments brought gaslight, cheaper candles and eventually electric lamps. '
+                'Coffeehouses, theatres and other evening entertainments gave people more reasons to remain awake.',
+                'Ekirch attributes much of the eventual shift towards continuous sleep to artificial lighting, which '
+                'encouraged later bedtimes. In Ekirch’s account, the change became especially marked during the '
+                'nineteenth century. Whether nearly everyone had previously shared the same divided rhythm is '
+                'precisely what other historians have questioned.']],
+              ['Boyce questions the evidence in 2023',
+               ['In 2023, Niall Boyce <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10404514/">reconsidered the '
+                'evidence for segmented sleep in early modern England</a> in the journal <em>Medical History</em>. '
+                'Boyce argued that references to a first or second sleep could carry several meanings, rather than '
+                'always describing a regular break between two periods of sleep.',
+                'Some passages, in Boyce’s reading, could refer to phases of a continuous night or to sleep disturbed '
+                'in ways that people still experience today. Others recorded waking for a particular task, such as the '
+                'servant who rose to brew malt. The prayer written for anyone who happened to wake at midnight also '
+                'suggested to Boyce that such an awakening could be unexpected.',
+                'Boyce allowed that some individuals may have slept in segments, but doubted that this had been the '
+                'predominant pattern. Under this interpretation, the farmhouse in Myddle might have held several '
+                'people whose nights differed considerably, even beneath the same roof.']],
+              ['Ekirch’s reply in 2024',
+               ['Ekirch <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11655156/">answered Boyce in 2024</a>, in '
+                'the same journal, and reaffirmed that segmented sleep had predominated in premodern western Europe. '
+                'Ekirch objected that Boyce’s criticism rested mainly on the 2001 study and paid too little attention '
+                'to the larger body of evidence gathered in subsequent work.',
+                'Ekirch also disputed Boyce’s reading of individual sources. In the same reply, Ekirch defended the '
+                'relevance of experiments on sleep and darkness. Regarding household lighting, Ekirch argued that '
+                'rushlights, oil lamps and tallow candles were too weak to have changed the body’s sleep and waking '
+                'cycle.',
+                'The exchange leaves the historical question open. The words “first sleep” and “second sleep” '
+                'undoubtedly appear in earlier writing. Historians have not resolved how common segmented sleep was or '
+                'how consistently people experienced it.']],
+              ['What modern sleep research can and cannot tell us',
+               ['In a laboratory experiment <a href="https://pubmed.ncbi.nlm.nih.gov/10607034/">published in 1992</a>, '
+                'Thomas Wehr gave participants fourteen hours of darkness each day. Their sleep usually divided into '
+                'two bouts, separated by one to three hours of wakefulness. The experiment showed that long periods of '
+                'darkness can affect sleep, rather than proving how every earlier household slept.',
+                'By contrast, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4720388/">a study published in '
+                '2015</a> examined the Hadza of Tanzania, the San of Namibia and the Tsimane of Bolivia, three '
+                'present-day communities without electricity. Their nights were not interrupted by extended periods of '
+                'waking. These different findings are another reason to be cautious about calling any one pattern the '
+                'natural way for all humans to sleep.',
+                'If you wake in the night now, you might picture that imagined Shropshire farmhouse, where the fire '
+                'has sunk into ash and the frost lies quiet beyond the door. Some sleepers in the past wrote about '
+                'waking between a first and a second sleep, while others left us no record at all. Our <a '
+                'href="/articles/history-of-sleep-timeline-900-1900/">timeline of nights around the world</a> follows '
+                'more of these different ways of resting.']]],
+ 'figures': [{'after': 0,
+              'src': '/articles/why-did-people-have-two-sleeps/img/curtained-bedchamber-hearth.jpg',
+              'alt': 'An early modern English bedchamber with a curtained four-poster oak bed, warm hearth fire and '
+                     'flickering candle',
+              'caption': 'An early modern bedchamber with a curtained four-poster bed and a warm hearth fire, prepared '
+                         'for a cold winter night. Artistic impression from the episode.'},
+             {'after': 0,
+              'src': '/articles/why-did-people-have-two-sleeps/img/making-rushlights-by-fire.jpg',
+              'alt': 'A woman peeling marsh rushes by the hearth fire to make inexpensive rushlights in an English '
+                     'farmhouse',
+              'caption': 'A woman peels marsh rushes beside the hearth before dipping them in fat to make a modest '
+                         'source of evening light. Artistic impression from the episode.'},
+             {'after': 2,
+              'src': '/articles/why-did-people-have-two-sleeps/img/quiet-hour-between-sleeps.jpg',
+              'alt': 'A husband and wife sitting quietly together by a glowing hearth fire and candle during the '
+                     'midnight hour between sleeps',
+              'caption': 'A husband and wife sit together beside a glowing hearth and a candle, imagining one way '
+                         'people might have spent a waking hour at night. Artistic impression from the episode.'},
+             {'after': 3,
+              'src': '/articles/why-did-people-have-two-sleeps/img/banking-the-hearth-embers.jpg',
+              'alt': 'A woman scooping glowing hearth coals into a brass bed-warming pan beside an open fireplace',
+              'caption': 'A woman scoops glowing coals into a brass bed-warming pan beside an open fireplace before '
+                         'bedtime. Artistic impression from the episode.'},
+             {'after': 4,
+              'src': '/articles/why-did-people-have-two-sleeps/img/moonlit-winter-village-1699.jpg',
+              'alt': 'A snow-dusted 1699 English village with warm glowing farmhouse windows under a bright winter '
+                     'moon',
+              'caption': 'A moonlit winter night over an English village in 1699, when evening light indoors came '
+                         'chiefly from fires, candles and small lamps. Artistic impression from the episode.'}],
+ 'faq': [['Did people really sleep in two shifts before modern times?',
+          'Some historical records describe a first and a second sleep. Roger Ekirch argues that this was the '
+          'predominant pattern before industrialisation, while Niall Boyce questioned that conclusion in 2023. The '
+          'extent of the practice remains debated.'],
+         ['What did Ekirch say in response to Boyce?',
+          'In a 2024 reply published in Medical History, Ekirch maintained that segmented sleep had predominated in '
+          'premodern western Europe. Ekirch argued that Boyce had focused too narrowly on the 2001 study and '
+          'overlooked later evidence.'],
+         ['What did people do if they woke during the night?',
+          'Historical accounts mention praying, talking, lying quietly and doing household tasks. Boyce cautioned that '
+          'waking to work, as a servant might do, does not necessarily indicate a regular natural interval between '
+          'sleeps.'],
+         ['Why does Ekirch think sleep patterns changed?',
+          'Ekirch links the gradual shift towards continuous sleep to artificial lighting and later bedtimes, '
+          "particularly during the nineteenth century. Boyce's criticism also calls into question how uniform sleep "
+          'had been before that change.'],
+         ['Does modern sleep science support biphasic sleep?',
+          "The evidence is mixed. Participants given fourteen hours of darkness in Thomas Wehr's laboratory experiment "
+          'usually slept in two bouts, whereas a 2015 study of three communities without electricity did not find '
+          'extended periods of waking during the night.'],
+         ['Should I try to sleep in two shifts today?',
+          'Historical evidence does not establish a single sleep pattern that everyone should follow. If you sleep '
+          'through the night and feel rested, this history gives you no reason to change your routine.']],
+ 'related': [('new-england-farmhouse-1717', '_l6vc76LH7I'),
+             ('ancient-humans', None),
+             ('highland-croft-winter-night', None)],
+ 'hubs': [('/medieval-history-for-sleep/', 'Medieval &amp; early modern history for sleep'),
+          ('/cozy-winter-history-stories/', 'Cozy winter history stories'),
+          ('/history-for-sleep/', 'History for sleep')],
+ 'modified': '2027-01-01',
+ 'hero_caption': 'A snow-covered English village in winter, with warm light glowing from farmhouse windows beneath a '
+                 'bright moon. Artistic impression from the episode.',
+ 'sources': [{'title': 'A. Roger Ekirch: Sleep We Have Lost, American Historical Review, 2001',
+              'url': 'https://doi.org/10.2307/2651611'},
+             {'title': 'Niall Boyce: Have we lost sleep? A reconsideration of segmented sleep in early modern England, '
+                       'Medical History, 2023',
+              'url': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10404514/'},
+             {'title': "A. Roger Ekirch: Reflections on 'Have we lost sleep?', Medical History, 2024",
+              'url': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11655156/'},
+             {'title': 'Thomas A. Wehr: In short photoperiods, human sleep is biphasic, 1992',
+              'url': 'https://pubmed.ncbi.nlm.nih.gov/10607034/'},
+             {'title': 'Gandhi Yetish and colleagues: Natural sleep and its seasonal variations in three '
+                       'pre-industrial societies, 2015',
+              'url': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4720388/'},
+             {'title': "At Day's Close: Night in Times Past",
+              'url': 'https://openlibrary.org/works/OL4956708W',
+              'detail': 'A. Roger Ekirch, W. W. Norton, 2005. The broad history of night and the main case for '
+                        'segmented sleep.'},
+             {'title': "Evening's Empire: A History of the Night in Early Modern Europe",
+              'url': 'https://openlibrary.org/works/OL16214414W',
+              'detail': 'Craig Koslofsky, Cambridge University Press, 2011. How Europeans extended their social lives '
+                        'into the evening.'},
+             {'title': 'Sleep in Early Modern England',
+              'url': 'https://openlibrary.org/works/OL21129089W',
+              'detail': 'Sasha Handley, Yale University Press, 2016. Beds, bedtime rituals and beliefs about sleep.'}]},
 {
  "slug": "tudor-kitchen-hampton-court",
  "title": "How Henry VIII's Kitchens Fed a Court of Over a Thousand Twice a Day",
@@ -592,3 +715,6 @@ ARTICLES = ARTICLES + EDO_WINTER
 
 from joseon_hanok_article import JOSEON_HANOK
 ARTICLES = ARTICLES + JOSEON_HANOK
+
+from sleep_history_timeline_article import SLEEP_HISTORY_TIMELINE
+ARTICLES = ARTICLES + SLEEP_HISTORY_TIMELINE
