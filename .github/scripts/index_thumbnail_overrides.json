@@ -1,0 +1,163 @@
+[
+  {
+    "article": "edinburgh-hogmanay-1905",
+    "episode": "edinburgh-hogmanay-1905",
+    "method": "alternate",
+    "source": ".github/scripts/index-thumbnail-sources/edinburgh-hogmanay-1905.webp",
+    "grade": "warm"
+  },
+  {
+    "article": "",
+    "episode": "grand-canal-riverboat-1120",
+    "method": "alternate",
+    "source": ".github/scripts/index-thumbnail-sources/grand-canal-riverboat-1120.webp",
+    "grade": null
+  },
+  {
+    "article": "anglo-saxon-yule-890",
+    "episode": "yule-890-anglo-saxon",
+    "method": "alternate",
+    "source": "articles/anglo-saxon-yule-890/img/fig-01.jpg",
+    "grade": null
+  },
+  {
+    "article": "what-was-ancient-rome-like-at-night",
+    "episode": "ancient-rome-at-night",
+    "method": "alternate",
+    "source": "articles/what-was-ancient-rome-like-at-night/img/rome-dusk-tiber-lamps.jpg",
+    "grade": null
+  },
+  {
+    "article": "tudor-kitchen-hampton-court",
+    "episode": "hampton-court-kitchens",
+    "method": "alternate",
+    "source": "articles/tudor-kitchen-hampton-court/img/hampton-court-frosty-dawn.jpg",
+    "grade": "warm"
+  },
+  {
+    "article": "medieval-alchemists-making-gold",
+    "episode": "medieval-alchemists",
+    "method": "grade",
+    "source": "articles/medieval-alchemists-making-gold/img/fig-02.jpg",
+    "grade": "night"
+  },
+  {
+    "article": "biltmore-christmas-eve-1895",
+    "episode": "biltmore-christmas-eve-1895",
+    "method": "alternate",
+    "source": "articles/biltmore-christmas-eve-1895/img/fig-03.jpg",
+    "grade": "warm"
+  },
+  {
+    "article": "venice-canals-at-night-1600",
+    "episode": "a-night-in-venice",
+    "method": "alternate",
+    "source": "articles/venice-canals-at-night-1600/img/fig-01.jpg",
+    "grade": "warm"
+  },
+  {
+    "article": "why-did-people-have-two-sleeps",
+    "episode": "two-sleep",
+    "method": "alternate",
+    "source": ".github/scripts/index-thumbnail-sources/why-did-people-have-two-sleeps.webp",
+    "grade": null
+  },
+  {
+    "article": "edwardian-bookshop-christmas-eve-1906",
+    "episode": "edwardian-bookshop-1906",
+    "method": "grade",
+    "source": "articles/edwardian-bookshop-christmas-eve-1906/img/hero.jpg",
+    "grade": "night"
+  },
+  {
+    "article": "tower-of-london-1828",
+    "episode": "tower-of-london",
+    "method": "alternate",
+    "source": ".github/scripts/index-thumbnail-sources/tower-of-london-1828.webp",
+    "grade": null
+  },
+  {
+    "article": "daily-life-in-ancient-mesopotamia",
+    "episode": "mesopotamia",
+    "method": "alternate",
+    "source": "articles/daily-life-in-ancient-mesopotamia/img/ziggurat-dusk-euphrates.jpg",
+    "grade": null
+  },
+  {
+    "article": "what-were-the-vindolanda-tablets",
+    "episode": "vindolanda",
+    "method": "alternate",
+    "source": "articles/what-were-the-vindolanda-tablets/img/vindolanda-turf-fort-dusk.jpg",
+    "grade": "warm"
+  },
+  {
+    "article": "orient-express-winter-1927",
+    "episode": "orient-express-winter",
+    "method": "alternate",
+    "source": "articles/orient-express-winter-1927/img/fig-01.jpg",
+    "grade": null
+  },
+  {
+    "article": "victorian-london-christmas-eve-1843",
+    "episode": "victorian-london-christmas-1843",
+    "method": "grade",
+    "source": "articles/victorian-london-christmas-eve-1843/img/hero.jpg",
+    "grade": "night"
+  },
+  {
+    "article": "mont-saint-michel-1228",
+    "episode": "mont-saint-michel-1228",
+    "method": "alternate",
+    "source": ".github/scripts/index-thumbnail-sources/mont-saint-michel-1228.webp",
+    "grade": null
+  },
+  {
+    "article": "great-frost-of-1709-versailles",
+    "episode": "versailles-1709",
+    "method": "alternate",
+    "source": "articles/great-frost-of-1709-versailles/img/fig-01.jpg",
+    "grade": null
+  },
+  {
+    "article": "how-did-ancient-humans-sleep-ice-age",
+    "episode": "ancient-humans",
+    "method": "alternate",
+    "source": "articles/how-did-ancient-humans-sleep-ice-age/img/fig-07.jpg",
+    "grade": null
+  },
+  {
+    "article": "bell-rock-lighthouse-1843",
+    "episode": "lighthouse-1843",
+    "method": "alternate",
+    "source": "articles/bell-rock-lighthouse-1843/img/fig-02.jpg",
+    "grade": "tint"
+  },
+  {
+    "article": "scottish-highland-croft-1765",
+    "episode": "highland-croft-winter-night",
+    "method": "alternate",
+    "source": "articles/scottish-highland-croft-1765/img/fig-01.jpg",
+    "grade": null
+  },
+  {
+    "article": "britains-big-freeze-1963",
+    "episode": "big-freeze-1963",
+    "method": "alternate",
+    "source": "articles/britains-big-freeze-1963/img/fig-01.jpg",
+    "grade": null
+  },
+  {
+    "article": "windsor-castle-christmas-1848",
+    "episode": "windsor-christmas-1848",
+    "method": "grade",
+    "source": "articles/windsor-castle-christmas-1848/img/hero.jpg",
+    "grade": "night"
+  },
+  {
+    "article": "highland-sleeper-train-1890",
+    "episode": "highland-sleeper-1890",
+    "method": "alternate",
+    "source": "articles/highland-sleeper-train-1890/img/fig-05.jpg",
+    "grade": "tint"
+  }
+]

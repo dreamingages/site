@@ -132,6 +132,71 @@ def thumb(src):
         im.save(dest,"WEBP",quality=84,method=6)
     return "/"+rel
 
+
+THUMBNAIL_OVERRIDES=load("index_thumbnail_overrides.json")
+
+def graded_thumbnail(im, grade):
+    # Lift shadows and midtones while retaining black and white points.
+    if not grade:return im
+    if grade=="night":
+        target=88.0
+        warm=(1.12,1.035,.86)
+        lift=5.0
+    elif grade=="warm":
+        target=112.0
+        warm=(1.07,1.02,.91)
+        lift=2.0
+    elif grade=="tint":
+        target=0.0
+        warm=(1.08,1.01,.90)
+        lift=0.0
+    else:raise ValueError("Unknown thumbnail grade: "+str(grade))
+    small=im.convert("RGB").resize((64,36))
+    data=list(small.getdata()) if not hasattr(small,"get_flattened_data") else list(small.get_flattened_data())
+    ys=[(.2126*r+.7152*g+.0722*b)/255 for r,g,b in data]
+    def curve(x,gamma):
+        return (x**gamma)*(1-lift/255)+(lift/255)*(1-(1-x)**3)
+    gamma=1.0
+    if target:
+        for step in range(0,41):
+            gamma=1-step*.01
+            if sum(curve(y,gamma) for y in ys)/len(ys)*255>=target:break
+    lut=[]
+    for c in range(3):
+        for v in range(256):
+            x=v/255
+            y=curve(x,gamma)
+            # Warm midtones more than pure black or pure white.
+            weight=4*x*(1-x)
+            factor=1+(warm[c]-1)*(.35+.65*weight)
+            out=255*y*factor
+            lut.append(max(0,min(255,round(out))))
+    return im.convert("RGB").point(lut)
+
+def bright_card_image(article="",episode=""):
+    entry=next((e for e in THUMBNAIL_OVERRIDES if (article and e.get("article")==article)),None)
+    if entry is None and episode:
+        entry=next((e for e in THUMBNAIL_OVERRIDES if e.get("episode")==episode),None)
+    if entry is None:return ""
+    p=ROOT/entry["source"]
+    if not p.is_file():raise FileNotFoundError("Missing index thumbnail source: "+entry["source"])
+    settings=json.dumps(dict(version=1,grade=entry.get("grade")),sort_keys=True).encode("utf-8")
+    digest=hashlib.sha256(p.read_bytes()+b"bright-card-v1"+settings).hexdigest()[:12]
+    rel="img/index-thumbs/"+digest+".webp"
+    dest=ROOT/rel
+    if dest.is_file():return "/"+rel
+    try:
+        from PIL import Image,ImageOps
+    except ImportError:
+        raise RuntimeError("Pillow is required to regenerate missing bright index thumbnail: "+rel)
+    if "--check" in sys.argv:return "/"+rel
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    with Image.open(p) as im:
+        im=ImageOps.fit(im.convert("RGB"),(320,180),method=Image.Resampling.LANCZOS)
+        im=graded_thumbnail(im,entry.get("grade"))
+        im.save(dest,"WEBP",quality=84,method=6)
+    return "/"+rel
+
 def thumb_source_is_overlay(src):
     return bool(re.search(r"(?:^/img/yt/|//i\d*\.ytimg\.com/|//img\.youtube\.com/)",src or "",re.I))
 
@@ -301,12 +366,14 @@ def assets(s):
 def articles_catalog(articles):
     items=[]
     for a in articles:
-        image=clean_still(a.get("ep","")) or a.get("hero") or episode_image(a.get("ep",""))
-        if thumb_source_is_overlay(image):image=episode_image(a.get("ep",""))
+        bright=bright_card_image(article=a["slug"],episode=a.get("ep","") if a["slug"]!="history-of-sleep-timeline-900-1900" else "")
+        if not bright:
+            image=clean_still(a.get("ep","")) or a.get("hero") or episode_image(a.get("ep",""))
+            if thumb_source_is_overlay(image):image=episode_image(a.get("ep",""))
         href=f'/articles/{a["slug"]}/'
         ep=f'/episodes/{a["ep"]}/' if a.get("ep") else ""
         items.append(dict(kind="article",key=a["slug"],title=a["h1"],href=href,episode=ep,
-                          image=image if image.startswith("/img/index-thumbs/stills/") else thumb(image),desc_key=a["slug"],meta=a["kicker"],desc=plain(a.get("card_desc") or a["desc"]),
+                          image=bright or (image if image.startswith("/img/index-thumbs/stills/") else thumb(image)),desc_key=a["slug"],meta=a["kicker"],desc=plain(a.get("card_desc") or a["desc"]),
                           era=era(a.get("ep",""),a["h1"],a["kicker"],a["slug"]),search=a.get("ep","").replace("-"," ")))
     featured=[i for key in ARTICLE_FEATURED for i in items if i["key"]==key]
     for i in items:
@@ -364,10 +431,12 @@ def companion_items(s):
                 if known in href:
                     slug=known;break
         a=by_ep.get(slug,{})
-        image=clean_still(slug)
-        if not image and a.get("hero") and not thumb_source_is_overlay(a["hero"]):
-            image=thumb(a["hero"])
-        if not image:image=episode_image(slug)
+        image=bright_card_image(episode=slug)
+        if not image:
+            image=clean_still(slug)
+            if not image and a.get("hero") and not thumb_source_is_overlay(a["hero"]):
+                image=thumb(a["hero"])
+            if not image:image=episode_image(slug)
         info=LLMS.get("episodes",{}).get(slug,{})
         rec=ERAD.get(slug,{})
         meta=a.get("kicker") or info.get("place") or rec.get("place") or ""
@@ -435,6 +504,17 @@ def main():
         "articles/index.html":apply("articles/index.html",build_articles.hub_page()),
         "sleep/index.html":companions((ROOT/"sleep/index.html").read_text(encoding="utf-8")),
     }
+    # Keep the legacy redirect page's companion cards identical to /sleep/.
+    legacy=ROOT/"companions/index.html"
+    if legacy.is_file():
+        old_sleep=(ROOT/"sleep/index.html").read_text(encoding="utf-8")
+        old_legacy=legacy.read_text(encoding="utf-8")
+        pattern=r"<!-- LIBRARY:START -->.*?<!-- LIBRARY:END -->"
+        new_library=re.search(pattern,outputs["sleep/index.html"],re.S)
+        old_library=re.search(pattern,old_sleep,re.S)
+        legacy_library=re.search(pattern,old_legacy,re.S)
+        if new_library and old_library and legacy_library and old_library.group(0)==legacy_library.group(0):
+            outputs["companions/index.html"]=old_legacy[:legacy_library.start()]+new_library.group(0)+old_legacy[legacy_library.end():]
     changed=[]
     for f,s in outputs.items():
         p=ROOT/f
